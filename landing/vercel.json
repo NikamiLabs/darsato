@@ -1,5 +1,18 @@
 {
   "framework": null,
   "buildCommand": null,
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "redirects": [
+    {
+      "source": "/admin/reports",
+      "destination": "/app/admin/reports",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/app/admin/reports",
+      "destination": "/app/index.html"
+    }
+  ]
 }
