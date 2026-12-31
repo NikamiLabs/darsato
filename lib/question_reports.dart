@@ -22,11 +22,34 @@ class QuestionReportService {
   final http.Client? client;
   String? lastUploadError;
   static const _queueKey = 'question_report_queue_v1';
+  static const _reportedQuestionsKey = 'question_reported_questions_v1';
   static const _publishableKey = questionReportsPublishableKey;
   static Future<void>? _inFlight;
 
   bool get configured => _publishableKey.isNotEmpty;
   bool get hasPending => _read().isNotEmpty;
+
+  bool hasReportedQuestion(String chapterId, String questionId) {
+    final key = _questionKey(chapterId, questionId);
+    return (prefs.getStringList(_reportedQuestionsKey) ?? const []).contains(
+          key,
+        ) ||
+        _read().any(
+          (report) =>
+              report['chapter_id'] == chapterId &&
+              report['question_id'] == questionId,
+        );
+  }
+
+  Future<void> markQuestionReported(String chapterId, String questionId) async {
+    final keys = prefs.getStringList(_reportedQuestionsKey) ?? <String>[];
+    final key = _questionKey(chapterId, questionId);
+    if (keys.contains(key)) return;
+    await prefs.setStringList(_reportedQuestionsKey, [...keys, key]);
+  }
+
+  String _questionKey(String chapterId, String questionId) =>
+      '$chapterId::$questionId';
 
   List<Map<String, dynamic>> _read() {
     final raw = prefs.getString(_queueKey);

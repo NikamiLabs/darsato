@@ -2229,7 +2229,7 @@ class _DesignedOnboardingScreenState extends State<DesignedOnboardingScreen> {
         final grade = _grades[index];
         final selected = grade == _grade;
         return OutlinedButton(
-          onPressed: () => setState(() => _grade = grade),
+          onPressed: selected ? () => setState(() => _grade = grade) : null,
           style: OutlinedButton.styleFrom(
             backgroundColor: selected ? const Color(0xFFFFF4D9) : Colors.white,
             side: BorderSide(
@@ -3552,6 +3552,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
     final chapterId = widget.chapter.id;
     final questionId =
         _item['id'] as String? ?? '${widget.chapter.id}_item_$_index';
+    if (_reports.hasReportedQuestion(chapterId, questionId)) return;
     final variant = _variant;
     final version = widget.contentVersion;
     await showQuestionReportSheet(
@@ -3569,6 +3570,8 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
           schoolLevel: 'سوم',
           course: 'ریاضی',
         );
+        await _reports.markQuestionReported(chapterId, questionId);
+        if (mounted) setState(() {});
         _scheduleReportRetry();
         await _reports.flush();
         final uploaded = !_reports.isPending(id);
@@ -3798,6 +3801,12 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
 
   Widget _questionPage(bool end) {
     final total = widget.items.length;
+    final reportQuestionId =
+        _item['id'] as String? ?? '${widget.chapter.id}_item_$_index';
+    final alreadyReported = _reports.hasReportedQuestion(
+      widget.chapter.id,
+      reportQuestionId,
+    );
     final progress =
         (_index + (_done || _variant > 0 ? 1 : 0)).clamp(0, total) / total;
     return Column(
@@ -3919,8 +3928,10 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
                       ),
                       const SizedBox(width: 4),
                       IconButton(
-                        tooltip: 'گزارش مشکل سؤال',
-                        onPressed: _reportQuestion,
+                        tooltip: alreadyReported
+                            ? 'گزارش این سؤال ثبت شده'
+                            : 'گزارش مشکل سؤال',
+                        onPressed: alreadyReported ? null : _reportQuestion,
                         constraints: const BoxConstraints.tightFor(
                           width: 36,
                           height: 40,
