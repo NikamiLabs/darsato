@@ -99,6 +99,21 @@ class QuestionDiagram extends StatelessWidget {
           ],
         );
       case 'symmetry':
+        if (spec['distance'] is int) {
+          return LayoutBuilder(
+            builder: (context, constraints) {
+              final distance = _int('distance', 3, 1, 8);
+              final width = math.min(300.0, constraints.maxWidth);
+              final cell = math.min(32.0, width / (2 * (distance + 1)));
+              return Center(
+                child: CustomPaint(
+                  size: Size(cell * 2 * (distance + 1), cell * 3),
+                  painter: _SymmetryGridDiagram(distance),
+                ),
+              );
+            },
+          );
+        }
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -464,4 +479,63 @@ class _SymmetryDiagram extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _SymmetryDiagram oldDelegate) => false;
+}
+
+class _SymmetryGridDiagram extends CustomPainter {
+  const _SymmetryGridDiagram(this.distance);
+  final int distance;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final columns = 2 * (distance + 1);
+    final cell = size.width / columns;
+    final middle = size.width / 2;
+    final y = size.height / 2;
+    final grid = Paint()
+      ..color = const Color(0xFFC5DDE8)
+      ..strokeWidth = 1;
+    for (var i = 0; i <= columns; i++) {
+      final x = i * cell;
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), grid);
+    }
+    for (var i = 0; i <= 3; i++) {
+      final lineY = i * cell;
+      canvas.drawLine(Offset(0, lineY), Offset(size.width, lineY), grid);
+    }
+    canvas.drawLine(
+      Offset(middle, 0),
+      Offset(middle, size.height),
+      Paint()
+        ..color = const Color(0xFF17324D)
+        ..strokeWidth = 2.5,
+    );
+    canvas.drawCircle(
+      Offset(middle + distance * cell, y),
+      math.min(6.0, cell * .35),
+      Paint()..color = const Color(0xFF1FA6A0),
+    );
+    final question = TextPainter(
+      text: TextSpan(
+        text: '؟',
+        style: TextStyle(
+          fontFamily: 'Vazirmatn',
+          fontSize: math.min(20.0, cell * 1.2),
+          fontWeight: FontWeight.w800,
+          color: const Color(0xFF1FA6A0),
+        ),
+      ),
+      textDirection: TextDirection.rtl,
+    )..layout();
+    question.paint(
+      canvas,
+      Offset(
+        middle - distance * cell - question.width / 2,
+        y - question.height / 2,
+      ),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _SymmetryGridDiagram oldDelegate) =>
+      distance != oldDelegate.distance;
 }

@@ -23,4 +23,22 @@ void main() {
     expect(find.text('−۴'), findsOneWidget);
     expect(find.text('16'), findsNothing);
   });
+
+  testWidgets('symmetry distance grid renders at each variant size', (
+    tester,
+  ) async {
+    for (var distance = 3; distance <= 8; distance++) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: QuestionDiagram(
+              spec: {'type': 'symmetry', 'distance': distance},
+            ),
+          ),
+        ),
+      );
+      expect(find.byType(CustomPaint), findsWidgets);
+      expect(tester.takeException(), isNull);
+    }
+  });
 }

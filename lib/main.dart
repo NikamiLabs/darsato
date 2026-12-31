@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'question_diagram.dart';
 import 'persian_digits.dart';
+import 'feedback_voice.dart';
 
 const _ink = Color(0xFF17324D);
 const _blue = Color(0xFF5FD4F4);
@@ -2875,6 +2876,8 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
   bool _failed = false;
   bool _settings = false;
   bool _helperOn = true;
+  bool _soundEnabled = true;
+  final FeedbackVoice _feedbackVoice = FeedbackVoice();
   String _buddy = '';
   String? _face;
   Timer? _faceTimer;
@@ -2904,6 +2907,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
   void initState() {
     super.initState();
     _buddy = widget.profile.companion;
+    _soundEnabled = widget.prefs.getBool('feedback_sound_enabled') ?? true;
     _order = List.generate(4, (i) => i);
     _restoreProgress();
   }
@@ -2990,6 +2994,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
   @override
   void dispose() {
     _faceTimer?.cancel();
+    unawaited(_feedbackVoice.dispose());
     super.dispose();
   }
 
@@ -2999,6 +3004,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
 
   void _showFace(bool happy) {
     if (!_helperOn) return;
+    if (_soundEnabled) unawaited(_feedbackVoice.play(happy));
     _faceTimer?.cancel();
     setState(() => _face = happy ? 'happy' : 'sad');
     _faceTimer = Timer(const Duration(milliseconds: 1800), () {
@@ -3711,6 +3717,42 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
         padding: EdgeInsets.symmetric(vertical: 10),
         child: Text(
           'وقتی روشن باشد، همراه راهنمایی می‌دهد و جواب را توضیح می‌دهد.',
+        ),
+      ),
+      Semantics(
+        toggled: _soundEnabled,
+        child: OutlinedButton(
+          onPressed: () {
+            final enabled = !_soundEnabled;
+            setState(() => _soundEnabled = enabled);
+            widget.prefs.setBool('feedback_sound_enabled', enabled);
+            if (!enabled) unawaited(_feedbackVoice.stop());
+          },
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size.fromHeight(72),
+            side: const BorderSide(color: Color(0xFFC5DDE8), width: 3),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
+          ),
+          child: Row(
+            children: [
+              const Expanded(
+                child: Text(
+                  'صدای همراه',
+                  style: TextStyle(
+                    color: _ink,
+                    fontSize: 19,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+              Text(
+                _soundEnabled ? 'روشن' : 'خاموش',
+                style: const TextStyle(color: _ink),
+              ),
+            ],
+          ),
         ),
       ),
       const Text('همراه من', style: TextStyle(fontWeight: FontWeight.w900)),
