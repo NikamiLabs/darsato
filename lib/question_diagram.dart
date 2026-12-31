@@ -19,6 +19,16 @@ class QuestionDiagram extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     switch (spec['type']) {
+      case 'reflection':
+        return AspectRatio(
+          aspectRatio: 2.5,
+          child: CustomPaint(
+            painter: _ReflectionDiagram(
+              _points(spec['source']),
+              _points(spec['candidate']),
+            ),
+          ),
+        );
       case 'clock':
         return Center(
           child: CustomPaint(
@@ -170,6 +180,18 @@ class QuestionDiagram extends StatelessWidget {
       default:
         return const SizedBox.shrink();
     }
+  }
+
+  List<Offset> _points(dynamic value) {
+    if (value is! List) return const [];
+    return [
+      for (final point in value)
+        if (point is List &&
+            point.length == 2 &&
+            point[0] is num &&
+            point[1] is num)
+          Offset((point[0] as num).toDouble(), (point[1] as num).toDouble()),
+    ];
   }
 
   int _count(dynamic value) => value is int ? value.clamp(0, 48) : 0;
@@ -454,6 +476,60 @@ class _RectangleDiagram extends CustomPainter {
       width != oldDelegate.width ||
       height != oldDelegate.height ||
       grid != oldDelegate.grid;
+}
+
+class _ReflectionDiagram extends CustomPainter {
+  const _ReflectionDiagram(this.source, this.candidate);
+  final List<Offset> source;
+  final List<Offset> candidate;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final cell = math.min((size.width - 8) / 10, (size.height - 8) / 4);
+    if (cell <= 0) return;
+    final center = size.width / 2;
+    final top = (size.height - 4 * cell) / 2;
+    Offset position(Offset p) =>
+        Offset(center + p.dx * cell, top + p.dy * cell);
+    final grid = Paint()
+      ..color = const Color(0xFFC5DDE8)
+      ..strokeWidth = 0.8;
+    for (var x = -5; x <= 5; x++) {
+      canvas.drawLine(
+        position(Offset(x.toDouble(), 0)),
+        position(Offset(x.toDouble(), 4)),
+        grid,
+      );
+    }
+    for (var y = 0; y <= 4; y++) {
+      canvas.drawLine(
+        position(Offset(-5, y.toDouble())),
+        position(Offset(5, y.toDouble())),
+        grid,
+      );
+    }
+    final fill = Paint()..color = const Color(0xFF1FA6A0);
+    for (final points in [source, candidate]) {
+      if (points.length < 3) continue;
+      final path = Path()
+        ..moveTo(position(points.first).dx, position(points.first).dy);
+      for (final point in points.skip(1)) {
+        final p = position(point);
+        path.lineTo(p.dx, p.dy);
+      }
+      canvas.drawPath(path..close(), fill);
+    }
+    canvas.drawLine(
+      position(Offset.zero),
+      position(const Offset(0, 4)),
+      Paint()
+        ..color = const Color(0xFF17324D)
+        ..strokeWidth = 1.8,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _ReflectionDiagram oldDelegate) => true;
 }
 
 class _SymmetryDiagram extends CustomPainter {

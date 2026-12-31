@@ -3913,6 +3913,10 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
   }
 
   Widget _questionVisual() {
+    if ((_data['visualSpec'] as Map<String, dynamic>?)?['type'] ==
+        'reflectionChoice') {
+      return const SizedBox.shrink();
+    }
     if (_type == 'pizza') {
       final part = _data['parts'] as int;
       return Center(
@@ -4027,6 +4031,52 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
   }
 
   Widget _interaction() {
+    final spec = _data['visualSpec'] as Map<String, dynamic>?;
+    if (_isDiagramChoice && spec?['type'] == 'reflectionChoice') {
+      final candidates = spec!['candidates'] as List;
+      return GridView(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+          mainAxisExtent: 104,
+        ),
+        children: [
+          for (var i = 0; i < candidates.length; i++)
+            _answerTile(
+              _choices[i],
+              _pairs[-1] == i,
+              () => setState(() => _pairs[-1] = i),
+              height: 104,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: Center(
+                      child: QuestionDiagram(
+                        spec: {
+                          'type': 'reflection',
+                          'source': spec['source'],
+                          'candidate': candidates[i],
+                        },
+                      ),
+                    ),
+                  ),
+                  Text(
+                    _choices[i],
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      );
+    }
     if (_type == 'pizza' || _isDiagramChoice) {
       return GridView(
         shrinkWrap: true,
@@ -4130,9 +4180,11 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
                             }
                             return;
                           }
-                          if (_pickedWord == _pairs.entries
-                              .where((entry) => entry.value == order[i])
-                              .firstOrNull?.key) {
+                          if (_pickedWord ==
+                              _pairs.entries
+                                  .where((entry) => entry.value == order[i])
+                                  .firstOrNull
+                                  ?.key) {
                             _pairs.remove(_pickedWord);
                             _pickedWord = null;
                             return;
