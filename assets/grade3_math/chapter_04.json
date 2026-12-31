@@ -1,0 +1,1580 @@
+{
+  "id": "chapter_04",
+  "version": 8,
+  "title": "ضرب و تقسیم",
+  "description": "دسته‌های مساوی و راه‌های محاسبه",
+  "questions": [
+    {
+      "id": "m1",
+      "skill": "ضرب",
+      "visual": "array",
+      "visualText": "۳ ردیف، در هر ردیف ۴ ستاره",
+      "prompt": "روی هم چند ستاره داریم؟",
+      "hint": "۴ را ۳ بار جمع کن.",
+      "explanation": "۳ ردیف ۴تایی یعنی ۴ + ۴ + ۴ = ۱۲؛ پس ۳ × ۴ = ۱۲.",
+      "choices": [
+        "۷",
+        "۱۰",
+        "۱۲",
+        "۱۴"
+      ],
+      "answer": 2,
+      "alternates": [
+        {
+          "visual": "array",
+          "visualText": "۲ ردیف، هر ردیف ۳ ستاره",
+          "prompt": "روی هم چند ستاره داریم؟",
+          "hint": "۳ را ۲ بار جمع کن.",
+          "explanation": "۲ × ۳ = ۶.",
+          "choices": [
+            "۷",
+            "۶",
+            "۵",
+            "۸"
+          ],
+          "answer": 1,
+          "visualSpec": {
+            "type": "array",
+            "rows": 2,
+            "columns": 3,
+            "symbol": "star"
+          }
+        },
+        {
+          "visual": "array",
+          "visualText": "۷ ردیف، هر ردیف ۴ ستاره",
+          "prompt": "روی هم چند ستاره داریم؟",
+          "hint": "۴ را ۳ بار جمع کن.",
+          "explanation": "۷ × ۴ = ۲۸.",
+          "choices": [
+            "۲۶",
+            "۲۷",
+            "۲۸",
+            "۲۹"
+          ],
+          "answer": 2,
+          "visualSpec": {
+            "type": "array",
+            "rows": 7,
+            "columns": 4,
+            "symbol": "star"
+          }
+        },
+        {
+          "visual": "array",
+          "visualText": "۴ ردیف، هر ردیف ۵ ستاره",
+          "prompt": "روی هم چند ستاره داریم؟",
+          "hint": "۵ را ۴ بار جمع کن.",
+          "explanation": "۴ × ۵ = ۲۰.",
+          "choices": [
+            "۲۱",
+            "۲۰",
+            "۱۹",
+            "۹"
+          ],
+          "answer": 1,
+          "visualSpec": {
+            "type": "array",
+            "rows": 4,
+            "columns": 5,
+            "symbol": "star"
+          }
+        },
+        {
+          "visual": "array",
+          "visualText": "۵ ردیف، هر ردیف ۳ ستاره",
+          "prompt": "روی هم چند ستاره داریم؟",
+          "hint": "۳ را ۵ بار جمع کن.",
+          "explanation": "۵ × ۳ = ۱۵.",
+          "choices": [
+            "۱۶",
+            "۱۵",
+            "۱۴",
+            "۸"
+          ],
+          "answer": 1,
+          "visualSpec": {
+            "type": "array",
+            "rows": 5,
+            "columns": 3,
+            "symbol": "star"
+          }
+        },
+        {
+          "visual": "array",
+          "visualText": "۶ ردیف، هر ردیف ۴ ستاره",
+          "prompt": "روی هم چند ستاره داریم؟",
+          "hint": "۴ را ۶ بار جمع کن.",
+          "explanation": "۶ × ۴ = ۲۴.",
+          "choices": [
+            "۲۵",
+            "۲۴",
+            "۲۳",
+            "۱۰"
+          ],
+          "answer": 1,
+          "visualSpec": {
+            "type": "array",
+            "rows": 6,
+            "columns": 4,
+            "symbol": "star"
+          }
+        }
+      ],
+      "visualSpec": {
+        "type": "array",
+        "rows": 3,
+        "columns": 4,
+        "symbol": "star"
+      },
+      "type": "array"
+    },
+    {
+      "id": "m2",
+      "skill": "تقسیم",
+      "visual": "sharing",
+      "visualText": "۱۲ مهره بین ۳ نفر",
+      "prompt": "اگر ۱۲ مهره را مساوی بین ۳ نفر پخش کنیم، هر نفر چند مهره می‌گیرد؟",
+      "hint": "چند دستهٔ ۳تایی از ۱۲ می‌شود ساخت؟",
+      "explanation": "۱۲ ÷ ۳ = ۴؛ هر نفر ۴ مهره می‌گیرد.",
+      "choices": [
+        "۳",
+        "۴",
+        "۵",
+        "۹"
+      ],
+      "answer": 1,
+      "alternates": [
+        {
+          "visual": "sharing",
+          "visualText": "۶ مهره بین ۲ نفر",
+          "prompt": "اگر مهره‌ها را مساوی پخش کنیم، هر نفر چند مهره می‌گیرد؟",
+          "hint": "دسته‌های برابر بساز.",
+          "explanation": "۶ ÷ ۲ = ۳.",
+          "choices": [
+            "۲",
+            "۴",
+            "۳",
+            "۵"
+          ],
+          "answer": 2,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "۶ مهره بین ۲ نفر",
+                "count": 6,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "visual": "sharing",
+          "visualText": "۱۲ مهره بین ۳ نفر",
+          "prompt": "اگر مهره‌ها را مساوی پخش کنیم، هر نفر چند مهره می‌گیرد؟",
+          "hint": "دسته‌های برابر بساز.",
+          "explanation": "۱۲ ÷ ۳ = ۴.",
+          "choices": [
+            "۳",
+            "۵",
+            "۴",
+            "۶"
+          ],
+          "answer": 2,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "۱۲ مهره بین ۳ نفر",
+                "count": 12,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "visual": "sharing",
+          "visualText": "۲۰ مهره بین ۴ نفر",
+          "prompt": "اگر مهره‌ها را مساوی پخش کنیم، هر نفر چند مهره می‌گیرد؟",
+          "hint": "دسته‌های برابر بساز.",
+          "explanation": "۲۰ ÷ ۴ = ۵.",
+          "choices": [
+            "۴",
+            "۶",
+            "۵",
+            "۷"
+          ],
+          "answer": 2,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "۲۰ مهره بین ۴ نفر",
+                "count": 20,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "visual": "sharing",
+          "visualText": "۳۰ مهره بین ۵ نفر",
+          "prompt": "اگر مهره‌ها را مساوی پخش کنیم، هر نفر چند مهره می‌گیرد؟",
+          "hint": "دسته‌های برابر بساز.",
+          "explanation": "۳۰ ÷ ۵ = ۶.",
+          "choices": [
+            "۵",
+            "۷",
+            "۶",
+            "۸"
+          ],
+          "answer": 2,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "۳۰ مهره بین ۵ نفر",
+                "count": 30,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "visual": "sharing",
+          "visualText": "۴۲ مهره بین ۶ نفر",
+          "prompt": "اگر مهره‌ها را مساوی پخش کنیم، هر نفر چند مهره می‌گیرد؟",
+          "hint": "دسته‌های برابر بساز.",
+          "explanation": "۴۲ ÷ ۶ = ۷.",
+          "choices": [
+            "۶",
+            "۸",
+            "۷",
+            "۹"
+          ],
+          "answer": 2,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "۴۲ مهره بین ۶ نفر",
+                "count": 42,
+                "symbol": "dot"
+              }
+            ]
+          }
+        }
+      ],
+      "visualSpec": {
+        "type": "assortment",
+        "groups": [
+          {
+            "label": "۱۲ مهره بین ۳ نفر",
+            "count": 12,
+            "symbol": "dot"
+          }
+        ]
+      },
+      "type": "assortment"
+    },
+    {
+      "id": "expanded_04_01",
+      "skill": "حاصل ضرب",
+      "prompt": "حاصل ضرب چند است؟",
+      "hint": "ضرب را به جمع تکراری تبدیل کن.",
+      "explanation": "۴ × ۳ = ۱۲.",
+      "choices": [
+        "۱۲",
+        "۱۱",
+        "۱۳",
+        "۲۲"
+      ],
+      "answer": 0,
+      "type": "choice",
+      "visualSpec": {
+        "type": "text",
+        "text": "۴ × ۳"
+      },
+      "alternates": [
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "ضرب را به جمع تکراری تبدیل کن.",
+          "explanation": "۵ × ۴ = ۲۰.",
+          "choices": [
+            "۱۹",
+            "۲۱",
+            "۳۰",
+            "۲۰"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۵ × ۴"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "ضرب را به جمع تکراری تبدیل کن.",
+          "explanation": "۶ × ۵ = ۳۰.",
+          "choices": [
+            "۳۱",
+            "۴۰",
+            "۳۰",
+            "۲۹"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۶ × ۵"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "ضرب را به جمع تکراری تبدیل کن.",
+          "explanation": "۷ × ۶ = ۴۲.",
+          "choices": [
+            "۵۲",
+            "۴۲",
+            "۴۱",
+            "۴۳"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۷ × ۶"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "ضرب را به جمع تکراری تبدیل کن.",
+          "explanation": "۸ × ۷ = ۵۶.",
+          "choices": [
+            "۵۶",
+            "۵۵",
+            "۵۷",
+            "۶۶"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۸ × ۷"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "ضرب را به جمع تکراری تبدیل کن.",
+          "explanation": "۹ × ۸ = ۷۲.",
+          "choices": [
+            "۷۱",
+            "۷۳",
+            "۸۲",
+            "۷۲"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۹ × ۸"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_04_02",
+      "skill": "آرایه",
+      "prompt": "چند ستاره در شکل است؟",
+      "hint": "ردیف‌ها را بشمار.",
+      "explanation": "۴ × ۳ = ۱۲.",
+      "choices": [
+        "۱۳",
+        "۱۱",
+        "۱۴",
+        "۱۲"
+      ],
+      "answer": 3,
+      "type": "array",
+      "visualSpec": {
+        "type": "array",
+        "rows": 4,
+        "columns": 3,
+        "symbol": "star"
+      },
+      "alternates": [
+        {
+          "prompt": "چند ستاره در شکل است؟",
+          "hint": "ردیف‌ها را بشمار.",
+          "explanation": "۵ × ۴ = ۲۰.",
+          "choices": [
+            "۱۹",
+            "۲۲",
+            "۲۰",
+            "۲۱"
+          ],
+          "answer": 2,
+          "type": "array",
+          "visualSpec": {
+            "type": "array",
+            "rows": 5,
+            "columns": 4,
+            "symbol": "star"
+          }
+        },
+        {
+          "prompt": "چند ستاره در شکل است؟",
+          "hint": "ردیف‌ها را بشمار.",
+          "explanation": "۶ × ۵ = ۳۰.",
+          "choices": [
+            "۳۲",
+            "۳۰",
+            "۳۱",
+            "۲۹"
+          ],
+          "answer": 1,
+          "type": "array",
+          "visualSpec": {
+            "type": "array",
+            "rows": 6,
+            "columns": 5,
+            "symbol": "star"
+          }
+        },
+        {
+          "prompt": "چند ستاره در شکل است؟",
+          "hint": "ردیف‌ها را بشمار.",
+          "explanation": "۷ × ۶ = ۴۲.",
+          "choices": [
+            "۴۲",
+            "۴۳",
+            "۴۱",
+            "۴۴"
+          ],
+          "answer": 0,
+          "type": "array",
+          "visualSpec": {
+            "type": "array",
+            "rows": 7,
+            "columns": 6,
+            "symbol": "star"
+          }
+        },
+        {
+          "prompt": "چند ستاره در شکل است؟",
+          "hint": "ردیف‌ها را بشمار.",
+          "explanation": "۸ × ۷ = ۵۶.",
+          "choices": [
+            "۵۷",
+            "۵۵",
+            "۵۸",
+            "۵۶"
+          ],
+          "answer": 3,
+          "type": "array",
+          "visualSpec": {
+            "type": "array",
+            "rows": 8,
+            "columns": 7,
+            "symbol": "star"
+          }
+        },
+        {
+          "prompt": "چند ستاره در شکل است؟",
+          "hint": "ردیف‌ها را بشمار.",
+          "explanation": "۹ × ۸ = ۷۲.",
+          "choices": [
+            "۷۱",
+            "۷۴",
+            "۷۲",
+            "۷۳"
+          ],
+          "answer": 2,
+          "type": "array",
+          "visualSpec": {
+            "type": "array",
+            "rows": 9,
+            "columns": 8,
+            "symbol": "star"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_04_03",
+      "skill": "تقسیم مساوی",
+      "prompt": "۱۲ مهره را بین ۴ نفر مساوی پخش کنیم، سهم هر نفر چند است؟",
+      "hint": "رابطهٔ ضرب و تقسیم را به یاد بیاور.",
+      "explanation": "۱۲ ÷ ۴ = ۳.",
+      "choices": [
+        "۱۳",
+        "۵",
+        "۳",
+        "۴"
+      ],
+      "answer": 2,
+      "type": "choice",
+      "visualSpec": {
+        "type": "none"
+      },
+      "alternates": [
+        {
+          "prompt": "۲۰ مهره را بین ۵ نفر مساوی پخش کنیم، سهم هر نفر چند است؟",
+          "hint": "رابطهٔ ضرب و تقسیم را به یاد بیاور.",
+          "explanation": "۲۰ ÷ ۵ = ۴.",
+          "choices": [
+            "۶",
+            "۴",
+            "۵",
+            "۱۴"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۳۰ مهره را بین ۶ نفر مساوی پخش کنیم، سهم هر نفر چند است؟",
+          "hint": "رابطهٔ ضرب و تقسیم را به یاد بیاور.",
+          "explanation": "۳۰ ÷ ۶ = ۵.",
+          "choices": [
+            "۵",
+            "۶",
+            "۱۵",
+            "۷"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۴۲ مهره را بین ۷ نفر مساوی پخش کنیم، سهم هر نفر چند است؟",
+          "hint": "رابطهٔ ضرب و تقسیم را به یاد بیاور.",
+          "explanation": "۴۲ ÷ ۷ = ۶.",
+          "choices": [
+            "۷",
+            "۱۶",
+            "۸",
+            "۶"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۵۶ مهره را بین ۸ نفر مساوی پخش کنیم، سهم هر نفر چند است؟",
+          "hint": "رابطهٔ ضرب و تقسیم را به یاد بیاور.",
+          "explanation": "۵۶ ÷ ۸ = ۷.",
+          "choices": [
+            "۱۷",
+            "۹",
+            "۷",
+            "۸"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۷۲ مهره را بین ۹ نفر مساوی پخش کنیم، سهم هر نفر چند است؟",
+          "hint": "رابطهٔ ضرب و تقسیم را به یاد بیاور.",
+          "explanation": "۷۲ ÷ ۹ = ۸.",
+          "choices": [
+            "۱۰",
+            "۸",
+            "۹",
+            "۱۸"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_04_04",
+      "skill": "عامل گمشده",
+      "prompt": "عدد گمشده در ضرب چیست؟",
+      "hint": "حاصل را بر عامل معلوم تقسیم کن.",
+      "explanation": "۱۲ ÷ ۴ = ۳.",
+      "choices": [
+        "۵",
+        "۳",
+        "۴",
+        "۱۳"
+      ],
+      "answer": 1,
+      "type": "choice",
+      "visualSpec": {
+        "type": "text",
+        "text": "۴ × ؟ = ۱۲"
+      },
+      "alternates": [
+        {
+          "prompt": "عدد گمشده در ضرب چیست؟",
+          "hint": "حاصل را بر عامل معلوم تقسیم کن.",
+          "explanation": "۲۰ ÷ ۵ = ۴.",
+          "choices": [
+            "۴",
+            "۵",
+            "۱۴",
+            "۶"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۵ × ؟ = ۲۰"
+          }
+        },
+        {
+          "prompt": "عدد گمشده در ضرب چیست؟",
+          "hint": "حاصل را بر عامل معلوم تقسیم کن.",
+          "explanation": "۳۰ ÷ ۶ = ۵.",
+          "choices": [
+            "۶",
+            "۱۵",
+            "۷",
+            "۵"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۶ × ؟ = ۳۰"
+          }
+        },
+        {
+          "prompt": "عدد گمشده در ضرب چیست؟",
+          "hint": "حاصل را بر عامل معلوم تقسیم کن.",
+          "explanation": "۴۲ ÷ ۷ = ۶.",
+          "choices": [
+            "۱۶",
+            "۸",
+            "۶",
+            "۷"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۷ × ؟ = ۴۲"
+          }
+        },
+        {
+          "prompt": "عدد گمشده در ضرب چیست؟",
+          "hint": "حاصل را بر عامل معلوم تقسیم کن.",
+          "explanation": "۵۶ ÷ ۸ = ۷.",
+          "choices": [
+            "۹",
+            "۷",
+            "۸",
+            "۱۷"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۸ × ؟ = ۵۶"
+          }
+        },
+        {
+          "prompt": "عدد گمشده در ضرب چیست؟",
+          "hint": "حاصل را بر عامل معلوم تقسیم کن.",
+          "explanation": "۷۲ ÷ ۹ = ۸.",
+          "choices": [
+            "۸",
+            "۹",
+            "۱۸",
+            "۱۰"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۹ × ؟ = ۷۲"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_04_05",
+      "skill": "مسئلهٔ ضرب",
+      "prompt": "۴ جعبه داریم و در هر جعبه ۳ مداد است. روی هم چند مداد داریم؟",
+      "hint": "تعداد جعبه‌ها را در تعداد مداد هر جعبه ضرب کن.",
+      "explanation": "۴ × ۳ = ۱۲.",
+      "choices": [
+        "۱۲",
+        "۱۱",
+        "۱۳",
+        "۲۲"
+      ],
+      "answer": 0,
+      "type": "choice",
+      "visualSpec": {
+        "type": "none"
+      },
+      "alternates": [
+        {
+          "prompt": "۵ جعبه داریم و در هر جعبه ۴ مداد است. روی هم چند مداد داریم؟",
+          "hint": "تعداد جعبه‌ها را در تعداد مداد هر جعبه ضرب کن.",
+          "explanation": "۵ × ۴ = ۲۰.",
+          "choices": [
+            "۱۹",
+            "۲۱",
+            "۳۰",
+            "۲۰"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۶ جعبه داریم و در هر جعبه ۵ مداد است. روی هم چند مداد داریم؟",
+          "hint": "تعداد جعبه‌ها را در تعداد مداد هر جعبه ضرب کن.",
+          "explanation": "۶ × ۵ = ۳۰.",
+          "choices": [
+            "۳۱",
+            "۴۰",
+            "۳۰",
+            "۲۹"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۷ جعبه داریم و در هر جعبه ۶ مداد است. روی هم چند مداد داریم؟",
+          "hint": "تعداد جعبه‌ها را در تعداد مداد هر جعبه ضرب کن.",
+          "explanation": "۷ × ۶ = ۴۲.",
+          "choices": [
+            "۵۲",
+            "۴۲",
+            "۴۱",
+            "۴۳"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۸ جعبه داریم و در هر جعبه ۷ مداد است. روی هم چند مداد داریم؟",
+          "hint": "تعداد جعبه‌ها را در تعداد مداد هر جعبه ضرب کن.",
+          "explanation": "۸ × ۷ = ۵۶.",
+          "choices": [
+            "۵۶",
+            "۵۵",
+            "۵۷",
+            "۶۶"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۹ جعبه داریم و در هر جعبه ۸ مداد است. روی هم چند مداد داریم؟",
+          "hint": "تعداد جعبه‌ها را در تعداد مداد هر جعبه ضرب کن.",
+          "explanation": "۹ × ۸ = ۷۲.",
+          "choices": [
+            "۷۱",
+            "۷۳",
+            "۸۲",
+            "۷۲"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_04_06",
+      "skill": "جابه‌جایی ضرب",
+      "prompt": "با جابه‌جایی عامل‌ها حاصل چند می‌شود؟",
+      "hint": "جابه‌جایی عامل‌ها حاصل ضرب را عوض نمی‌کند.",
+      "explanation": "۴ × ۳ = ۳ × ۴ = ۱۲.",
+      "choices": [
+        "۱۱",
+        "۱۳",
+        "۲۲",
+        "۱۲"
+      ],
+      "answer": 3,
+      "type": "choice",
+      "visualSpec": {
+        "type": "text",
+        "text": "۳ × ۴"
+      },
+      "alternates": [
+        {
+          "prompt": "با جابه‌جایی عامل‌ها حاصل چند می‌شود؟",
+          "hint": "جابه‌جایی عامل‌ها حاصل ضرب را عوض نمی‌کند.",
+          "explanation": "۵ × ۴ = ۴ × ۵ = ۲۰.",
+          "choices": [
+            "۲۱",
+            "۳۰",
+            "۲۰",
+            "۱۹"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۴ × ۵"
+          }
+        },
+        {
+          "prompt": "با جابه‌جایی عامل‌ها حاصل چند می‌شود؟",
+          "hint": "جابه‌جایی عامل‌ها حاصل ضرب را عوض نمی‌کند.",
+          "explanation": "۶ × ۵ = ۵ × ۶ = ۳۰.",
+          "choices": [
+            "۴۰",
+            "۳۰",
+            "۲۹",
+            "۳۱"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۵ × ۶"
+          }
+        },
+        {
+          "prompt": "با جابه‌جایی عامل‌ها حاصل چند می‌شود؟",
+          "hint": "جابه‌جایی عامل‌ها حاصل ضرب را عوض نمی‌کند.",
+          "explanation": "۷ × ۶ = ۶ × ۷ = ۴۲.",
+          "choices": [
+            "۴۲",
+            "۴۱",
+            "۴۳",
+            "۵۲"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۶ × ۷"
+          }
+        },
+        {
+          "prompt": "با جابه‌جایی عامل‌ها حاصل چند می‌شود؟",
+          "hint": "جابه‌جایی عامل‌ها حاصل ضرب را عوض نمی‌کند.",
+          "explanation": "۸ × ۷ = ۷ × ۸ = ۵۶.",
+          "choices": [
+            "۵۵",
+            "۵۷",
+            "۶۶",
+            "۵۶"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۷ × ۸"
+          }
+        },
+        {
+          "prompt": "با جابه‌جایی عامل‌ها حاصل چند می‌شود؟",
+          "hint": "جابه‌جایی عامل‌ها حاصل ضرب را عوض نمی‌کند.",
+          "explanation": "۹ × ۸ = ۸ × ۹ = ۷۲.",
+          "choices": [
+            "۷۳",
+            "۸۲",
+            "۷۲",
+            "۷۱"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۸ × ۹"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_04_07",
+      "skill": "جمع تکراری",
+      "prompt": "۴ دستهٔ ۳تایی چندتا می‌شود؟",
+      "hint": "به جای جمع تکراری از ضرب استفاده کن.",
+      "explanation": "۳ را ۴ بار جمع می‌کنیم: ۱۲.",
+      "choices": [
+        "۱۳",
+        "۲۲",
+        "۱۲",
+        "۱۱"
+      ],
+      "answer": 2,
+      "type": "choice",
+      "visualSpec": {
+        "type": "none"
+      },
+      "alternates": [
+        {
+          "prompt": "۵ دستهٔ ۴تایی چندتا می‌شود؟",
+          "hint": "به جای جمع تکراری از ضرب استفاده کن.",
+          "explanation": "۴ را ۵ بار جمع می‌کنیم: ۲۰.",
+          "choices": [
+            "۳۰",
+            "۲۰",
+            "۱۹",
+            "۲۱"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۶ دستهٔ ۵تایی چندتا می‌شود؟",
+          "hint": "به جای جمع تکراری از ضرب استفاده کن.",
+          "explanation": "۵ را ۶ بار جمع می‌کنیم: ۳۰.",
+          "choices": [
+            "۳۰",
+            "۲۹",
+            "۳۱",
+            "۴۰"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۷ دستهٔ ۶تایی چندتا می‌شود؟",
+          "hint": "به جای جمع تکراری از ضرب استفاده کن.",
+          "explanation": "۶ را ۷ بار جمع می‌کنیم: ۴۲.",
+          "choices": [
+            "۴۱",
+            "۴۳",
+            "۵۲",
+            "۴۲"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۸ دستهٔ ۷تایی چندتا می‌شود؟",
+          "hint": "به جای جمع تکراری از ضرب استفاده کن.",
+          "explanation": "۷ را ۸ بار جمع می‌کنیم: ۵۶.",
+          "choices": [
+            "۵۷",
+            "۶۶",
+            "۵۶",
+            "۵۵"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۹ دستهٔ ۸تایی چندتا می‌شود؟",
+          "hint": "به جای جمع تکراری از ضرب استفاده کن.",
+          "explanation": "۸ را ۹ بار جمع می‌کنیم: ۷۲.",
+          "choices": [
+            "۸۲",
+            "۷۲",
+            "۷۱",
+            "۷۳"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_04_08",
+      "skill": "گروه‌بندی",
+      "prompt": "اگر ۱۲ شکلات را در بسته‌های ۳تایی بگذاریم، چند بسته داریم؟",
+      "hint": "ببین چند گروه برابر ساخته می‌شود.",
+      "explanation": "۱۲ ÷ ۳ = ۴.",
+      "choices": [
+        "۶",
+        "۴",
+        "۵",
+        "۱۴"
+      ],
+      "answer": 1,
+      "type": "choice",
+      "visualSpec": {
+        "type": "none"
+      },
+      "alternates": [
+        {
+          "prompt": "اگر ۲۰ شکلات را در بسته‌های ۴تایی بگذاریم، چند بسته داریم؟",
+          "hint": "ببین چند گروه برابر ساخته می‌شود.",
+          "explanation": "۲۰ ÷ ۴ = ۵.",
+          "choices": [
+            "۵",
+            "۶",
+            "۱۵",
+            "۷"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "اگر ۳۰ شکلات را در بسته‌های ۵تایی بگذاریم، چند بسته داریم؟",
+          "hint": "ببین چند گروه برابر ساخته می‌شود.",
+          "explanation": "۳۰ ÷ ۵ = ۶.",
+          "choices": [
+            "۷",
+            "۱۶",
+            "۸",
+            "۶"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "اگر ۴۲ شکلات را در بسته‌های ۶تایی بگذاریم، چند بسته داریم؟",
+          "hint": "ببین چند گروه برابر ساخته می‌شود.",
+          "explanation": "۴۲ ÷ ۶ = ۷.",
+          "choices": [
+            "۱۷",
+            "۹",
+            "۷",
+            "۸"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "اگر ۵۶ شکلات را در بسته‌های ۷تایی بگذاریم، چند بسته داریم؟",
+          "hint": "ببین چند گروه برابر ساخته می‌شود.",
+          "explanation": "۵۶ ÷ ۷ = ۸.",
+          "choices": [
+            "۱۰",
+            "۸",
+            "۹",
+            "۱۸"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "اگر ۷۲ شکلات را در بسته‌های ۸تایی بگذاریم، چند بسته داریم؟",
+          "hint": "ببین چند گروه برابر ساخته می‌شود.",
+          "explanation": "۷۲ ÷ ۸ = ۹.",
+          "choices": [
+            "۹",
+            "۱۰",
+            "۱۹",
+            "۱۱"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_04_09",
+      "skill": "ضرب در صفر",
+      "prompt": "حاصل ضرب در صفر چیست؟",
+      "hint": "صفر گروه از هر عدد، صفر می‌شود.",
+      "explanation": "۴ × ۰ = ۰.",
+      "choices": [
+        "۰",
+        "۱",
+        "۱۰",
+        "۲"
+      ],
+      "answer": 0,
+      "type": "choice",
+      "visualSpec": {
+        "type": "text",
+        "text": "۴ × ۰"
+      },
+      "alternates": [
+        {
+          "prompt": "حاصل ضرب در صفر چیست؟",
+          "hint": "صفر گروه از هر عدد، صفر می‌شود.",
+          "explanation": "۵ × ۰ = ۰.",
+          "choices": [
+            "۱",
+            "۱۰",
+            "۲",
+            "۰"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۵ × ۰"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب در صفر چیست؟",
+          "hint": "صفر گروه از هر عدد، صفر می‌شود.",
+          "explanation": "۶ × ۰ = ۰.",
+          "choices": [
+            "۱۰",
+            "۲",
+            "۰",
+            "۱"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۶ × ۰"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب در صفر چیست؟",
+          "hint": "صفر گروه از هر عدد، صفر می‌شود.",
+          "explanation": "۷ × ۰ = ۰.",
+          "choices": [
+            "۲",
+            "۰",
+            "۱",
+            "۱۰"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۷ × ۰"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب در صفر چیست؟",
+          "hint": "صفر گروه از هر عدد، صفر می‌شود.",
+          "explanation": "۸ × ۰ = ۰.",
+          "choices": [
+            "۰",
+            "۱",
+            "۱۰",
+            "۲"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۸ × ۰"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب در صفر چیست؟",
+          "hint": "صفر گروه از هر عدد، صفر می‌شود.",
+          "explanation": "۹ × ۰ = ۰.",
+          "choices": [
+            "۱",
+            "۱۰",
+            "۲",
+            "۰"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۹ × ۰"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_04_10",
+      "skill": "ضرب در یک",
+      "prompt": "حاصل ضرب در یک چیست؟",
+      "hint": "یک گروه از یک عدد همان عدد است.",
+      "explanation": "۴ × ۱ = ۴.",
+      "choices": [
+        "۵",
+        "۱۴",
+        "۶",
+        "۴"
+      ],
+      "answer": 3,
+      "type": "choice",
+      "visualSpec": {
+        "type": "text",
+        "text": "۴ × ۱"
+      },
+      "alternates": [
+        {
+          "prompt": "حاصل ضرب در یک چیست؟",
+          "hint": "یک گروه از یک عدد همان عدد است.",
+          "explanation": "۵ × ۱ = ۵.",
+          "choices": [
+            "۱۵",
+            "۷",
+            "۵",
+            "۶"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۵ × ۱"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب در یک چیست؟",
+          "hint": "یک گروه از یک عدد همان عدد است.",
+          "explanation": "۶ × ۱ = ۶.",
+          "choices": [
+            "۸",
+            "۶",
+            "۷",
+            "۱۶"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۶ × ۱"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب در یک چیست؟",
+          "hint": "یک گروه از یک عدد همان عدد است.",
+          "explanation": "۷ × ۱ = ۷.",
+          "choices": [
+            "۷",
+            "۸",
+            "۱۷",
+            "۹"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۷ × ۱"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب در یک چیست؟",
+          "hint": "یک گروه از یک عدد همان عدد است.",
+          "explanation": "۸ × ۱ = ۸.",
+          "choices": [
+            "۹",
+            "۱۸",
+            "۱۰",
+            "۸"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۸ × ۱"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب در یک چیست؟",
+          "hint": "یک گروه از یک عدد همان عدد است.",
+          "explanation": "۹ × ۱ = ۹.",
+          "choices": [
+            "۱۹",
+            "۱۱",
+            "۹",
+            "۱۰"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۹ × ۱"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_04_11",
+      "skill": "مسئلهٔ ترکیبی",
+      "prompt": "۴ سبد سیب داریم. هر سبد ۳ سیب دارد و ۴ سیب جدا هم هست. چند سیب داریم؟",
+      "hint": "اول تعداد سیب‌های سبدها را حساب کن.",
+      "explanation": "۴ × ۳ + ۴ = ۱۶.",
+      "choices": [
+        "۱۷",
+        "۲۶",
+        "۱۶",
+        "۱۵"
+      ],
+      "answer": 2,
+      "type": "choice",
+      "visualSpec": {
+        "type": "none"
+      },
+      "alternates": [
+        {
+          "prompt": "۵ سبد سیب داریم. هر سبد ۴ سیب دارد و ۵ سیب جدا هم هست. چند سیب داریم؟",
+          "hint": "اول تعداد سیب‌های سبدها را حساب کن.",
+          "explanation": "۵ × ۴ + ۵ = ۲۵.",
+          "choices": [
+            "۳۵",
+            "۲۵",
+            "۲۴",
+            "۲۶"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۶ سبد سیب داریم. هر سبد ۵ سیب دارد و ۶ سیب جدا هم هست. چند سیب داریم؟",
+          "hint": "اول تعداد سیب‌های سبدها را حساب کن.",
+          "explanation": "۶ × ۵ + ۶ = ۳۶.",
+          "choices": [
+            "۳۶",
+            "۳۵",
+            "۳۷",
+            "۴۶"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۷ سبد سیب داریم. هر سبد ۶ سیب دارد و ۷ سیب جدا هم هست. چند سیب داریم؟",
+          "hint": "اول تعداد سیب‌های سبدها را حساب کن.",
+          "explanation": "۷ × ۶ + ۷ = ۴۹.",
+          "choices": [
+            "۴۸",
+            "۵۰",
+            "۵۹",
+            "۴۹"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۸ سبد سیب داریم. هر سبد ۷ سیب دارد و ۸ سیب جدا هم هست. چند سیب داریم؟",
+          "hint": "اول تعداد سیب‌های سبدها را حساب کن.",
+          "explanation": "۸ × ۷ + ۸ = ۶۴.",
+          "choices": [
+            "۶۵",
+            "۷۴",
+            "۶۴",
+            "۶۳"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۹ سبد سیب داریم. هر سبد ۸ سیب دارد و ۹ سیب جدا هم هست. چند سیب داریم؟",
+          "hint": "اول تعداد سیب‌های سبدها را حساب کن.",
+          "explanation": "۹ × ۸ + ۹ = ۸۱.",
+          "choices": [
+            "۹۱",
+            "۸۱",
+            "۸۰",
+            "۸۲"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_04_12",
+      "skill": "تعداد ردیف‌ها",
+      "prompt": "در هر ردیف ۳ مهره است. برای ساختن ۱۲ مهره چند ردیف لازم است؟",
+      "hint": "تعداد کل را بر تعداد هر ردیف تقسیم کن.",
+      "explanation": "۱۲ ÷ ۳ = ۴.",
+      "choices": [
+        "۶",
+        "۴",
+        "۵",
+        "۱۴"
+      ],
+      "answer": 1,
+      "type": "choice",
+      "visualSpec": {
+        "type": "none"
+      },
+      "alternates": [
+        {
+          "prompt": "در هر ردیف ۴ مهره است. برای ساختن ۲۰ مهره چند ردیف لازم است؟",
+          "hint": "تعداد کل را بر تعداد هر ردیف تقسیم کن.",
+          "explanation": "۲۰ ÷ ۴ = ۵.",
+          "choices": [
+            "۵",
+            "۶",
+            "۱۵",
+            "۷"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "در هر ردیف ۵ مهره است. برای ساختن ۳۰ مهره چند ردیف لازم است؟",
+          "hint": "تعداد کل را بر تعداد هر ردیف تقسیم کن.",
+          "explanation": "۳۰ ÷ ۵ = ۶.",
+          "choices": [
+            "۷",
+            "۱۶",
+            "۸",
+            "۶"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "در هر ردیف ۶ مهره است. برای ساختن ۴۲ مهره چند ردیف لازم است؟",
+          "hint": "تعداد کل را بر تعداد هر ردیف تقسیم کن.",
+          "explanation": "۴۲ ÷ ۶ = ۷.",
+          "choices": [
+            "۱۷",
+            "۹",
+            "۷",
+            "۸"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "در هر ردیف ۷ مهره است. برای ساختن ۵۶ مهره چند ردیف لازم است؟",
+          "hint": "تعداد کل را بر تعداد هر ردیف تقسیم کن.",
+          "explanation": "۵۶ ÷ ۷ = ۸.",
+          "choices": [
+            "۱۰",
+            "۸",
+            "۹",
+            "۱۸"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "در هر ردیف ۸ مهره است. برای ساختن ۷۲ مهره چند ردیف لازم است؟",
+          "hint": "تعداد کل را بر تعداد هر ردیف تقسیم کن.",
+          "explanation": "۷۲ ÷ ۸ = ۹.",
+          "choices": [
+            "۹",
+            "۱۰",
+            "۱۹",
+            "۱۱"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "practiceItems": [
+    {
+      "type": "apples",
+      "variants": [
+        {
+          "prompt": "۴ ردیف داریم، هر ردیف ۶ سیب. روی هم چند سیب؟",
+          "hint": "۶ را ۴ بار با هم جمع کن.",
+          "explanation": "۴ × ۶ = ۲۴",
+          "rows": 4,
+          "per": 6
+        },
+        {
+          "prompt": "۳ ردیف داریم، هر ردیف ۵ سیب. روی هم چند سیب؟",
+          "hint": "۵ را ۳ بار با هم جمع کن.",
+          "explanation": "۳ × ۵ = ۱۵",
+          "rows": 3,
+          "per": 5
+        },
+        {
+          "prompt": "۵ ردیف داریم، هر ردیف ۴ سیب. روی هم چند سیب؟",
+          "hint": "۴ را ۵ بار با هم جمع کن.",
+          "explanation": "۵ × ۴ = ۲۰",
+          "rows": 5,
+          "per": 4
+        },
+        {
+          "prompt": "۳ ردیف داریم، هر ردیف ۷ سیب. روی هم چند سیب؟",
+          "hint": "۷ را ۳ بار با هم جمع کن.",
+          "explanation": "۳ × ۷ = ۲۱",
+          "rows": 3,
+          "per": 7
+        },
+        {
+          "prompt": "۶ ردیف داریم، هر ردیف ۴ سیب. روی هم چند سیب؟",
+          "hint": "۴ را ۶ بار با هم جمع کن.",
+          "explanation": "۶ × ۴ = ۲۴",
+          "rows": 6,
+          "per": 4
+        },
+        {
+          "prompt": "۴ ردیف داریم، هر ردیف ۵ سیب. روی هم چند سیب؟",
+          "hint": "۵ را ۴ بار با هم جمع کن.",
+          "explanation": "۴ × ۵ = ۲۰",
+          "rows": 4,
+          "per": 5
+        }
+      ]
+    }
+  ],
+  "progressVersion": 3
+}

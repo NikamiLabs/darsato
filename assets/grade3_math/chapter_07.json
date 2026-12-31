@@ -1,0 +1,2687 @@
+{
+  "id": "chapter_07",
+  "version": 6,
+  "title": "آمار و احتمال",
+  "description": "جدول داده‌ها، احتمال و نمودار",
+  "questions": [
+    {
+      "id": "s1",
+      "skill": "جدول داده‌ها",
+      "visual": "chart",
+      "visualText": "سیب ۵ رأی | موز ۳ رأی | انگور ۲ رأی",
+      "prompt": "کدام میوه بیشترین رأی را گرفته است؟",
+      "hint": "عددهای کنار میوه‌ها را مقایسه کن.",
+      "explanation": "۵ از ۳ و ۲ بیشتر است؛ سیب بیشترین رأی را دارد.",
+      "choices": [
+        "سیب",
+        "موز",
+        "انگور",
+        "همه برابر"
+      ],
+      "answer": 0,
+      "alternates": [
+        {
+          "visual": "chart",
+          "visualText": "سیب ۴ رأی | موز ۳ رأی | انگور ۲ رأی",
+          "prompt": "کدام میوه بیشترین رأی را گرفته است؟",
+          "hint": "عددهای کنار میوه‌ها را مقایسه کن.",
+          "explanation": "سیب بیشترین رأی را دارد.",
+          "choices": [
+            "سیب",
+            "موز",
+            "انگور",
+            "همه برابر"
+          ],
+          "answer": 0,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "سیب",
+                "count": 4,
+                "symbol": "apple"
+              },
+              {
+                "label": "موز",
+                "count": 3,
+                "symbol": "star"
+              },
+              {
+                "label": "انگور",
+                "count": 2,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "visual": "chart",
+          "visualText": "سیب ۴ رأی | موز ۳ رأی | انگور ۵ رأی",
+          "prompt": "کدام میوه بیشترین رأی را گرفته است؟",
+          "hint": "عددهای کنار میوه‌ها را مقایسه کن.",
+          "explanation": "انگور بیشترین رأی را دارد.",
+          "choices": [
+            "سیب",
+            "موز",
+            "انگور",
+            "همه برابر"
+          ],
+          "answer": 2,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "سیب",
+                "count": 4,
+                "symbol": "apple"
+              },
+              {
+                "label": "موز",
+                "count": 3,
+                "symbol": "star"
+              },
+              {
+                "label": "انگور",
+                "count": 5,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "visual": "chart",
+          "visualText": "سیب ۴ رأی | موز ۶ رأی | انگور ۵ رأی",
+          "prompt": "کدام میوه بیشترین رأی را گرفته است؟",
+          "hint": "عددهای کنار میوه‌ها را مقایسه کن.",
+          "explanation": "موز بیشترین رأی را دارد.",
+          "choices": [
+            "سیب",
+            "موز",
+            "انگور",
+            "همه برابر"
+          ],
+          "answer": 1,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "سیب",
+                "count": 4,
+                "symbol": "apple"
+              },
+              {
+                "label": "موز",
+                "count": 6,
+                "symbol": "star"
+              },
+              {
+                "label": "انگور",
+                "count": 5,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "visual": "chart",
+          "visualText": "سیب ۷ رأی | موز ۶ رأی | انگور ۵ رأی",
+          "prompt": "کدام میوه بیشترین رأی را گرفته است؟",
+          "hint": "عددهای کنار میوه‌ها را مقایسه کن.",
+          "explanation": "سیب بیشترین رأی را دارد.",
+          "choices": [
+            "سیب",
+            "موز",
+            "انگور",
+            "همه برابر"
+          ],
+          "answer": 0,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "سیب",
+                "count": 7,
+                "symbol": "apple"
+              },
+              {
+                "label": "موز",
+                "count": 6,
+                "symbol": "star"
+              },
+              {
+                "label": "انگور",
+                "count": 5,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "visual": "chart",
+          "visualText": "سیب ۷ رأی | موز ۶ رأی | انگور ۸ رأی",
+          "prompt": "کدام میوه بیشترین رأی را گرفته است؟",
+          "hint": "عددهای کنار میوه‌ها را مقایسه کن.",
+          "explanation": "انگور بیشترین رأی را دارد.",
+          "choices": [
+            "سیب",
+            "موز",
+            "انگور",
+            "همه برابر"
+          ],
+          "answer": 2,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "سیب",
+                "count": 7,
+                "symbol": "apple"
+              },
+              {
+                "label": "موز",
+                "count": 6,
+                "symbol": "star"
+              },
+              {
+                "label": "انگور",
+                "count": 8,
+                "symbol": "blue"
+              }
+            ]
+          }
+        }
+      ],
+      "visualSpec": {
+        "type": "assortment",
+        "groups": [
+          {
+            "label": "سیب",
+            "count": 5,
+            "symbol": "apple"
+          },
+          {
+            "label": "موز",
+            "count": 3,
+            "symbol": "star"
+          },
+          {
+            "label": "انگور",
+            "count": 2,
+            "symbol": "blue"
+          }
+        ]
+      },
+      "type": "assortment"
+    },
+    {
+      "id": "s2",
+      "skill": "احتمال",
+      "visual": "probability",
+      "visualText": "کیسه‌ای با ۵ مهرهٔ قرمز و ۱ مهرهٔ آبی",
+      "prompt": "اگر بدون نگاه یک مهره برداریم، کدام رنگ احتمال بیشتری دارد؟",
+      "hint": "رنگی که مهره‌های بیشتری دارد شانس بیشتری دارد.",
+      "explanation": "۵ مهرهٔ قرمز و ۱ آبی داریم؛ پس قرمز احتمال بیشتری دارد.",
+      "choices": [
+        "قرمز",
+        "آبی",
+        "برابرند",
+        "هیچ‌کدام"
+      ],
+      "answer": 0,
+      "alternates": [
+        {
+          "visual": "probability",
+          "visualText": "کیسه‌ای با ۳ مهرهٔ قرمز و ۶ مهرهٔ آبی",
+          "prompt": "کدام رنگ احتمال بیشتری دارد؟",
+          "hint": "تعداد مهره‌های هر رنگ را مقایسه کن.",
+          "explanation": "قرمز ۳ و آبی ۶ مهره دارد؛ پاسخ: آبی.",
+          "choices": [
+            "قرمز",
+            "آبی",
+            "برابرند",
+            "هیچ‌کدام"
+          ],
+          "answer": 1,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 3,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 6,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "visual": "probability",
+          "visualText": "کیسه‌ای با ۴ مهرهٔ قرمز و ۵ مهرهٔ آبی",
+          "prompt": "کدام رنگ احتمال بیشتری دارد؟",
+          "hint": "تعداد مهره‌های هر رنگ را مقایسه کن.",
+          "explanation": "قرمز ۴ و آبی ۵ مهره دارد؛ پاسخ: آبی.",
+          "choices": [
+            "قرمز",
+            "آبی",
+            "برابرند",
+            "هیچ‌کدام"
+          ],
+          "answer": 1,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 4,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 5,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "visual": "probability",
+          "visualText": "کیسه‌ای با ۵ مهرهٔ قرمز و ۴ مهرهٔ آبی",
+          "prompt": "کدام رنگ احتمال بیشتری دارد؟",
+          "hint": "تعداد مهره‌های هر رنگ را مقایسه کن.",
+          "explanation": "قرمز ۵ و آبی ۴ مهره دارد؛ پاسخ: قرمز.",
+          "choices": [
+            "قرمز",
+            "آبی",
+            "برابرند",
+            "هیچ‌کدام"
+          ],
+          "answer": 0,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 5,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 4,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "visual": "probability",
+          "visualText": "کیسه‌ای با ۶ مهرهٔ قرمز و ۳ مهرهٔ آبی",
+          "prompt": "کدام رنگ احتمال بیشتری دارد؟",
+          "hint": "تعداد مهره‌های هر رنگ را مقایسه کن.",
+          "explanation": "قرمز ۶ و آبی ۳ مهره دارد؛ پاسخ: قرمز.",
+          "choices": [
+            "قرمز",
+            "آبی",
+            "برابرند",
+            "هیچ‌کدام"
+          ],
+          "answer": 0,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 6,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 3,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "visual": "probability",
+          "visualText": "کیسه‌ای با ۷ مهرهٔ قرمز و ۲ مهرهٔ آبی",
+          "prompt": "کدام رنگ احتمال بیشتری دارد؟",
+          "hint": "تعداد مهره‌های هر رنگ را مقایسه کن.",
+          "explanation": "قرمز ۷ و آبی ۲ مهره دارد؛ پاسخ: قرمز.",
+          "choices": [
+            "قرمز",
+            "آبی",
+            "برابرند",
+            "هیچ‌کدام"
+          ],
+          "answer": 0,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 7,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 2,
+                "symbol": "blue"
+              }
+            ]
+          }
+        }
+      ],
+      "visualSpec": {
+        "type": "assortment",
+        "groups": [
+          {
+            "label": "قرمز",
+            "count": 5,
+            "symbol": "red"
+          },
+          {
+            "label": "آبی",
+            "count": 1,
+            "symbol": "blue"
+          }
+        ]
+      },
+      "type": "assortment"
+    },
+    {
+      "id": "expanded_07_01",
+      "skill": "جمع داده‌ها",
+      "prompt": "روی هم چند مهره داریم؟",
+      "hint": "تعداد مهره‌های هر رنگ را جمع کن.",
+      "explanation": "۴ + ۳ + ۲ = ۹.",
+      "choices": [
+        "۹",
+        "۱۰",
+        "۱۹",
+        "۱۱"
+      ],
+      "answer": 0,
+      "type": "choice",
+      "visualSpec": {
+        "type": "assortment",
+        "groups": [
+          {
+            "label": "قرمز",
+            "count": 4,
+            "symbol": "red"
+          },
+          {
+            "label": "آبی",
+            "count": 3,
+            "symbol": "blue"
+          },
+          {
+            "label": "بنفش",
+            "count": 2,
+            "symbol": "dot"
+          }
+        ]
+      },
+      "alternates": [
+        {
+          "prompt": "روی هم چند مهره داریم؟",
+          "hint": "تعداد مهره‌های هر رنگ را جمع کن.",
+          "explanation": "۵ + ۴ + ۳ = ۱۲.",
+          "choices": [
+            "۱۱",
+            "۱۳",
+            "۲۲",
+            "۱۲"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 5,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 4,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 3,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "روی هم چند مهره داریم؟",
+          "hint": "تعداد مهره‌های هر رنگ را جمع کن.",
+          "explanation": "۶ + ۵ + ۴ = ۱۵.",
+          "choices": [
+            "۱۶",
+            "۲۵",
+            "۱۵",
+            "۱۴"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 6,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 5,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 4,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "روی هم چند مهره داریم؟",
+          "hint": "تعداد مهره‌های هر رنگ را جمع کن.",
+          "explanation": "۷ + ۶ + ۵ = ۱۸.",
+          "choices": [
+            "۲۸",
+            "۱۸",
+            "۱۷",
+            "۱۹"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 7,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 6,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 5,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "روی هم چند مهره داریم؟",
+          "hint": "تعداد مهره‌های هر رنگ را جمع کن.",
+          "explanation": "۸ + ۷ + ۶ = ۲۱.",
+          "choices": [
+            "۲۱",
+            "۲۰",
+            "۲۲",
+            "۳۱"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 8,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 7,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 6,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "روی هم چند مهره داریم؟",
+          "hint": "تعداد مهره‌های هر رنگ را جمع کن.",
+          "explanation": "۹ + ۸ + ۷ = ۲۴.",
+          "choices": [
+            "۲۳",
+            "۲۵",
+            "۳۴",
+            "۲۴"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 9,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 8,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 7,
+                "symbol": "dot"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_07_02",
+      "skill": "بیشترین فراوانی",
+      "prompt": "کدام رنگ بیشترین مهره را دارد؟",
+      "hint": "تعداد هر رنگ را مقایسه کن.",
+      "explanation": "قرمز ۴ مهره دارد و از دو رنگ دیگر بیشتر است.",
+      "choices": [
+        "آبی",
+        "بنفش",
+        "برابرند",
+        "قرمز"
+      ],
+      "answer": 3,
+      "type": "choice",
+      "visualSpec": {
+        "type": "assortment",
+        "groups": [
+          {
+            "label": "قرمز",
+            "count": 4,
+            "symbol": "red"
+          },
+          {
+            "label": "آبی",
+            "count": 3,
+            "symbol": "blue"
+          },
+          {
+            "label": "بنفش",
+            "count": 2,
+            "symbol": "dot"
+          }
+        ]
+      },
+      "alternates": [
+        {
+          "prompt": "کدام رنگ بیشترین مهره را دارد؟",
+          "hint": "تعداد هر رنگ را مقایسه کن.",
+          "explanation": "قرمز ۵ مهره دارد و از دو رنگ دیگر بیشتر است.",
+          "choices": [
+            "بنفش",
+            "برابرند",
+            "قرمز",
+            "آبی"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 5,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 4,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 3,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "کدام رنگ بیشترین مهره را دارد؟",
+          "hint": "تعداد هر رنگ را مقایسه کن.",
+          "explanation": "قرمز ۶ مهره دارد و از دو رنگ دیگر بیشتر است.",
+          "choices": [
+            "برابرند",
+            "قرمز",
+            "آبی",
+            "بنفش"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 6,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 5,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 4,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "کدام رنگ بیشترین مهره را دارد؟",
+          "hint": "تعداد هر رنگ را مقایسه کن.",
+          "explanation": "قرمز ۷ مهره دارد و از دو رنگ دیگر بیشتر است.",
+          "choices": [
+            "قرمز",
+            "آبی",
+            "بنفش",
+            "برابرند"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 7,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 6,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 5,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "کدام رنگ بیشترین مهره را دارد؟",
+          "hint": "تعداد هر رنگ را مقایسه کن.",
+          "explanation": "قرمز ۸ مهره دارد و از دو رنگ دیگر بیشتر است.",
+          "choices": [
+            "آبی",
+            "بنفش",
+            "برابرند",
+            "قرمز"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 8,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 7,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 6,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "کدام رنگ بیشترین مهره را دارد؟",
+          "hint": "تعداد هر رنگ را مقایسه کن.",
+          "explanation": "قرمز ۹ مهره دارد و از دو رنگ دیگر بیشتر است.",
+          "choices": [
+            "بنفش",
+            "برابرند",
+            "قرمز",
+            "آبی"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 9,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 8,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 7,
+                "symbol": "dot"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_07_03",
+      "skill": "کمترین فراوانی",
+      "prompt": "کدام رنگ کمترین مهره را دارد؟",
+      "hint": "کوچک‌ترین تعداد را پیدا کن.",
+      "explanation": "بنفش ۲ مهره دارد و کمترین است.",
+      "choices": [
+        "آبی",
+        "برابرند",
+        "بنفش",
+        "قرمز"
+      ],
+      "answer": 2,
+      "type": "choice",
+      "visualSpec": {
+        "type": "assortment",
+        "groups": [
+          {
+            "label": "قرمز",
+            "count": 4,
+            "symbol": "red"
+          },
+          {
+            "label": "آبی",
+            "count": 3,
+            "symbol": "blue"
+          },
+          {
+            "label": "بنفش",
+            "count": 2,
+            "symbol": "dot"
+          }
+        ]
+      },
+      "alternates": [
+        {
+          "prompt": "کدام رنگ کمترین مهره را دارد؟",
+          "hint": "کوچک‌ترین تعداد را پیدا کن.",
+          "explanation": "بنفش ۳ مهره دارد و کمترین است.",
+          "choices": [
+            "برابرند",
+            "بنفش",
+            "قرمز",
+            "آبی"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 5,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 4,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 3,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "کدام رنگ کمترین مهره را دارد؟",
+          "hint": "کوچک‌ترین تعداد را پیدا کن.",
+          "explanation": "بنفش ۴ مهره دارد و کمترین است.",
+          "choices": [
+            "بنفش",
+            "قرمز",
+            "آبی",
+            "برابرند"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 6,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 5,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 4,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "کدام رنگ کمترین مهره را دارد؟",
+          "hint": "کوچک‌ترین تعداد را پیدا کن.",
+          "explanation": "بنفش ۵ مهره دارد و کمترین است.",
+          "choices": [
+            "قرمز",
+            "آبی",
+            "برابرند",
+            "بنفش"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 7,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 6,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 5,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "کدام رنگ کمترین مهره را دارد؟",
+          "hint": "کوچک‌ترین تعداد را پیدا کن.",
+          "explanation": "بنفش ۶ مهره دارد و کمترین است.",
+          "choices": [
+            "آبی",
+            "برابرند",
+            "بنفش",
+            "قرمز"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 8,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 7,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 6,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "کدام رنگ کمترین مهره را دارد؟",
+          "hint": "کوچک‌ترین تعداد را پیدا کن.",
+          "explanation": "بنفش ۷ مهره دارد و کمترین است.",
+          "choices": [
+            "برابرند",
+            "بنفش",
+            "قرمز",
+            "آبی"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 9,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 8,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 7,
+                "symbol": "dot"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_07_04",
+      "skill": "اختلاف فراوانی",
+      "prompt": "تعداد مهره‌های قرمز چندتا بیشتر از بنفش است؟",
+      "hint": "تعداد بنفش را از قرمز کم کن.",
+      "explanation": "۴ − ۲ = ۲.",
+      "choices": [
+        "۴",
+        "۲",
+        "۳",
+        "۱۲"
+      ],
+      "answer": 1,
+      "type": "choice",
+      "visualSpec": {
+        "type": "assortment",
+        "groups": [
+          {
+            "label": "قرمز",
+            "count": 4,
+            "symbol": "red"
+          },
+          {
+            "label": "آبی",
+            "count": 3,
+            "symbol": "blue"
+          },
+          {
+            "label": "بنفش",
+            "count": 2,
+            "symbol": "dot"
+          }
+        ]
+      },
+      "alternates": [
+        {
+          "prompt": "تعداد مهره‌های قرمز چندتا بیشتر از بنفش است؟",
+          "hint": "تعداد بنفش را از قرمز کم کن.",
+          "explanation": "۵ − ۳ = ۲.",
+          "choices": [
+            "۲",
+            "۳",
+            "۱۲",
+            "۴"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 5,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 4,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 3,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "تعداد مهره‌های قرمز چندتا بیشتر از بنفش است؟",
+          "hint": "تعداد بنفش را از قرمز کم کن.",
+          "explanation": "۶ − ۴ = ۲.",
+          "choices": [
+            "۳",
+            "۱۲",
+            "۴",
+            "۲"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 6,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 5,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 4,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "تعداد مهره‌های قرمز چندتا بیشتر از بنفش است؟",
+          "hint": "تعداد بنفش را از قرمز کم کن.",
+          "explanation": "۷ − ۵ = ۲.",
+          "choices": [
+            "۱۲",
+            "۴",
+            "۲",
+            "۳"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 7,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 6,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 5,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "تعداد مهره‌های قرمز چندتا بیشتر از بنفش است؟",
+          "hint": "تعداد بنفش را از قرمز کم کن.",
+          "explanation": "۸ − ۶ = ۲.",
+          "choices": [
+            "۴",
+            "۲",
+            "۳",
+            "۱۲"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 8,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 7,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 6,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "تعداد مهره‌های قرمز چندتا بیشتر از بنفش است؟",
+          "hint": "تعداد بنفش را از قرمز کم کن.",
+          "explanation": "۹ − ۷ = ۲.",
+          "choices": [
+            "۲",
+            "۳",
+            "۱۲",
+            "۴"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 9,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 8,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 7,
+                "symbol": "dot"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_07_05",
+      "skill": "ترکیب گروه‌ها",
+      "prompt": "اگر مهره‌های آبی و بنفش را کنار هم بگذاریم، چند مهره می‌شود؟",
+      "hint": "دو گروه را جمع کن.",
+      "explanation": "۳ + ۲ = ۵.",
+      "choices": [
+        "۵",
+        "۶",
+        "۱۵",
+        "۷"
+      ],
+      "answer": 0,
+      "type": "choice",
+      "visualSpec": {
+        "type": "assortment",
+        "groups": [
+          {
+            "label": "قرمز",
+            "count": 4,
+            "symbol": "red"
+          },
+          {
+            "label": "آبی",
+            "count": 3,
+            "symbol": "blue"
+          },
+          {
+            "label": "بنفش",
+            "count": 2,
+            "symbol": "dot"
+          }
+        ]
+      },
+      "alternates": [
+        {
+          "prompt": "اگر مهره‌های آبی و بنفش را کنار هم بگذاریم، چند مهره می‌شود؟",
+          "hint": "دو گروه را جمع کن.",
+          "explanation": "۴ + ۳ = ۷.",
+          "choices": [
+            "۸",
+            "۱۷",
+            "۹",
+            "۷"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 5,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 4,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 3,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "اگر مهره‌های آبی و بنفش را کنار هم بگذاریم، چند مهره می‌شود؟",
+          "hint": "دو گروه را جمع کن.",
+          "explanation": "۵ + ۴ = ۹.",
+          "choices": [
+            "۱۹",
+            "۱۱",
+            "۹",
+            "۱۰"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 6,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 5,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 4,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "اگر مهره‌های آبی و بنفش را کنار هم بگذاریم، چند مهره می‌شود؟",
+          "hint": "دو گروه را جمع کن.",
+          "explanation": "۶ + ۵ = ۱۱.",
+          "choices": [
+            "۲۱",
+            "۱۱",
+            "۱۰",
+            "۱۲"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 7,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 6,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 5,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "اگر مهره‌های آبی و بنفش را کنار هم بگذاریم، چند مهره می‌شود؟",
+          "hint": "دو گروه را جمع کن.",
+          "explanation": "۷ + ۶ = ۱۳.",
+          "choices": [
+            "۱۳",
+            "۱۲",
+            "۱۴",
+            "۲۳"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 8,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 7,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 6,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "اگر مهره‌های آبی و بنفش را کنار هم بگذاریم، چند مهره می‌شود؟",
+          "hint": "دو گروه را جمع کن.",
+          "explanation": "۸ + ۷ = ۱۵.",
+          "choices": [
+            "۱۴",
+            "۱۶",
+            "۲۵",
+            "۱۵"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 9,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 8,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 7,
+                "symbol": "dot"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_07_06",
+      "skill": "شانس بیشتر",
+      "prompt": "اگر یک مهره را بدون نگاه برداریم، کدام رنگ شانس بیشتری دارد؟",
+      "hint": "رنگی که مهره‌های بیشتری دارد شانس بیشتری دارد.",
+      "explanation": "تعداد مهره‌های قرمز بیشتر است.",
+      "choices": [
+        "آبی",
+        "بنفش",
+        "همه برابرند",
+        "قرمز"
+      ],
+      "answer": 3,
+      "type": "choice",
+      "visualSpec": {
+        "type": "assortment",
+        "groups": [
+          {
+            "label": "قرمز",
+            "count": 4,
+            "symbol": "red"
+          },
+          {
+            "label": "آبی",
+            "count": 3,
+            "symbol": "blue"
+          },
+          {
+            "label": "بنفش",
+            "count": 2,
+            "symbol": "dot"
+          }
+        ]
+      },
+      "alternates": [
+        {
+          "prompt": "اگر یک مهره را بدون نگاه برداریم، کدام رنگ شانس بیشتری دارد؟",
+          "hint": "رنگی که مهره‌های بیشتری دارد شانس بیشتری دارد.",
+          "explanation": "تعداد مهره‌های قرمز بیشتر است.",
+          "choices": [
+            "بنفش",
+            "همه برابرند",
+            "قرمز",
+            "آبی"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 5,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 4,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 3,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "اگر یک مهره را بدون نگاه برداریم، کدام رنگ شانس بیشتری دارد؟",
+          "hint": "رنگی که مهره‌های بیشتری دارد شانس بیشتری دارد.",
+          "explanation": "تعداد مهره‌های قرمز بیشتر است.",
+          "choices": [
+            "همه برابرند",
+            "قرمز",
+            "آبی",
+            "بنفش"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 6,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 5,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 4,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "اگر یک مهره را بدون نگاه برداریم، کدام رنگ شانس بیشتری دارد؟",
+          "hint": "رنگی که مهره‌های بیشتری دارد شانس بیشتری دارد.",
+          "explanation": "تعداد مهره‌های قرمز بیشتر است.",
+          "choices": [
+            "قرمز",
+            "آبی",
+            "بنفش",
+            "همه برابرند"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 7,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 6,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 5,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "اگر یک مهره را بدون نگاه برداریم، کدام رنگ شانس بیشتری دارد؟",
+          "hint": "رنگی که مهره‌های بیشتری دارد شانس بیشتری دارد.",
+          "explanation": "تعداد مهره‌های قرمز بیشتر است.",
+          "choices": [
+            "آبی",
+            "بنفش",
+            "همه برابرند",
+            "قرمز"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 8,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 7,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 6,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "اگر یک مهره را بدون نگاه برداریم، کدام رنگ شانس بیشتری دارد؟",
+          "hint": "رنگی که مهره‌های بیشتری دارد شانس بیشتری دارد.",
+          "explanation": "تعداد مهره‌های قرمز بیشتر است.",
+          "choices": [
+            "بنفش",
+            "همه برابرند",
+            "قرمز",
+            "آبی"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 9,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 8,
+                "symbol": "blue"
+              },
+              {
+                "label": "بنفش",
+                "count": 7,
+                "symbol": "dot"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_07_07",
+      "skill": "ناممکن",
+      "prompt": "در کیسه فقط مهرهٔ قرمز داریم. برداشتن مهرهٔ آبی چگونه است؟",
+      "hint": "رنگ مهره‌های موجود را بررسی کن.",
+      "explanation": "همهٔ ۴ مهره قرمزند؛ آبی وجود ندارد.",
+      "choices": [
+        "حتمی",
+        "هم‌شانس",
+        "ناممکن",
+        "ممکن"
+      ],
+      "answer": 2,
+      "type": "choice",
+      "visualSpec": {
+        "type": "assortment",
+        "groups": [
+          {
+            "label": "قرمز",
+            "count": 4,
+            "symbol": "red"
+          }
+        ]
+      },
+      "alternates": [
+        {
+          "prompt": "در کیسه فقط مهرهٔ قرمز داریم. برداشتن مهرهٔ آبی چگونه است؟",
+          "hint": "رنگ مهره‌های موجود را بررسی کن.",
+          "explanation": "همهٔ ۵ مهره قرمزند؛ آبی وجود ندارد.",
+          "choices": [
+            "هم‌شانس",
+            "ناممکن",
+            "ممکن",
+            "حتمی"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 5,
+                "symbol": "red"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "در کیسه فقط مهرهٔ قرمز داریم. برداشتن مهرهٔ آبی چگونه است؟",
+          "hint": "رنگ مهره‌های موجود را بررسی کن.",
+          "explanation": "همهٔ ۶ مهره قرمزند؛ آبی وجود ندارد.",
+          "choices": [
+            "ناممکن",
+            "ممکن",
+            "حتمی",
+            "هم‌شانس"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 6,
+                "symbol": "red"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "در کیسه فقط مهرهٔ قرمز داریم. برداشتن مهرهٔ آبی چگونه است؟",
+          "hint": "رنگ مهره‌های موجود را بررسی کن.",
+          "explanation": "همهٔ ۷ مهره قرمزند؛ آبی وجود ندارد.",
+          "choices": [
+            "ممکن",
+            "حتمی",
+            "هم‌شانس",
+            "ناممکن"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 7,
+                "symbol": "red"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "در کیسه فقط مهرهٔ قرمز داریم. برداشتن مهرهٔ آبی چگونه است؟",
+          "hint": "رنگ مهره‌های موجود را بررسی کن.",
+          "explanation": "همهٔ ۸ مهره قرمزند؛ آبی وجود ندارد.",
+          "choices": [
+            "حتمی",
+            "هم‌شانس",
+            "ناممکن",
+            "ممکن"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 8,
+                "symbol": "red"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "در کیسه فقط مهرهٔ قرمز داریم. برداشتن مهرهٔ آبی چگونه است؟",
+          "hint": "رنگ مهره‌های موجود را بررسی کن.",
+          "explanation": "همهٔ ۹ مهره قرمزند؛ آبی وجود ندارد.",
+          "choices": [
+            "هم‌شانس",
+            "ناممکن",
+            "ممکن",
+            "حتمی"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 9,
+                "symbol": "red"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_07_08",
+      "skill": "حتمی",
+      "prompt": "در کیسه فقط مهرهٔ آبی داریم. برداشتن مهرهٔ آبی چگونه است؟",
+      "hint": "آیا همهٔ مهره‌ها آبی‌اند؟",
+      "explanation": "هر مهره‌ای برداریم آبی است.",
+      "choices": [
+        "هم‌شانس",
+        "حتمی",
+        "ناممکن",
+        "کم‌احتمال"
+      ],
+      "answer": 1,
+      "type": "choice",
+      "visualSpec": {
+        "type": "assortment",
+        "groups": [
+          {
+            "label": "آبی",
+            "count": 3,
+            "symbol": "blue"
+          }
+        ]
+      },
+      "alternates": [
+        {
+          "prompt": "در کیسه فقط مهرهٔ آبی داریم. برداشتن مهرهٔ آبی چگونه است؟",
+          "hint": "آیا همهٔ مهره‌ها آبی‌اند؟",
+          "explanation": "هر مهره‌ای برداریم آبی است.",
+          "choices": [
+            "حتمی",
+            "ناممکن",
+            "کم‌احتمال",
+            "هم‌شانس"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "آبی",
+                "count": 4,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "در کیسه فقط مهرهٔ آبی داریم. برداشتن مهرهٔ آبی چگونه است؟",
+          "hint": "آیا همهٔ مهره‌ها آبی‌اند؟",
+          "explanation": "هر مهره‌ای برداریم آبی است.",
+          "choices": [
+            "ناممکن",
+            "کم‌احتمال",
+            "هم‌شانس",
+            "حتمی"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "آبی",
+                "count": 5,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "در کیسه فقط مهرهٔ آبی داریم. برداشتن مهرهٔ آبی چگونه است؟",
+          "hint": "آیا همهٔ مهره‌ها آبی‌اند؟",
+          "explanation": "هر مهره‌ای برداریم آبی است.",
+          "choices": [
+            "کم‌احتمال",
+            "هم‌شانس",
+            "حتمی",
+            "ناممکن"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "آبی",
+                "count": 6,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "در کیسه فقط مهرهٔ آبی داریم. برداشتن مهرهٔ آبی چگونه است؟",
+          "hint": "آیا همهٔ مهره‌ها آبی‌اند؟",
+          "explanation": "هر مهره‌ای برداریم آبی است.",
+          "choices": [
+            "هم‌شانس",
+            "حتمی",
+            "ناممکن",
+            "کم‌احتمال"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "آبی",
+                "count": 7,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "در کیسه فقط مهرهٔ آبی داریم. برداشتن مهرهٔ آبی چگونه است؟",
+          "hint": "آیا همهٔ مهره‌ها آبی‌اند؟",
+          "explanation": "هر مهره‌ای برداریم آبی است.",
+          "choices": [
+            "حتمی",
+            "ناممکن",
+            "کم‌احتمال",
+            "هم‌شانس"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "آبی",
+                "count": 8,
+                "symbol": "blue"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_07_09",
+      "skill": "شانس برابر",
+      "prompt": "کیسه به تعداد برابر مهرهٔ قرمز و آبی دارد. شانس کدام بیشتر است؟",
+      "hint": "تعداد هر دو رنگ را بشمار.",
+      "explanation": "از هر رنگ ۳ مهره داریم؛ شانس برابر است.",
+      "choices": [
+        "برابرند",
+        "قرمز",
+        "آبی",
+        "هیچ‌کدام ممکن نیست"
+      ],
+      "answer": 0,
+      "type": "choice",
+      "visualSpec": {
+        "type": "assortment",
+        "groups": [
+          {
+            "label": "قرمز",
+            "count": 3,
+            "symbol": "red"
+          },
+          {
+            "label": "آبی",
+            "count": 3,
+            "symbol": "blue"
+          }
+        ]
+      },
+      "alternates": [
+        {
+          "prompt": "کیسه به تعداد برابر مهرهٔ قرمز و آبی دارد. شانس کدام بیشتر است؟",
+          "hint": "تعداد هر دو رنگ را بشمار.",
+          "explanation": "از هر رنگ ۴ مهره داریم؛ شانس برابر است.",
+          "choices": [
+            "قرمز",
+            "آبی",
+            "هیچ‌کدام ممکن نیست",
+            "برابرند"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 4,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 4,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "کیسه به تعداد برابر مهرهٔ قرمز و آبی دارد. شانس کدام بیشتر است؟",
+          "hint": "تعداد هر دو رنگ را بشمار.",
+          "explanation": "از هر رنگ ۵ مهره داریم؛ شانس برابر است.",
+          "choices": [
+            "آبی",
+            "هیچ‌کدام ممکن نیست",
+            "برابرند",
+            "قرمز"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 5,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 5,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "کیسه به تعداد برابر مهرهٔ قرمز و آبی دارد. شانس کدام بیشتر است؟",
+          "hint": "تعداد هر دو رنگ را بشمار.",
+          "explanation": "از هر رنگ ۶ مهره داریم؛ شانس برابر است.",
+          "choices": [
+            "هیچ‌کدام ممکن نیست",
+            "برابرند",
+            "قرمز",
+            "آبی"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 6,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 6,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "کیسه به تعداد برابر مهرهٔ قرمز و آبی دارد. شانس کدام بیشتر است؟",
+          "hint": "تعداد هر دو رنگ را بشمار.",
+          "explanation": "از هر رنگ ۷ مهره داریم؛ شانس برابر است.",
+          "choices": [
+            "برابرند",
+            "قرمز",
+            "آبی",
+            "هیچ‌کدام ممکن نیست"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 7,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 7,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "کیسه به تعداد برابر مهرهٔ قرمز و آبی دارد. شانس کدام بیشتر است؟",
+          "hint": "تعداد هر دو رنگ را بشمار.",
+          "explanation": "از هر رنگ ۸ مهره داریم؛ شانس برابر است.",
+          "choices": [
+            "قرمز",
+            "آبی",
+            "هیچ‌کدام ممکن نیست",
+            "برابرند"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "قرمز",
+                "count": 8,
+                "symbol": "red"
+              },
+              {
+                "label": "آبی",
+                "count": 8,
+                "symbol": "blue"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_07_10",
+      "skill": "خواندن نمودار",
+      "prompt": "در نمودار، تعداد رأی‌های گزینهٔ الف چندتاست؟",
+      "hint": "نقطه‌های گروه الف را بشمار.",
+      "explanation": "گروه الف ۴ نقطه دارد.",
+      "choices": [
+        "۵",
+        "۱۴",
+        "۶",
+        "۴"
+      ],
+      "answer": 3,
+      "type": "choice",
+      "visualSpec": {
+        "type": "assortment",
+        "groups": [
+          {
+            "label": "الف",
+            "count": 4,
+            "symbol": "red"
+          },
+          {
+            "label": "ب",
+            "count": 3,
+            "symbol": "blue"
+          }
+        ]
+      },
+      "alternates": [
+        {
+          "prompt": "در نمودار، تعداد رأی‌های گزینهٔ الف چندتاست؟",
+          "hint": "نقطه‌های گروه الف را بشمار.",
+          "explanation": "گروه الف ۵ نقطه دارد.",
+          "choices": [
+            "۱۵",
+            "۷",
+            "۵",
+            "۶"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "الف",
+                "count": 5,
+                "symbol": "red"
+              },
+              {
+                "label": "ب",
+                "count": 4,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "در نمودار، تعداد رأی‌های گزینهٔ الف چندتاست؟",
+          "hint": "نقطه‌های گروه الف را بشمار.",
+          "explanation": "گروه الف ۶ نقطه دارد.",
+          "choices": [
+            "۸",
+            "۶",
+            "۷",
+            "۱۶"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "الف",
+                "count": 6,
+                "symbol": "red"
+              },
+              {
+                "label": "ب",
+                "count": 5,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "در نمودار، تعداد رأی‌های گزینهٔ الف چندتاست؟",
+          "hint": "نقطه‌های گروه الف را بشمار.",
+          "explanation": "گروه الف ۷ نقطه دارد.",
+          "choices": [
+            "۷",
+            "۸",
+            "۱۷",
+            "۹"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "الف",
+                "count": 7,
+                "symbol": "red"
+              },
+              {
+                "label": "ب",
+                "count": 6,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "در نمودار، تعداد رأی‌های گزینهٔ الف چندتاست؟",
+          "hint": "نقطه‌های گروه الف را بشمار.",
+          "explanation": "گروه الف ۸ نقطه دارد.",
+          "choices": [
+            "۹",
+            "۱۸",
+            "۱۰",
+            "۸"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "الف",
+                "count": 8,
+                "symbol": "red"
+              },
+              {
+                "label": "ب",
+                "count": 7,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "در نمودار، تعداد رأی‌های گزینهٔ الف چندتاست؟",
+          "hint": "نقطه‌های گروه الف را بشمار.",
+          "explanation": "گروه الف ۹ نقطه دارد.",
+          "choices": [
+            "۱۹",
+            "۱۱",
+            "۹",
+            "۱۰"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "الف",
+                "count": 9,
+                "symbol": "red"
+              },
+              {
+                "label": "ب",
+                "count": 8,
+                "symbol": "blue"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_07_11",
+      "skill": "مجموع رأی‌ها",
+      "prompt": "در یک نظرسنجی، گروه الف رأی دارد و گروه ب هم رأی دارد. مجموع رأی‌ها چندتاست؟",
+      "hint": "رأی‌های دو گروه را جمع کن.",
+      "explanation": "۴ + ۳ = ۷.",
+      "choices": [
+        "۱۷",
+        "۹",
+        "۷",
+        "۸"
+      ],
+      "answer": 2,
+      "type": "choice",
+      "visualSpec": {
+        "type": "assortment",
+        "groups": [
+          {
+            "label": "الف",
+            "count": 4,
+            "symbol": "red"
+          },
+          {
+            "label": "ب",
+            "count": 3,
+            "symbol": "blue"
+          }
+        ]
+      },
+      "alternates": [
+        {
+          "prompt": "در یک نظرسنجی، گروه الف رأی دارد و گروه ب هم رأی دارد. مجموع رأی‌ها چندتاست؟",
+          "hint": "رأی‌های دو گروه را جمع کن.",
+          "explanation": "۵ + ۴ = ۹.",
+          "choices": [
+            "۱۱",
+            "۹",
+            "۱۰",
+            "۱۹"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "الف",
+                "count": 5,
+                "symbol": "red"
+              },
+              {
+                "label": "ب",
+                "count": 4,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "در یک نظرسنجی، گروه الف رأی دارد و گروه ب هم رأی دارد. مجموع رأی‌ها چندتاست؟",
+          "hint": "رأی‌های دو گروه را جمع کن.",
+          "explanation": "۶ + ۵ = ۱۱.",
+          "choices": [
+            "۱۱",
+            "۱۰",
+            "۱۲",
+            "۲۱"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "الف",
+                "count": 6,
+                "symbol": "red"
+              },
+              {
+                "label": "ب",
+                "count": 5,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "در یک نظرسنجی، گروه الف رأی دارد و گروه ب هم رأی دارد. مجموع رأی‌ها چندتاست؟",
+          "hint": "رأی‌های دو گروه را جمع کن.",
+          "explanation": "۷ + ۶ = ۱۳.",
+          "choices": [
+            "۱۲",
+            "۱۴",
+            "۲۳",
+            "۱۳"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "الف",
+                "count": 7,
+                "symbol": "red"
+              },
+              {
+                "label": "ب",
+                "count": 6,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "در یک نظرسنجی، گروه الف رأی دارد و گروه ب هم رأی دارد. مجموع رأی‌ها چندتاست؟",
+          "hint": "رأی‌های دو گروه را جمع کن.",
+          "explanation": "۸ + ۷ = ۱۵.",
+          "choices": [
+            "۱۶",
+            "۲۵",
+            "۱۵",
+            "۱۴"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "الف",
+                "count": 8,
+                "symbol": "red"
+              },
+              {
+                "label": "ب",
+                "count": 7,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "در یک نظرسنجی، گروه الف رأی دارد و گروه ب هم رأی دارد. مجموع رأی‌ها چندتاست؟",
+          "hint": "رأی‌های دو گروه را جمع کن.",
+          "explanation": "۹ + ۸ = ۱۷.",
+          "choices": [
+            "۲۷",
+            "۱۷",
+            "۱۶",
+            "۱۸"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "الف",
+                "count": 9,
+                "symbol": "red"
+              },
+              {
+                "label": "ب",
+                "count": 8,
+                "symbol": "blue"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_07_12",
+      "skill": "تغییر داده",
+      "prompt": "اگر به گروه ب یک رأی اضافه شود، تعداد رأی‌هایش چند می‌شود؟",
+      "hint": "یک واحد به تعداد گروه ب اضافه کن.",
+      "explanation": "۳ + ۱ = ۴.",
+      "choices": [
+        "۶",
+        "۴",
+        "۵",
+        "۱۴"
+      ],
+      "answer": 1,
+      "type": "choice",
+      "visualSpec": {
+        "type": "assortment",
+        "groups": [
+          {
+            "label": "الف",
+            "count": 4,
+            "symbol": "red"
+          },
+          {
+            "label": "ب",
+            "count": 3,
+            "symbol": "blue"
+          }
+        ]
+      },
+      "alternates": [
+        {
+          "prompt": "اگر به گروه ب یک رأی اضافه شود، تعداد رأی‌هایش چند می‌شود؟",
+          "hint": "یک واحد به تعداد گروه ب اضافه کن.",
+          "explanation": "۴ + ۱ = ۵.",
+          "choices": [
+            "۵",
+            "۶",
+            "۱۵",
+            "۷"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "الف",
+                "count": 5,
+                "symbol": "red"
+              },
+              {
+                "label": "ب",
+                "count": 4,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "اگر به گروه ب یک رأی اضافه شود، تعداد رأی‌هایش چند می‌شود؟",
+          "hint": "یک واحد به تعداد گروه ب اضافه کن.",
+          "explanation": "۵ + ۱ = ۶.",
+          "choices": [
+            "۷",
+            "۱۶",
+            "۸",
+            "۶"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "الف",
+                "count": 6,
+                "symbol": "red"
+              },
+              {
+                "label": "ب",
+                "count": 5,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "اگر به گروه ب یک رأی اضافه شود، تعداد رأی‌هایش چند می‌شود؟",
+          "hint": "یک واحد به تعداد گروه ب اضافه کن.",
+          "explanation": "۶ + ۱ = ۷.",
+          "choices": [
+            "۱۷",
+            "۹",
+            "۷",
+            "۸"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "الف",
+                "count": 7,
+                "symbol": "red"
+              },
+              {
+                "label": "ب",
+                "count": 6,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "اگر به گروه ب یک رأی اضافه شود، تعداد رأی‌هایش چند می‌شود؟",
+          "hint": "یک واحد به تعداد گروه ب اضافه کن.",
+          "explanation": "۷ + ۱ = ۸.",
+          "choices": [
+            "۱۰",
+            "۸",
+            "۹",
+            "۱۸"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "الف",
+                "count": 8,
+                "symbol": "red"
+              },
+              {
+                "label": "ب",
+                "count": 7,
+                "symbol": "blue"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": "اگر به گروه ب یک رأی اضافه شود، تعداد رأی‌هایش چند می‌شود؟",
+          "hint": "یک واحد به تعداد گروه ب اضافه کن.",
+          "explanation": "۸ + ۱ = ۹.",
+          "choices": [
+            "۹",
+            "۱۰",
+            "۱۹",
+            "۱۱"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "الف",
+                "count": 9,
+                "symbol": "red"
+              },
+              {
+                "label": "ب",
+                "count": 8,
+                "symbol": "blue"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_07_13",
+      "skill": "انتخاب نمودار",
+      "prompt": "برای نمایش تعداد رأی هر گزینه، کدام نمودار مناسب است؟",
+      "hint": "دنبال روشی باش که تعدادها را نشان دهد.",
+      "explanation": "نمودار تصویری تعداد رأی هر گزینه را نشان می‌دهد.",
+      "choices": [
+        "نمودار تصویری",
+        "ساعت",
+        "خط‌کش",
+        "نقشهٔ شهر"
+      ],
+      "answer": 0,
+      "type": "choice",
+      "visualSpec": {
+        "type": "text",
+        "text": "الف: ۴ رأی، ب: ۳ رأی"
+      },
+      "alternates": [
+        {
+          "prompt": "برای نمایش تعداد رأی هر گزینه، کدام نمودار مناسب است؟",
+          "hint": "دنبال روشی باش که تعدادها را نشان دهد.",
+          "explanation": "نمودار تصویری تعداد رأی هر گزینه را نشان می‌دهد.",
+          "choices": [
+            "ساعت",
+            "خط‌کش",
+            "نقشهٔ شهر",
+            "نمودار تصویری"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "الف: ۵ رأی، ب: ۴ رأی"
+          }
+        },
+        {
+          "prompt": "برای نمایش تعداد رأی هر گزینه، کدام نمودار مناسب است؟",
+          "hint": "دنبال روشی باش که تعدادها را نشان دهد.",
+          "explanation": "نمودار تصویری تعداد رأی هر گزینه را نشان می‌دهد.",
+          "choices": [
+            "خط‌کش",
+            "نقشهٔ شهر",
+            "نمودار تصویری",
+            "ساعت"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "الف: ۶ رأی، ب: ۵ رأی"
+          }
+        },
+        {
+          "prompt": "برای نمایش تعداد رأی هر گزینه، کدام نمودار مناسب است؟",
+          "hint": "دنبال روشی باش که تعدادها را نشان دهد.",
+          "explanation": "نمودار تصویری تعداد رأی هر گزینه را نشان می‌دهد.",
+          "choices": [
+            "نقشهٔ شهر",
+            "نمودار تصویری",
+            "ساعت",
+            "خط‌کش"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "الف: ۷ رأی، ب: ۶ رأی"
+          }
+        },
+        {
+          "prompt": "برای نمایش تعداد رأی هر گزینه، کدام نمودار مناسب است؟",
+          "hint": "دنبال روشی باش که تعدادها را نشان دهد.",
+          "explanation": "نمودار تصویری تعداد رأی هر گزینه را نشان می‌دهد.",
+          "choices": [
+            "نمودار تصویری",
+            "ساعت",
+            "خط‌کش",
+            "نقشهٔ شهر"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "الف: ۸ رأی، ب: ۷ رأی"
+          }
+        },
+        {
+          "prompt": "برای نمایش تعداد رأی هر گزینه، کدام نمودار مناسب است؟",
+          "hint": "دنبال روشی باش که تعدادها را نشان دهد.",
+          "explanation": "نمودار تصویری تعداد رأی هر گزینه را نشان می‌دهد.",
+          "choices": [
+            "ساعت",
+            "خط‌کش",
+            "نقشهٔ شهر",
+            "نمودار تصویری"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "الف: ۹ رأی، ب: ۸ رأی"
+          }
+        }
+      ]
+    }
+  ],
+  "progressVersion": 2
+}

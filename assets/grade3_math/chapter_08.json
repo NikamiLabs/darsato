@@ -1,0 +1,1643 @@
+{
+  "id": "chapter_08",
+  "version": 7,
+  "title": "ضرب عددها",
+  "description": "ضرب در ۱۰، محاسبه و تقسیم با باقی‌مانده",
+  "questions": [
+    {
+      "id": "x1",
+      "skill": "ضرب در عدد ۱۰",
+      "visual": "array",
+      "visualText": "۷ دستهٔ ۱۰تایی",
+      "prompt": "۷ دستهٔ ۱۰تایی چندتا می‌شود؟",
+      "hint": "در ضرب عددهای یک‌رقمی در ۱۰، یک صفر به آخر عدد اضافه می‌شود.",
+      "explanation": "۷ × ۱۰ = ۷۰.",
+      "choices": [
+        "۱۷",
+        "۶۰",
+        "۷۰",
+        "۷۰۰"
+      ],
+      "answer": 2,
+      "alternates": [
+        {
+          "visual": "array",
+          "visualText": "۲ دستهٔ ۱۰تایی",
+          "prompt": "۲ دستهٔ ۱۰تایی چندتا می‌شود؟",
+          "hint": "یک صفر به آخر عدد اضافه کن.",
+          "explanation": "۲ × ۱۰ = ۲۰.",
+          "choices": [
+            "۱۲",
+            "۲۰",
+            "۲۰۰",
+            "۲۱"
+          ],
+          "answer": 1,
+          "visualSpec": {
+            "type": "array",
+            "rows": 2,
+            "columns": 10,
+            "symbol": "dot"
+          }
+        },
+        {
+          "visual": "array",
+          "visualText": "۳ دستهٔ ۱۰تایی",
+          "prompt": "۳ دستهٔ ۱۰تایی چندتا می‌شود؟",
+          "hint": "یک صفر به آخر عدد اضافه کن.",
+          "explanation": "۳ × ۱۰ = ۳۰.",
+          "choices": [
+            "۱۳",
+            "۳۰",
+            "۳۰۰",
+            "۳۱"
+          ],
+          "answer": 1,
+          "visualSpec": {
+            "type": "array",
+            "rows": 3,
+            "columns": 10,
+            "symbol": "dot"
+          }
+        },
+        {
+          "visual": "array",
+          "visualText": "۴ دستهٔ ۱۰تایی",
+          "prompt": "۴ دستهٔ ۱۰تایی چندتا می‌شود؟",
+          "hint": "یک صفر به آخر عدد اضافه کن.",
+          "explanation": "۴ × ۱۰ = ۴۰.",
+          "choices": [
+            "۱۴",
+            "۴۰",
+            "۴۰۰",
+            "۴۱"
+          ],
+          "answer": 1,
+          "visualSpec": {
+            "type": "array",
+            "rows": 4,
+            "columns": 10,
+            "symbol": "dot"
+          }
+        },
+        {
+          "visual": "array",
+          "visualText": "۵ دستهٔ ۱۰تایی",
+          "prompt": "۵ دستهٔ ۱۰تایی چندتا می‌شود؟",
+          "hint": "یک صفر به آخر عدد اضافه کن.",
+          "explanation": "۵ × ۱۰ = ۵۰.",
+          "choices": [
+            "۱۵",
+            "۵۰",
+            "۵۰۰",
+            "۵۱"
+          ],
+          "answer": 1,
+          "visualSpec": {
+            "type": "array",
+            "rows": 5,
+            "columns": 10,
+            "symbol": "dot"
+          }
+        },
+        {
+          "visual": "array",
+          "visualText": "۶ دستهٔ ۱۰تایی",
+          "prompt": "۶ دستهٔ ۱۰تایی چندتا می‌شود؟",
+          "hint": "یک صفر به آخر عدد اضافه کن.",
+          "explanation": "۶ × ۱۰ = ۶۰.",
+          "choices": [
+            "۱۶",
+            "۶۰",
+            "۶۰۰",
+            "۶۱"
+          ],
+          "answer": 1,
+          "visualSpec": {
+            "type": "array",
+            "rows": 6,
+            "columns": 10,
+            "symbol": "dot"
+          }
+        }
+      ],
+      "visualSpec": {
+        "type": "array",
+        "rows": 7,
+        "columns": 10,
+        "symbol": "dot"
+      },
+      "type": "array"
+    },
+    {
+      "id": "x2",
+      "skill": "تقسیم با باقی‌مانده",
+      "visual": "remainder",
+      "visualText": "۱۷ شکلات بین ۵ نفر",
+      "prompt": "اگر ۱۷ شکلات را بین ۵ نفر مساوی پخش کنیم، چندتا باقی می‌ماند؟",
+      "hint": "۵ تا ۵ تا گروه‌بندی کن.",
+      "explanation": "هر نفر ۳ شکلات می‌گیرد؛ ۱۵ تا پخش می‌شود و ۲ تا باقی می‌ماند.",
+      "choices": [
+        "۰",
+        "۱",
+        "۲",
+        "۳"
+      ],
+      "answer": 2,
+      "alternates": [
+        {
+          "visual": "remainder",
+          "visualText": "۱۰ شکلات بین ۴ نفر",
+          "prompt": "اگر ۱۰ شکلات را مساوی پخش کنیم، چندتا باقی می‌ماند؟",
+          "hint": "بزرگ‌ترین مضرب مناسب را پیدا کن.",
+          "explanation": "۱۰ = ۴ × ۲ + ۲.",
+          "choices": [
+            "۰",
+            "۱",
+            "۲",
+            "۳"
+          ],
+          "answer": 2,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "۱۰ شکلات بین ۴ نفر",
+                "count": 10,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "visual": "remainder",
+          "visualText": "۱۸ شکلات بین ۵ نفر",
+          "prompt": "اگر ۱۸ شکلات را مساوی پخش کنیم، چندتا باقی می‌ماند؟",
+          "hint": "بزرگ‌ترین مضرب مناسب را پیدا کن.",
+          "explanation": "۱۸ = ۵ × ۳ + ۳.",
+          "choices": [
+            "۰",
+            "۱",
+            "۲",
+            "۳"
+          ],
+          "answer": 3,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "۱۸ شکلات بین ۵ نفر",
+                "count": 18,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "visual": "remainder",
+          "visualText": "۲۵ شکلات بین ۶ نفر",
+          "prompt": "اگر ۲۵ شکلات را مساوی پخش کنیم، چندتا باقی می‌ماند؟",
+          "hint": "بزرگ‌ترین مضرب مناسب را پیدا کن.",
+          "explanation": "۲۵ = ۶ × ۴ + ۱.",
+          "choices": [
+            "۰",
+            "۱",
+            "۲",
+            "۳"
+          ],
+          "answer": 1,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "۲۵ شکلات بین ۶ نفر",
+                "count": 25,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "visual": "remainder",
+          "visualText": "۳۷ شکلات بین ۷ نفر",
+          "prompt": "اگر ۳۷ شکلات را مساوی پخش کنیم، چندتا باقی می‌ماند؟",
+          "hint": "بزرگ‌ترین مضرب مناسب را پیدا کن.",
+          "explanation": "۳۷ = ۷ × ۵ + ۲.",
+          "choices": [
+            "۰",
+            "۱",
+            "۲",
+            "۳"
+          ],
+          "answer": 2,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "۳۷ شکلات بین ۷ نفر",
+                "count": 37,
+                "symbol": "dot"
+              }
+            ]
+          }
+        },
+        {
+          "visual": "remainder",
+          "visualText": "۵۱ شکلات بین ۸ نفر",
+          "prompt": "اگر ۵۱ شکلات را مساوی پخش کنیم، چندتا باقی می‌ماند؟",
+          "hint": "بزرگ‌ترین مضرب مناسب را پیدا کن.",
+          "explanation": "۵۱ = ۸ × ۶ + ۳.",
+          "choices": [
+            "۰",
+            "۱",
+            "۲",
+            "۳"
+          ],
+          "answer": 3,
+          "visualSpec": {
+            "type": "assortment",
+            "groups": [
+              {
+                "label": "۵۱ شکلات بین ۸ نفر",
+                "count": 51,
+                "symbol": "dot"
+              }
+            ]
+          }
+        }
+      ],
+      "visualSpec": {
+        "type": "assortment",
+        "groups": [
+          {
+            "label": "۱۷ شکلات بین ۵ نفر",
+            "count": 17,
+            "symbol": "dot"
+          }
+        ]
+      },
+      "type": "assortment"
+    },
+    {
+      "id": "expanded_08_01",
+      "skill": "ضرب در ده",
+      "prompt": "حاصل ضرب در ۱۰ چیست؟",
+      "hint": "یک صفر به آخر عدد اضافه کن.",
+      "explanation": "۱۳ × ۱۰ = ۱۳۰.",
+      "choices": [
+        "۱۳۰",
+        "۱۲۹",
+        "۱۳۱",
+        "۱۴۰"
+      ],
+      "answer": 0,
+      "type": "choice",
+      "visualSpec": {
+        "type": "text",
+        "text": "۱۳ × ۱۰"
+      },
+      "alternates": [
+        {
+          "prompt": "حاصل ضرب در ۱۰ چیست؟",
+          "hint": "یک صفر به آخر عدد اضافه کن.",
+          "explanation": "۱۴ × ۱۰ = ۱۴۰.",
+          "choices": [
+            "۱۳۹",
+            "۱۴۱",
+            "۱۵۰",
+            "۱۴۰"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۴ × ۱۰"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب در ۱۰ چیست؟",
+          "hint": "یک صفر به آخر عدد اضافه کن.",
+          "explanation": "۱۵ × ۱۰ = ۱۵۰.",
+          "choices": [
+            "۱۵۱",
+            "۱۶۰",
+            "۱۵۰",
+            "۱۴۹"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۵ × ۱۰"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب در ۱۰ چیست؟",
+          "hint": "یک صفر به آخر عدد اضافه کن.",
+          "explanation": "۱۶ × ۱۰ = ۱۶۰.",
+          "choices": [
+            "۱۷۰",
+            "۱۶۰",
+            "۱۵۹",
+            "۱۶۱"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۶ × ۱۰"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب در ۱۰ چیست؟",
+          "hint": "یک صفر به آخر عدد اضافه کن.",
+          "explanation": "۱۷ × ۱۰ = ۱۷۰.",
+          "choices": [
+            "۱۷۰",
+            "۱۶۹",
+            "۱۷۱",
+            "۱۸۰"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۷ × ۱۰"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب در ۱۰ چیست؟",
+          "hint": "یک صفر به آخر عدد اضافه کن.",
+          "explanation": "۱۸ × ۱۰ = ۱۸۰.",
+          "choices": [
+            "۱۷۹",
+            "۱۸۱",
+            "۱۹۰",
+            "۱۸۰"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۸ × ۱۰"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_08_02",
+      "skill": "ضرب در صد",
+      "prompt": "حاصل ضرب در ۱۰۰ چیست؟",
+      "hint": "دو صفر به آخر عدد اضافه کن.",
+      "explanation": "۱۳ × ۱۰۰ = ۱۳۰۰.",
+      "choices": [
+        "۱۲۹۹",
+        "۱۳۰۱",
+        "۱۳۱۰",
+        "۱۳۰۰"
+      ],
+      "answer": 3,
+      "type": "choice",
+      "visualSpec": {
+        "type": "text",
+        "text": "۱۳ × ۱۰۰"
+      },
+      "alternates": [
+        {
+          "prompt": "حاصل ضرب در ۱۰۰ چیست؟",
+          "hint": "دو صفر به آخر عدد اضافه کن.",
+          "explanation": "۱۴ × ۱۰۰ = ۱۴۰۰.",
+          "choices": [
+            "۱۴۰۱",
+            "۱۴۱۰",
+            "۱۴۰۰",
+            "۱۳۹۹"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۴ × ۱۰۰"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب در ۱۰۰ چیست؟",
+          "hint": "دو صفر به آخر عدد اضافه کن.",
+          "explanation": "۱۵ × ۱۰۰ = ۱۵۰۰.",
+          "choices": [
+            "۱۵۱۰",
+            "۱۵۰۰",
+            "۱۴۹۹",
+            "۱۵۰۱"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۵ × ۱۰۰"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب در ۱۰۰ چیست؟",
+          "hint": "دو صفر به آخر عدد اضافه کن.",
+          "explanation": "۱۶ × ۱۰۰ = ۱۶۰۰.",
+          "choices": [
+            "۱۶۰۰",
+            "۱۵۹۹",
+            "۱۶۰۱",
+            "۱۶۱۰"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۶ × ۱۰۰"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب در ۱۰۰ چیست؟",
+          "hint": "دو صفر به آخر عدد اضافه کن.",
+          "explanation": "۱۷ × ۱۰۰ = ۱۷۰۰.",
+          "choices": [
+            "۱۶۹۹",
+            "۱۷۰۱",
+            "۱۷۱۰",
+            "۱۷۰۰"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۷ × ۱۰۰"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب در ۱۰۰ چیست؟",
+          "hint": "دو صفر به آخر عدد اضافه کن.",
+          "explanation": "۱۸ × ۱۰۰ = ۱۸۰۰.",
+          "choices": [
+            "۱۸۰۱",
+            "۱۸۱۰",
+            "۱۸۰۰",
+            "۱۷۹۹"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۸ × ۱۰۰"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_08_03",
+      "skill": "ضرب چندرقمی",
+      "prompt": "حاصل ضرب چند است؟",
+      "hint": "عدد را به دهگان و یکان بشکن.",
+      "explanation": "۱۳ × ۳ = ۳۹.",
+      "choices": [
+        "۴۰",
+        "۴۹",
+        "۳۹",
+        "۳۸"
+      ],
+      "answer": 2,
+      "type": "choice",
+      "visualSpec": {
+        "type": "text",
+        "text": "۱۳ × ۳"
+      },
+      "alternates": [
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "عدد را به دهگان و یکان بشکن.",
+          "explanation": "۱۴ × ۴ = ۵۶.",
+          "choices": [
+            "۶۶",
+            "۵۶",
+            "۵۵",
+            "۵۷"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۴ × ۴"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "عدد را به دهگان و یکان بشکن.",
+          "explanation": "۱۵ × ۵ = ۷۵.",
+          "choices": [
+            "۷۵",
+            "۷۴",
+            "۷۶",
+            "۸۵"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۵ × ۵"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "عدد را به دهگان و یکان بشکن.",
+          "explanation": "۱۶ × ۶ = ۹۶.",
+          "choices": [
+            "۹۵",
+            "۹۷",
+            "۱۰۶",
+            "۹۶"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۶ × ۶"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "عدد را به دهگان و یکان بشکن.",
+          "explanation": "۱۷ × ۷ = ۱۱۹.",
+          "choices": [
+            "۱۲۰",
+            "۱۲۹",
+            "۱۱۹",
+            "۱۱۸"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۷ × ۷"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "عدد را به دهگان و یکان بشکن.",
+          "explanation": "۱۸ × ۸ = ۱۴۴.",
+          "choices": [
+            "۱۵۴",
+            "۱۴۴",
+            "۱۴۳",
+            "۱۴۵"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۸ × ۸"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_08_04",
+      "skill": "عامل گمشده",
+      "prompt": "عدد گمشده را پیدا کن.",
+      "hint": "حاصل را بر عامل معلوم تقسیم کن.",
+      "explanation": "۳۹ ÷ ۱۳ = ۳.",
+      "choices": [
+        "۵",
+        "۳",
+        "۴",
+        "۱۳"
+      ],
+      "answer": 1,
+      "type": "choice",
+      "visualSpec": {
+        "type": "text",
+        "text": "۱۳ × ؟ = ۳۹"
+      },
+      "alternates": [
+        {
+          "prompt": "عدد گمشده را پیدا کن.",
+          "hint": "حاصل را بر عامل معلوم تقسیم کن.",
+          "explanation": "۵۶ ÷ ۱۴ = ۴.",
+          "choices": [
+            "۴",
+            "۵",
+            "۱۴",
+            "۶"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۴ × ؟ = ۵۶"
+          }
+        },
+        {
+          "prompt": "عدد گمشده را پیدا کن.",
+          "hint": "حاصل را بر عامل معلوم تقسیم کن.",
+          "explanation": "۷۵ ÷ ۱۵ = ۵.",
+          "choices": [
+            "۶",
+            "۱۵",
+            "۷",
+            "۵"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۵ × ؟ = ۷۵"
+          }
+        },
+        {
+          "prompt": "عدد گمشده را پیدا کن.",
+          "hint": "حاصل را بر عامل معلوم تقسیم کن.",
+          "explanation": "۹۶ ÷ ۱۶ = ۶.",
+          "choices": [
+            "۱۶",
+            "۸",
+            "۶",
+            "۷"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۶ × ؟ = ۹۶"
+          }
+        },
+        {
+          "prompt": "عدد گمشده را پیدا کن.",
+          "hint": "حاصل را بر عامل معلوم تقسیم کن.",
+          "explanation": "۱۱۹ ÷ ۱۷ = ۷.",
+          "choices": [
+            "۹",
+            "۷",
+            "۸",
+            "۱۷"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۷ × ؟ = ۱۱۹"
+          }
+        },
+        {
+          "prompt": "عدد گمشده را پیدا کن.",
+          "hint": "حاصل را بر عامل معلوم تقسیم کن.",
+          "explanation": "۱۴۴ ÷ ۱۸ = ۸.",
+          "choices": [
+            "۸",
+            "۹",
+            "۱۸",
+            "۱۰"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۸ × ؟ = ۱۴۴"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_08_05",
+      "skill": "ضرب در دهگان",
+      "prompt": "حاصل ضرب چند است؟",
+      "hint": "ابتدا عددهای بدون صفر را ضرب کن.",
+      "explanation": "۱۳۰ × ۳ = ۳۹۰.",
+      "choices": [
+        "۳۹۰",
+        "۳۸۹",
+        "۳۹۱",
+        "۴۰۰"
+      ],
+      "answer": 0,
+      "type": "choice",
+      "visualSpec": {
+        "type": "text",
+        "text": "۱۳۰ × ۳"
+      },
+      "alternates": [
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "ابتدا عددهای بدون صفر را ضرب کن.",
+          "explanation": "۱۴۰ × ۴ = ۵۶۰.",
+          "choices": [
+            "۵۵۹",
+            "۵۶۱",
+            "۵۷۰",
+            "۵۶۰"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۴۰ × ۴"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "ابتدا عددهای بدون صفر را ضرب کن.",
+          "explanation": "۱۵۰ × ۵ = ۷۵۰.",
+          "choices": [
+            "۷۵۱",
+            "۷۶۰",
+            "۷۵۰",
+            "۷۴۹"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۵۰ × ۵"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "ابتدا عددهای بدون صفر را ضرب کن.",
+          "explanation": "۱۶۰ × ۶ = ۹۶۰.",
+          "choices": [
+            "۹۷۰",
+            "۹۶۰",
+            "۹۵۹",
+            "۹۶۱"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۶۰ × ۶"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "ابتدا عددهای بدون صفر را ضرب کن.",
+          "explanation": "۱۷۰ × ۷ = ۱۱۹۰.",
+          "choices": [
+            "۱۱۹۰",
+            "۱۱۸۹",
+            "۱۱۹۱",
+            "۱۲۰۰"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۷۰ × ۷"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "ابتدا عددهای بدون صفر را ضرب کن.",
+          "explanation": "۱۸۰ × ۸ = ۱۴۴۰.",
+          "choices": [
+            "۱۴۳۹",
+            "۱۴۴۱",
+            "۱۴۵۰",
+            "۱۴۴۰"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۸۰ × ۸"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_08_06",
+      "skill": "ضرب با صفر پایانی",
+      "prompt": "حاصل ضرب چند است؟",
+      "hint": "ابتدا عامل‌ها را بدون صفر پایانی ضرب کن.",
+      "explanation": "۱۳ × ۳۰ = ۳۹۰.",
+      "choices": [
+        "۳۸۹",
+        "۳۹۱",
+        "۴۰۰",
+        "۳۹۰"
+      ],
+      "answer": 3,
+      "type": "choice",
+      "visualSpec": {
+        "type": "text",
+        "text": "۱۳ × ۳۰"
+      },
+      "alternates": [
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "ابتدا عامل‌ها را بدون صفر پایانی ضرب کن.",
+          "explanation": "۱۴ × ۴۰ = ۵۶۰.",
+          "choices": [
+            "۵۶۱",
+            "۵۷۰",
+            "۵۶۰",
+            "۵۵۹"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۴ × ۴۰"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "ابتدا عامل‌ها را بدون صفر پایانی ضرب کن.",
+          "explanation": "۱۵ × ۵۰ = ۷۵۰.",
+          "choices": [
+            "۷۶۰",
+            "۷۵۰",
+            "۷۴۹",
+            "۷۵۱"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۵ × ۵۰"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "ابتدا عامل‌ها را بدون صفر پایانی ضرب کن.",
+          "explanation": "۱۶ × ۶۰ = ۹۶۰.",
+          "choices": [
+            "۹۶۰",
+            "۹۵۹",
+            "۹۶۱",
+            "۹۷۰"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۶ × ۶۰"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "ابتدا عامل‌ها را بدون صفر پایانی ضرب کن.",
+          "explanation": "۱۷ × ۷۰ = ۱۱۹۰.",
+          "choices": [
+            "۱۱۸۹",
+            "۱۱۹۱",
+            "۱۲۰۰",
+            "۱۱۹۰"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۷ × ۷۰"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب چند است؟",
+          "hint": "ابتدا عامل‌ها را بدون صفر پایانی ضرب کن.",
+          "explanation": "۱۸ × ۸۰ = ۱۴۴۰.",
+          "choices": [
+            "۱۴۴۱",
+            "۱۴۵۰",
+            "۱۴۴۰",
+            "۱۴۳۹"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۸ × ۸۰"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_08_07",
+      "skill": "مسئلهٔ بسته‌ها",
+      "prompt": "۳ بسته داریم. در هر بسته ۱۳ مهره است. چند مهره داریم؟",
+      "hint": "تعداد بسته‌ها را در تعداد مهره‌ها ضرب کن.",
+      "explanation": "۳ × ۱۳ = ۳۹.",
+      "choices": [
+        "۴۰",
+        "۴۹",
+        "۳۹",
+        "۳۸"
+      ],
+      "answer": 2,
+      "type": "choice",
+      "visualSpec": {
+        "type": "none"
+      },
+      "alternates": [
+        {
+          "prompt": "۴ بسته داریم. در هر بسته ۱۴ مهره است. چند مهره داریم؟",
+          "hint": "تعداد بسته‌ها را در تعداد مهره‌ها ضرب کن.",
+          "explanation": "۴ × ۱۴ = ۵۶.",
+          "choices": [
+            "۶۶",
+            "۵۶",
+            "۵۵",
+            "۵۷"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۵ بسته داریم. در هر بسته ۱۵ مهره است. چند مهره داریم؟",
+          "hint": "تعداد بسته‌ها را در تعداد مهره‌ها ضرب کن.",
+          "explanation": "۵ × ۱۵ = ۷۵.",
+          "choices": [
+            "۷۵",
+            "۷۴",
+            "۷۶",
+            "۸۵"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۶ بسته داریم. در هر بسته ۱۶ مهره است. چند مهره داریم؟",
+          "hint": "تعداد بسته‌ها را در تعداد مهره‌ها ضرب کن.",
+          "explanation": "۶ × ۱۶ = ۹۶.",
+          "choices": [
+            "۹۵",
+            "۹۷",
+            "۱۰۶",
+            "۹۶"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۷ بسته داریم. در هر بسته ۱۷ مهره است. چند مهره داریم؟",
+          "hint": "تعداد بسته‌ها را در تعداد مهره‌ها ضرب کن.",
+          "explanation": "۷ × ۱۷ = ۱۱۹.",
+          "choices": [
+            "۱۲۰",
+            "۱۲۹",
+            "۱۱۹",
+            "۱۱۸"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "۸ بسته داریم. در هر بسته ۱۸ مهره است. چند مهره داریم؟",
+          "hint": "تعداد بسته‌ها را در تعداد مهره‌ها ضرب کن.",
+          "explanation": "۸ × ۱۸ = ۱۴۴.",
+          "choices": [
+            "۱۵۴",
+            "۱۴۴",
+            "۱۴۳",
+            "۱۴۵"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_08_08",
+      "skill": "جمع تکراری",
+      "prompt": "حاصل جمع تکراری چند است؟",
+      "hint": "جمع تکراری را به ضرب تبدیل کن.",
+      "explanation": "۳ بار ۱۳ برابر ۳۹ است.",
+      "choices": [
+        "۴۹",
+        "۳۹",
+        "۳۸",
+        "۴۰"
+      ],
+      "answer": 1,
+      "type": "choice",
+      "visualSpec": {
+        "type": "text",
+        "text": "۱۳ + ۱۳ + ۱۳"
+      },
+      "alternates": [
+        {
+          "prompt": "حاصل جمع تکراری چند است؟",
+          "hint": "جمع تکراری را به ضرب تبدیل کن.",
+          "explanation": "۴ بار ۱۴ برابر ۵۶ است.",
+          "choices": [
+            "۵۶",
+            "۵۵",
+            "۵۷",
+            "۶۶"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۴ + ۱۴ + ۱۴ + ۱۴"
+          }
+        },
+        {
+          "prompt": "حاصل جمع تکراری چند است؟",
+          "hint": "جمع تکراری را به ضرب تبدیل کن.",
+          "explanation": "۵ بار ۱۵ برابر ۷۵ است.",
+          "choices": [
+            "۷۴",
+            "۷۶",
+            "۸۵",
+            "۷۵"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۵ + ۱۵ + ۱۵ + ۱۵ + ۱۵"
+          }
+        },
+        {
+          "prompt": "حاصل جمع تکراری چند است؟",
+          "hint": "جمع تکراری را به ضرب تبدیل کن.",
+          "explanation": "۶ بار ۱۶ برابر ۹۶ است.",
+          "choices": [
+            "۹۷",
+            "۱۰۶",
+            "۹۶",
+            "۹۵"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۶ + ۱۶ + ۱۶ + ۱۶ + ۱۶ + ۱۶"
+          }
+        },
+        {
+          "prompt": "حاصل جمع تکراری چند است؟",
+          "hint": "جمع تکراری را به ضرب تبدیل کن.",
+          "explanation": "۷ بار ۱۷ برابر ۱۱۹ است.",
+          "choices": [
+            "۱۲۹",
+            "۱۱۹",
+            "۱۱۸",
+            "۱۲۰"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۷ + ۱۷ + ۱۷ + ۱۷ + ۱۷ + ۱۷ + ۱۷"
+          }
+        },
+        {
+          "prompt": "حاصل جمع تکراری چند است؟",
+          "hint": "جمع تکراری را به ضرب تبدیل کن.",
+          "explanation": "۸ بار ۱۸ برابر ۱۴۴ است.",
+          "choices": [
+            "۱۴۴",
+            "۱۴۳",
+            "۱۴۵",
+            "۱۵۴"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۸ + ۱۸ + ۱۸ + ۱۸ + ۱۸ + ۱۸ + ۱۸ + ۱۸"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_08_09",
+      "skill": "تقسیم دسته‌ای",
+      "prompt": "اگر ۳۹ مهره را در دسته‌های ۱۳تایی بگذاریم، چند دسته می‌شود؟",
+      "hint": "تعداد کل را بر تعداد هر دسته تقسیم کن.",
+      "explanation": "۳۹ ÷ ۱۳ = ۳.",
+      "choices": [
+        "۳",
+        "۴",
+        "۱۳",
+        "۵"
+      ],
+      "answer": 0,
+      "type": "choice",
+      "visualSpec": {
+        "type": "none"
+      },
+      "alternates": [
+        {
+          "prompt": "اگر ۵۶ مهره را در دسته‌های ۱۴تایی بگذاریم، چند دسته می‌شود؟",
+          "hint": "تعداد کل را بر تعداد هر دسته تقسیم کن.",
+          "explanation": "۵۶ ÷ ۱۴ = ۴.",
+          "choices": [
+            "۵",
+            "۱۴",
+            "۶",
+            "۴"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "اگر ۷۵ مهره را در دسته‌های ۱۵تایی بگذاریم، چند دسته می‌شود؟",
+          "hint": "تعداد کل را بر تعداد هر دسته تقسیم کن.",
+          "explanation": "۷۵ ÷ ۱۵ = ۵.",
+          "choices": [
+            "۱۵",
+            "۷",
+            "۵",
+            "۶"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "اگر ۹۶ مهره را در دسته‌های ۱۶تایی بگذاریم، چند دسته می‌شود؟",
+          "hint": "تعداد کل را بر تعداد هر دسته تقسیم کن.",
+          "explanation": "۹۶ ÷ ۱۶ = ۶.",
+          "choices": [
+            "۸",
+            "۶",
+            "۷",
+            "۱۶"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "اگر ۱۱۹ مهره را در دسته‌های ۱۷تایی بگذاریم، چند دسته می‌شود؟",
+          "hint": "تعداد کل را بر تعداد هر دسته تقسیم کن.",
+          "explanation": "۱۱۹ ÷ ۱۷ = ۷.",
+          "choices": [
+            "۷",
+            "۸",
+            "۱۷",
+            "۹"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "اگر ۱۴۴ مهره را در دسته‌های ۱۸تایی بگذاریم، چند دسته می‌شود؟",
+          "hint": "تعداد کل را بر تعداد هر دسته تقسیم کن.",
+          "explanation": "۱۴۴ ÷ ۱۸ = ۸.",
+          "choices": [
+            "۹",
+            "۱۸",
+            "۱۰",
+            "۸"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_08_10",
+      "skill": "باقی‌مانده",
+      "prompt": "باقی‌ماندهٔ تقسیم چند است؟",
+      "hint": "بزرگ‌ترین مضرب مناسب را پیدا کن.",
+      "explanation": "۴۴ = ۳ × ۱۴ + ۲.",
+      "choices": [
+        "۳",
+        "۱۲",
+        "۴",
+        "۲"
+      ],
+      "answer": 3,
+      "type": "choice",
+      "visualSpec": {
+        "type": "text",
+        "text": "۴۴ ÷ ۳"
+      },
+      "alternates": [
+        {
+          "prompt": "باقی‌ماندهٔ تقسیم چند است؟",
+          "hint": "بزرگ‌ترین مضرب مناسب را پیدا کن.",
+          "explanation": "۶۳ = ۴ × ۱۵ + ۳.",
+          "choices": [
+            "۱۳",
+            "۵",
+            "۳",
+            "۴"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۶۳ ÷ ۴"
+          }
+        },
+        {
+          "prompt": "باقی‌ماندهٔ تقسیم چند است؟",
+          "hint": "بزرگ‌ترین مضرب مناسب را پیدا کن.",
+          "explanation": "۸۱ = ۵ × ۱۶ + ۱.",
+          "choices": [
+            "۳",
+            "۱",
+            "۲",
+            "۱۱"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۸۱ ÷ ۵"
+          }
+        },
+        {
+          "prompt": "باقی‌ماندهٔ تقسیم چند است؟",
+          "hint": "بزرگ‌ترین مضرب مناسب را پیدا کن.",
+          "explanation": "۱۰۴ = ۶ × ۱۷ + ۲.",
+          "choices": [
+            "۲",
+            "۳",
+            "۱۲",
+            "۴"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۰۴ ÷ ۶"
+          }
+        },
+        {
+          "prompt": "باقی‌ماندهٔ تقسیم چند است؟",
+          "hint": "بزرگ‌ترین مضرب مناسب را پیدا کن.",
+          "explanation": "۱۲۹ = ۷ × ۱۸ + ۳.",
+          "choices": [
+            "۴",
+            "۱۳",
+            "۵",
+            "۳"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۲۹ ÷ ۷"
+          }
+        },
+        {
+          "prompt": "باقی‌ماندهٔ تقسیم چند است؟",
+          "hint": "بزرگ‌ترین مضرب مناسب را پیدا کن.",
+          "explanation": "۱۵۳ = ۸ × ۱۹ + ۱.",
+          "choices": [
+            "۱۱",
+            "۳",
+            "۱",
+            "۲"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۵۳ ÷ ۸"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_08_11",
+      "skill": "تجزیهٔ عدد",
+      "prompt": "حاصل ضرب با تجزیه به دهگان و یکان چیست؟",
+      "hint": "دو حاصل ضرب را با هم جمع کن.",
+      "explanation": "(۱۰ + ۳) × ۳ = ۳۹.",
+      "choices": [
+        "۴۰",
+        "۴۹",
+        "۳۹",
+        "۳۸"
+      ],
+      "answer": 2,
+      "type": "choice",
+      "visualSpec": {
+        "type": "text",
+        "text": "۱۳ × ۳"
+      },
+      "alternates": [
+        {
+          "prompt": "حاصل ضرب با تجزیه به دهگان و یکان چیست؟",
+          "hint": "دو حاصل ضرب را با هم جمع کن.",
+          "explanation": "(۱۰ + ۴) × ۴ = ۵۶.",
+          "choices": [
+            "۶۶",
+            "۵۶",
+            "۵۵",
+            "۵۷"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۴ × ۴"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب با تجزیه به دهگان و یکان چیست؟",
+          "hint": "دو حاصل ضرب را با هم جمع کن.",
+          "explanation": "(۱۰ + ۵) × ۵ = ۷۵.",
+          "choices": [
+            "۷۵",
+            "۷۴",
+            "۷۶",
+            "۸۵"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۵ × ۵"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب با تجزیه به دهگان و یکان چیست؟",
+          "hint": "دو حاصل ضرب را با هم جمع کن.",
+          "explanation": "(۱۰ + ۶) × ۶ = ۹۶.",
+          "choices": [
+            "۹۵",
+            "۹۷",
+            "۱۰۶",
+            "۹۶"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۶ × ۶"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب با تجزیه به دهگان و یکان چیست؟",
+          "hint": "دو حاصل ضرب را با هم جمع کن.",
+          "explanation": "(۱۰ + ۷) × ۷ = ۱۱۹.",
+          "choices": [
+            "۱۲۰",
+            "۱۲۹",
+            "۱۱۹",
+            "۱۱۸"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۷ × ۷"
+          }
+        },
+        {
+          "prompt": "حاصل ضرب با تجزیه به دهگان و یکان چیست؟",
+          "hint": "دو حاصل ضرب را با هم جمع کن.",
+          "explanation": "(۱۰ + ۸) × ۸ = ۱۴۴.",
+          "choices": [
+            "۱۵۴",
+            "۱۴۴",
+            "۱۴۳",
+            "۱۴۵"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۸ × ۸"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_08_12",
+      "skill": "یک بسته بیشتر",
+      "prompt": "اگر یک بستهٔ دیگر اضافه شود، تعداد کل چند می‌شود؟",
+      "hint": "تعداد مهره‌های یک بسته را به کل اضافه کن.",
+      "explanation": "۳۹ + ۱۳ = ۵۲.",
+      "choices": [
+        "۶۲",
+        "۵۲",
+        "۵۱",
+        "۵۳"
+      ],
+      "answer": 1,
+      "type": "choice",
+      "visualSpec": {
+        "type": "none"
+      },
+      "alternates": [
+        {
+          "prompt": "اگر یک بستهٔ دیگر اضافه شود، تعداد کل چند می‌شود؟",
+          "hint": "تعداد مهره‌های یک بسته را به کل اضافه کن.",
+          "explanation": "۵۶ + ۱۴ = ۷۰.",
+          "choices": [
+            "۷۰",
+            "۶۹",
+            "۷۱",
+            "۸۰"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "اگر یک بستهٔ دیگر اضافه شود، تعداد کل چند می‌شود؟",
+          "hint": "تعداد مهره‌های یک بسته را به کل اضافه کن.",
+          "explanation": "۷۵ + ۱۵ = ۹۰.",
+          "choices": [
+            "۸۹",
+            "۹۱",
+            "۱۰۰",
+            "۹۰"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "اگر یک بستهٔ دیگر اضافه شود، تعداد کل چند می‌شود؟",
+          "hint": "تعداد مهره‌های یک بسته را به کل اضافه کن.",
+          "explanation": "۹۶ + ۱۶ = ۱۱۲.",
+          "choices": [
+            "۱۱۳",
+            "۱۲۲",
+            "۱۱۲",
+            "۱۱۱"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "اگر یک بستهٔ دیگر اضافه شود، تعداد کل چند می‌شود؟",
+          "hint": "تعداد مهره‌های یک بسته را به کل اضافه کن.",
+          "explanation": "۱۱۹ + ۱۷ = ۱۳۶.",
+          "choices": [
+            "۱۴۶",
+            "۱۳۶",
+            "۱۳۵",
+            "۱۳۷"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        },
+        {
+          "prompt": "اگر یک بستهٔ دیگر اضافه شود، تعداد کل چند می‌شود؟",
+          "hint": "تعداد مهره‌های یک بسته را به کل اضافه کن.",
+          "explanation": "۱۴۴ + ۱۸ = ۱۶۲.",
+          "choices": [
+            "۱۶۲",
+            "۱۶۱",
+            "۱۶۳",
+            "۱۷۲"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "none"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expanded_08_13",
+      "skill": "اختلاف حاصل‌ها",
+      "prompt": "اختلاف حاصل دو ضرب چقدر است؟",
+      "hint": "از حاصل بزرگ‌تر حاصل کوچک‌تر را کم کن.",
+      "explanation": "۱۳۰ − ۱۳ = ۱۱۷.",
+      "choices": [
+        "۱۱۷",
+        "۱۱۶",
+        "۱۱۸",
+        "۱۲۷"
+      ],
+      "answer": 0,
+      "type": "choice",
+      "visualSpec": {
+        "type": "text",
+        "text": "۱۳ × ۱۰ و ۱۳ × ۱"
+      },
+      "alternates": [
+        {
+          "prompt": "اختلاف حاصل دو ضرب چقدر است؟",
+          "hint": "از حاصل بزرگ‌تر حاصل کوچک‌تر را کم کن.",
+          "explanation": "۱۴۰ − ۱۴ = ۱۲۶.",
+          "choices": [
+            "۱۲۵",
+            "۱۲۷",
+            "۱۳۶",
+            "۱۲۶"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۴ × ۱۰ و ۱۴ × ۱"
+          }
+        },
+        {
+          "prompt": "اختلاف حاصل دو ضرب چقدر است؟",
+          "hint": "از حاصل بزرگ‌تر حاصل کوچک‌تر را کم کن.",
+          "explanation": "۱۵۰ − ۱۵ = ۱۳۵.",
+          "choices": [
+            "۱۳۶",
+            "۱۴۵",
+            "۱۳۵",
+            "۱۳۴"
+          ],
+          "answer": 2,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۵ × ۱۰ و ۱۵ × ۱"
+          }
+        },
+        {
+          "prompt": "اختلاف حاصل دو ضرب چقدر است؟",
+          "hint": "از حاصل بزرگ‌تر حاصل کوچک‌تر را کم کن.",
+          "explanation": "۱۶۰ − ۱۶ = ۱۴۴.",
+          "choices": [
+            "۱۵۴",
+            "۱۴۴",
+            "۱۴۳",
+            "۱۴۵"
+          ],
+          "answer": 1,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۶ × ۱۰ و ۱۶ × ۱"
+          }
+        },
+        {
+          "prompt": "اختلاف حاصل دو ضرب چقدر است؟",
+          "hint": "از حاصل بزرگ‌تر حاصل کوچک‌تر را کم کن.",
+          "explanation": "۱۷۰ − ۱۷ = ۱۵۳.",
+          "choices": [
+            "۱۵۳",
+            "۱۵۲",
+            "۱۵۴",
+            "۱۶۳"
+          ],
+          "answer": 0,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۷ × ۱۰ و ۱۷ × ۱"
+          }
+        },
+        {
+          "prompt": "اختلاف حاصل دو ضرب چقدر است؟",
+          "hint": "از حاصل بزرگ‌تر حاصل کوچک‌تر را کم کن.",
+          "explanation": "۱۸۰ − ۱۸ = ۱۶۲.",
+          "choices": [
+            "۱۶۱",
+            "۱۶۳",
+            "۱۷۲",
+            "۱۶۲"
+          ],
+          "answer": 3,
+          "type": "choice",
+          "visualSpec": {
+            "type": "text",
+            "text": "۱۸ × ۱۰ و ۱۸ × ۱"
+          }
+        }
+      ]
+    }
+  ],
+  "progressVersion": 2
+}
