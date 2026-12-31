@@ -2710,11 +2710,14 @@ class ClockQuestionPreview extends StatefulWidget {
 }
 
 class _ClockQuestionPreviewState extends State<ClockQuestionPreview> {
-  late final Future<(Map<String, dynamic>, SharedPreferences)> _load = _loadQuestion();
+  late final Future<(Map<String, dynamic>, SharedPreferences)> _load =
+      _loadQuestion();
   int _run = 0;
 
   Future<(Map<String, dynamic>, SharedPreferences)> _loadQuestion() async {
-    final source = await rootBundle.loadString('assets/grade3_math/chapter_01.json');
+    final source = await rootBundle.loadString(
+      'assets/grade3_math/chapter_01.json',
+    );
     final pack = jsonDecode(source) as Map<String, dynamic>;
     final question = (pack['questions'] as List<dynamic>)
         .cast<Map<String, dynamic>>()
@@ -2723,11 +2726,17 @@ class _ClockQuestionPreviewState extends State<ClockQuestionPreview> {
   }
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<(Map<String, dynamic>, SharedPreferences)>(
+  Widget build(
+    BuildContext context,
+  ) => FutureBuilder<(Map<String, dynamic>, SharedPreferences)>(
     future: _load,
     builder: (context, snapshot) {
-      if (snapshot.hasError) return const Scaffold(body: Center(child: Text('بارگذاری سؤال انجام نشد.')));
-      if (!snapshot.hasData) return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      if (snapshot.hasError)
+        return const Scaffold(
+          body: Center(child: Text('بارگذاری سؤال انجام نشد.')),
+        );
+      if (!snapshot.hasData)
+        return const Scaffold(body: Center(child: CircularProgressIndicator()));
       final (question, prefs) = snapshot.data!;
       return DesignedPracticeScreen(
         key: ValueKey(_run),
@@ -2736,7 +2745,10 @@ class _ClockQuestionPreviewState extends State<ClockQuestionPreview> {
         items: [
           {
             'type': question['type'],
-            'variants': [question, ...((question['alternates'] as List?) ?? []).take(5)],
+            'variants': [
+              question,
+              ...((question['alternates'] as List?) ?? []).take(5),
+            ],
           },
         ],
         bankVersion: 0,
@@ -3224,8 +3236,15 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
                     ),
                   ),
                   child: Text(
-                    end ? 'فصل بعدی' : _done ? 'سؤال بعدی' : 'بررسی',
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+                    end
+                        ? 'فصل بعدی'
+                        : _done
+                        ? 'سؤال بعدی'
+                        : 'بررسی',
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
               ),
@@ -3234,24 +3253,32 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
                   id: _PracticeSlot.alternate,
                   child: OutlinedButton(
                     onPressed: _canAnother ? _another : null,
-                    style: OutlinedButton.styleFrom(
-                      disabledForegroundColor: Colors.grey,
-                      side: const BorderSide(color: Color(0xFFF28C28), width: 3),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(18),
-                      ),
-                    ).copyWith(
-                      side: WidgetStateProperty.resolveWith(
-                        (states) => BorderSide(
-                          color: states.contains(WidgetState.disabled)
-                              ? Colors.grey : const Color(0xFFF28C28),
-                          width: 3,
+                    style:
+                        OutlinedButton.styleFrom(
+                          disabledForegroundColor: Colors.grey,
+                          side: const BorderSide(
+                            color: Color(0xFFF28C28),
+                            width: 3,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                        ).copyWith(
+                          side: WidgetStateProperty.resolveWith(
+                            (states) => BorderSide(
+                              color: states.contains(WidgetState.disabled)
+                                  ? Colors.grey
+                                  : const Color(0xFFF28C28),
+                              width: 3,
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
                     child: const Text(
                       'یکی دیگه مثل این',
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                   ),
                 ),
@@ -3676,32 +3703,49 @@ class _PracticeLayoutDelegate extends MultiChildLayoutDelegate {
     final alternateHeight = hasAlternate ? 52.0 : 0.0;
     const checkHeight = 56.0;
     final gaps = gap * (1 + (hasHelp ? 1 : 0) + (hasAlternate ? 1 : 0));
-    final available = math.max(0.0, size.height - helpHeight - checkHeight - alternateHeight - gaps);
+    final available = math.max(
+      0.0,
+      size.height - helpHeight - checkHeight - alternateHeight - gaps,
+    );
     final content = layoutChild(
       _PracticeSlot.content,
-      BoxConstraints(minWidth: size.width, maxWidth: size.width, maxHeight: available),
+      BoxConstraints(
+        minWidth: size.width,
+        maxWidth: size.width,
+        maxHeight: available,
+      ),
     );
     final spare = math.max(0.0, available - content.height);
     var y = content.height;
     if (hasHelp) {
       y += gap + spare / 2;
-      layoutChild(_PracticeSlot.help, BoxConstraints.tight(Size(size.width, helpHeight)));
+      layoutChild(
+        _PracticeSlot.help,
+        BoxConstraints.tight(Size(size.width, helpHeight)),
+      );
       positionChild(_PracticeSlot.help, Offset(0, y));
       y += helpHeight + gap + spare / 2;
     } else {
       y += gap + spare;
     }
-    layoutChild(_PracticeSlot.check, BoxConstraints.tight(Size(size.width, checkHeight)));
+    layoutChild(
+      _PracticeSlot.check,
+      BoxConstraints.tight(Size(size.width, checkHeight)),
+    );
     positionChild(_PracticeSlot.check, Offset(0, y));
     if (hasAlternate) {
-      layoutChild(_PracticeSlot.alternate, BoxConstraints.tight(Size(size.width, alternateHeight)));
+      layoutChild(
+        _PracticeSlot.alternate,
+        BoxConstraints.tight(Size(size.width, alternateHeight)),
+      );
       positionChild(_PracticeSlot.alternate, Offset(0, y + checkHeight + gap));
     }
   }
 
   @override
   bool shouldRelayout(covariant _PracticeLayoutDelegate oldDelegate) =>
-      hasHelp != oldDelegate.hasHelp || hasAlternate != oldDelegate.hasAlternate;
+      hasHelp != oldDelegate.hasHelp ||
+      hasAlternate != oldDelegate.hasAlternate;
 }
 
 class _PizzaPainter extends CustomPainter {
