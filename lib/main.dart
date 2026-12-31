@@ -4120,8 +4120,23 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
                       '',
                       false,
                       () {
-                        if (_pickedWord == null) return;
                         setState(() {
+                          if (_pickedWord == null) {
+                            final existing = _pairs.entries.where(
+                              (entry) => entry.value == order[i],
+                            );
+                            if (existing.isNotEmpty) {
+                              _pickedWord = existing.first.key;
+                            }
+                            return;
+                          }
+                          if (_pickedWord == _pairs.entries
+                              .where((entry) => entry.value == order[i])
+                              .firstOrNull?.key) {
+                            _pairs.remove(_pickedWord);
+                            _pickedWord = null;
+                            return;
+                          }
                           _pairs.removeWhere((key, value) => value == order[i]);
                           _pairs[_pickedWord!] = order[i];
                           _pickedWord = null;
@@ -4846,14 +4861,14 @@ class _MatchLinesPainter extends CustomPainter {
       canvas.drawLine(
         Offset(
           direction == TextDirection.rtl
-              ? (size.width - gap) / 2
-              : (size.width + gap) / 2,
+              ? (size.width + gap) / 2
+              : (size.width - gap) / 2,
           entry.key * 98 + 44,
         ),
         Offset(
           direction == TextDirection.rtl
-              ? (size.width + gap) / 2
-              : (size.width - gap) / 2,
+              ? (size.width - gap) / 2
+              : (size.width + gap) / 2,
           row * 98 + 44,
         ),
         Paint()
