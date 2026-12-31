@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'persian_digits.dart';
+
 /// Renders a diagram from a chapter's visualSpec. Interactive answers remain
 /// in the practice screen, which uses the same question's type and answer data.
 class QuestionDiagram extends StatelessWidget {
@@ -107,12 +109,15 @@ class QuestionDiagram extends StatelessWidget {
               ),
             ),
             if (spec['caption'] is String)
-              Text(spec['caption'] as String, textAlign: TextAlign.center),
+              Text(
+                persianDigits(spec['caption'] as String),
+                textAlign: TextAlign.center,
+              ),
           ],
         );
       case 'text':
         return Text(
-          spec['text'] as String? ?? '',
+          persianDigits(spec['text'] as String? ?? ''),
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
         );
@@ -129,7 +134,7 @@ class QuestionDiagram extends StatelessWidget {
                 children: [
                   if (group['label'] is String)
                     Text(
-                      group['label'] as String,
+                      persianDigits(group['label'] as String),
                       style: const TextStyle(fontWeight: FontWeight.w800),
                     ),
                   Wrap(
@@ -162,7 +167,7 @@ class QuestionDiagram extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
     ),
     child: Text(
-      value,
+      persianDigits(value),
       style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
     ),
   );
@@ -254,7 +259,7 @@ class QuestionDiagram extends StatelessWidget {
     height: 56,
     child: Center(
       child: Text(
-        text,
+        persianDigits(text),
         textAlign: TextAlign.center,
         style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
       ),
@@ -262,10 +267,7 @@ class QuestionDiagram extends StatelessWidget {
   );
 }
 
-String _fa(int number) {
-  const digits = '۰۱۲۳۴۵۶۷۸۹';
-  return number.toString().split('').map((c) => digits[int.parse(c)]).join();
-}
+String _fa(int number) => persianDigits(number);
 
 class _ClockDiagram extends CustomPainter {
   const _ClockDiagram(this.hour, this.minute);

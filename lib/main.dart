@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'question_diagram.dart';
+import 'persian_digits.dart';
 
 const _ink = Color(0xFF17324D);
 const _blue = Color(0xFF5FD4F4);
@@ -166,11 +167,14 @@ class Question {
     id: json['id'] as String,
     skill: json['skill'] as String,
     visual: json['visual'] as String? ?? 'none',
-    visualText: json['visualText'] as String? ?? '',
-    prompt: json['prompt'] as String,
-    hint: json['hint'] as String,
-    explanation: json['explanation'] as String,
-    choices: (json['choices'] as List<dynamic>).cast<String>(),
+    visualText: persianDigits(json['visualText'] as String? ?? ''),
+    prompt: persianDigits(json['prompt'] as String),
+    hint: persianDigits(json['hint'] as String),
+    explanation: persianDigits(json['explanation'] as String),
+    choices: (json['choices'] as List<dynamic>)
+        .cast<String>()
+        .map(persianDigits)
+        .toList(),
     answer: json['answer'] as int,
   );
 }
@@ -734,7 +738,7 @@ class OnboardingProgress extends StatelessWidget {
           ),
           const Spacer(),
           Text(
-            'مرحلهٔ ${step + 1} از ۲',
+            'مرحلهٔ ${_fa(step + 1)} از ۲',
             style: const TextStyle(
               color: Color(0xFF536B7D),
               fontWeight: FontWeight.w800,
@@ -1128,7 +1132,7 @@ class ChapterTile extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '${chapter.size} KB · ${completed
+                    '${_fa(chapter.size)} KB · ${completed
                         ? 'ماموریت انجام شد'
                         : installed
                         ? 'آمادهٔ آفلاین'
@@ -2005,14 +2009,7 @@ class _ClockPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-String _fa(int value) {
-  const latin = '0123456789';
-  const persian = '۰۱۲۳۴۵۶۷۸۹';
-  return value.toString().split('').map((char) {
-    final index = latin.indexOf(char);
-    return index < 0 ? char : persian[index];
-  }).join();
-}
+String _fa(int value) => persianDigits(value);
 
 class DesignedOnboardingScreen extends StatefulWidget {
   const DesignedOnboardingScreen({required this.onComplete, super.key});
@@ -2721,7 +2718,7 @@ class DesignedRewardScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        '$score از $total پاسخ درست بود.',
+                        '${_fa(score)} از ${_fa(total)} پاسخ درست بود.',
                         style: const TextStyle(fontSize: 15),
                       ),
                     ],
@@ -2893,10 +2890,12 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
   Map<String, dynamic> get _data => _variants[_variant] as Map<String, dynamic>;
   bool get _canAnother => _variant < 5 && _variant + 1 < _variants.length;
   List<int> get _numbers => (_data['numbers'] as List).cast<int>();
-  List<String> get _wordChoices => (_data['words'] as List).cast<String>();
+  List<String> get _wordChoices =>
+      (_data['words'] as List).cast<String>().map(persianDigits).toList();
   List<int> get _targetDegrees => (_data['degrees'] as List).cast<int>();
   List<int> get _shapeOrder => (_data['shapeOrder'] as List).cast<int>();
-  List<String> get _choices => (_data['choices'] as List).cast<String>();
+  List<String> get _choices =>
+      (_data['choices'] as List).cast<String>().map(persianDigits).toList();
   (int, int) get _appleRows => (_data['rows'] as int, _data['per'] as int);
   (int, int, int) get _colorTask =>
       (_data['cells'] as int, _data['groups'] as int, _data['need'] as int);
@@ -2994,9 +2993,9 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
     super.dispose();
   }
 
-  String get _title => _data['prompt'] as String;
-  String get _hint => _data['hint'] as String;
-  String get _explanation => _data['explanation'] as String;
+  String get _title => persianDigits(_data['prompt'] as String);
+  String get _hint => persianDigits(_data['hint'] as String);
+  String get _explanation => persianDigits(_data['explanation'] as String);
 
   void _showFace(bool happy) {
     if (!_helperOn) return;
@@ -3472,7 +3471,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
       final text = _data['visualText'] as String? ?? '';
       if (text.isNotEmpty) {
         return Text(
-          text,
+          persianDigits(text),
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
         );

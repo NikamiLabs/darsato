@@ -1,11 +1,27 @@
 """Check chapter structure, answer indices and variant counts."""
 import json
+import re
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1] / 'assets' / 'grade3_math'
 total = 0
+
+
+def check_digits(value, path=()):
+    # IDs are machine-readable identifiers and retain their original digits.
+    if isinstance(value, str) and path and path[-1] != 'id':
+        assert not re.search(r'[0-9٠-٩]', value), (path, value, 'use Persian digits')
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            check_digits(item, (*path, key))
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            check_digits(item, (*path, index))
+
+
 for path in sorted(root.glob('chapter_*.json')):
     pack = json.loads(path.read_text())
+    check_digits(pack, (path.name,))
     ids = set()
     for question in pack['questions']:
         assert question['id'] not in ids, (path, question['id'])
