@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'question_diagram.dart';
+import 'collectible_cards.dart';
 import 'persian_digits.dart';
 import 'feedback_voice.dart';
 import 'github_release.dart';
@@ -191,7 +192,7 @@ class DarsatoRoot extends StatefulWidget {
 class _DarsatoRootState extends State<DarsatoRoot> {
   SharedPreferences? _prefs;
   int get _diamondCount => _completed.length;
-  int get _coinCount => _prefs?.getStringList('earned_coins')?.length ?? 0;
+  int get _coinCount => _prefs == null ? 0 : coinBalance(_prefs!);
   LearnerProfile? _profile;
   final Set<String> _downloaded = {};
   final Set<String> _completed = {};
@@ -3568,7 +3569,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
             .toSet();
         if (earned.add('${widget.chapter.id}:$_index:$_variant')) {
           widget.prefs.setStringList('earned_coins', earned.toList());
-          _coinCount = earned.length;
+          _coinCount = coinBalance(widget.prefs);
         }
       }
       setState(() {
@@ -4245,7 +4246,10 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
       });
       if (!_soundEnabled) unawaited(_feedbackVoice.stop());
     },
-    onBack: () => setState(() => _settings = false),
+    onBack: () => setState(() {
+      _coinCount = coinBalance(widget.prefs);
+      _settings = false;
+    }),
   );
 }
 
@@ -4278,6 +4282,7 @@ class ProfileSettingsPage extends StatefulWidget {
 
 class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
   late bool onMe = widget.initialMeTab;
+  late int balance = widget.coinCount;
   late bool helper = widget.prefs.getBool('feedback_helper_enabled') ?? true;
   late bool sound = widget.prefs.getBool('feedback_sound_enabled') ?? true;
   late String buddy = widget.profile.companion;
@@ -4466,13 +4471,19 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
                   const SizedBox(width: 12),
                   _rewardCard(
                     icon: const _CoinIcon(size: 44),
-                    count: widget.coinCount,
+                    count: balance,
                     title: 'سکه',
                     description: 'پاسخ درست بار اول و بدون کمک',
                     color: const Color(0xFFF5E8CD),
                   ),
                 ],
               ),
+            ),
+            const SizedBox(height: 24),
+            CollectibleCollection(
+              prefs: widget.prefs,
+              onChanged: () =>
+                  setState(() => balance = coinBalance(widget.prefs)),
             ),
           ],
         ),

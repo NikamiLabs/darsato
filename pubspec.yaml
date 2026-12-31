@@ -72,6 +72,7 @@ flutter:
   assets:
     - assets/grade3_math/
     - assets/feedback/
+    - assets/collectibles/
 
   # To add assets to your application, add an assets section, like this:
   # assets:
