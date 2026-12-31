@@ -5,9 +5,12 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/services.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'admin_reports.dart';
 import 'question_diagram.dart';
+import 'question_reports.dart';
 import 'collectible_cards.dart';
 import 'persian_digits.dart';
 import 'feedback_voice.dart';
@@ -19,7 +22,10 @@ const _teal = Color(0xFF1FA6A0);
 const _gold = Color(0xFFF6B73C);
 const _paper = Color(0xFFFAF9F5);
 
-void main() => runApp(const DarsatoApp());
+void main() {
+  usePathUrlStrategy();
+  runApp(const DarsatoApp());
+}
 
 class DarsatoApp extends StatelessWidget {
   const DarsatoApp({super.key});
@@ -28,6 +34,7 @@ class DarsatoApp extends StatelessWidget {
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
     title: 'درساتو',
+    routes: {'/admin/reports': (_) => const AdminReportsRoute()},
     theme: ThemeData(
       useMaterial3: true,
       fontFamily: 'Vazirmatn',
@@ -207,6 +214,7 @@ class _DarsatoRootState extends State<DarsatoRoot> {
   int _missionTotal = 0;
   List<Map<String, dynamic>> _practiceItems = [];
   int _practiceVersion = 0;
+  int _contentVersion = 0;
   String? _feedback;
   bool _answerCorrect = false;
   String? _reaction;
@@ -322,6 +330,7 @@ class _DarsatoRootState extends State<DarsatoRoot> {
       final alternatives = (question['alternates'] as List<dynamic>? ?? [])
           .cast<Map<String, dynamic>>();
       return <String, dynamic>{
+        if (question['id'] != null) 'id': question['id'],
         'type': question['type'] as String? ?? 'choice',
         'variants': [question, ...alternatives.take(5)],
       };
@@ -334,6 +343,7 @@ class _DarsatoRootState extends State<DarsatoRoot> {
       _practiceItems = practiceItems;
       _practiceVersion =
           pack['progressVersion'] as int? ?? pack['version'] as int? ?? 0;
+      _contentVersion = pack['version'] as int? ?? 0;
       _questions = questionData
           .map((item) => Question.fromJson(item as Map<String, dynamic>))
           .toList();
@@ -477,6 +487,7 @@ class _DarsatoRootState extends State<DarsatoRoot> {
         prefs: _prefs!,
         items: _practiceItems,
         bankVersion: _practiceVersion,
+        contentVersion: _contentVersion,
         diamondCount: _diamondCount,
         coinCount: _coinCount,
         onProfileChanged: _updateProfile,
@@ -3342,6 +3353,7 @@ class DesignedPracticeScreen extends StatefulWidget {
     required this.prefs,
     required this.items,
     required this.bankVersion,
+    this.contentVersion = 0,
     required this.chapter,
     required this.onExit,
     required this.onFinish,
@@ -3358,6 +3370,7 @@ class DesignedPracticeScreen extends StatefulWidget {
   final SharedPreferences prefs;
   final List<Map<String, dynamic>> items;
   final int bankVersion;
+  final int contentVersion;
   final bool preview;
   final ChapterSummary chapter;
   final VoidCallback onExit;
@@ -3368,6 +3381,8 @@ class DesignedPracticeScreen extends StatefulWidget {
 }
 
 class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
+  late final QuestionReportService _reports;
+  Timer? _reportRetry;
   int _index = 0;
   int _variant = 0;
   int _stars = 0;
@@ -3415,6 +3430,9 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
   @override
   void initState() {
     super.initState();
+    _reports = QuestionReportService(widget.prefs);
+    unawaited(_reports.flush());
+    _scheduleReportRetry();
     _buddy = widget.profile.companion;
     _diamondCount = widget.diamondCount;
     _coinCount = widget.coinCount;
@@ -3507,6 +3525,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
 
   @override
   void dispose() {
+    _reportRetry?.cancel();
     _faceTimer?.cancel();
     unawaited(_feedbackVoice.dispose());
     super.dispose();
@@ -3515,6 +3534,55 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
   String get _title => persianDigits(_data['prompt'] as String);
   String get _hint => persianDigits(_data['hint'] as String);
   String get _explanation => persianDigits(_data['explanation'] as String);
+
+  void _scheduleReportRetry() {
+    if (!_reports.configured || !_reports.hasPending || _reportRetry != null) {
+      return;
+    }
+    _reportRetry = Timer.periodic(const Duration(seconds: 30), (_) async {
+      await _reports.flush();
+      if (!_reports.hasPending) {
+        _reportRetry?.cancel();
+        _reportRetry = null;
+      }
+    });
+  }
+
+  Future<void> _reportQuestion() async {
+    final chapterId = widget.chapter.id;
+    final questionId =
+        _item['id'] as String? ?? '${widget.chapter.id}_item_$_index';
+    final variant = _variant;
+    final version = widget.contentVersion;
+    await showQuestionReportSheet(
+      context,
+      questionNumber: _index + 1,
+      questionCount: widget.items.length,
+      onSubmit: (draft) async {
+        final id = await _reports.enqueue(
+          chapterId: chapterId,
+          questionId: questionId,
+          variantIndex: variant,
+          questionVersion: version,
+          issueType: draft.issueType,
+          message: draft.message,
+          schoolLevel: 'سوم',
+          course: 'ریاضی',
+        );
+        _scheduleReportRetry();
+        await _reports.flush();
+        final uploaded = !_reports.isPending(id);
+        if (!uploaded && mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('گزارش روی دستگاه ذخیره شد و در انتظار ارسال است.'),
+            ),
+          );
+        }
+        return uploaded;
+      },
+    );
+  }
 
   void _showFace(bool happy) {
     if (!_helperOn) return;
@@ -3761,6 +3829,13 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
               ),
             ),
             const SizedBox(width: 6),
+            IconButton(
+              tooltip: 'گزارش مشکل سؤال',
+              onPressed: _reportQuestion,
+              constraints: const BoxConstraints.tightFor(width: 36, height: 40),
+              padding: EdgeInsets.zero,
+              icon: const Icon(Icons.flag_outlined, size: 20, color: _ink),
+            ),
             Material(
               color: const Color(0xFFEEF3F5),
               shape: const CircleBorder(),
