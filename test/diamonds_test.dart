@@ -60,7 +60,10 @@ void main() {
       expect(prefs.getStringList('earned_diamonds'), ['test:0:1']);
       await tester.tap(find.byTooltip('تنظیمات'));
       await tester.pump();
-      expect(find.text('من و تنظیمات'), findsOneWidget);
+      expect(find.text('همراه'), findsOneWidget);
+      await tester.tap(find.text('من'));
+      await tester.pump();
+      expect(find.text('ورود با گوگل'), findsOneWidget);
       expect(find.text('الماس‌های من'), findsOneWidget);
       expect(find.text('۱'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());

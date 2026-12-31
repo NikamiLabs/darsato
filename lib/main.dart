@@ -212,6 +212,7 @@ class _DarsatoRootState extends State<DarsatoRoot> {
   Timer? _reactionTimer;
   bool _showReward = false;
   bool _showSettings = false;
+  bool _openMeTab = false;
 
   @override
   void initState() {
@@ -426,8 +427,11 @@ class _DarsatoRootState extends State<DarsatoRoot> {
     if (mounted) setState(() => _profile = profile);
   }
 
-  void _openSettings() {
-    setState(() => _showSettings = true);
+  void _openSettings({bool me = false}) {
+    setState(() {
+      _openMeTab = me;
+      _showSettings = true;
+    });
   }
 
   @override
@@ -449,6 +453,7 @@ class _DarsatoRootState extends State<DarsatoRoot> {
                   profile: _profile!,
                   prefs: _prefs!,
                   diamondCount: _diamondCount,
+                  initialMeTab: _openMeTab,
                   onProfileChanged: _updateProfile,
                   onBack: () => setState(() => _showSettings = false),
                 ),
@@ -486,6 +491,7 @@ class _DarsatoRootState extends State<DarsatoRoot> {
       completed: _completed,
       diamondCount: _diamondCount,
       onSettings: () => _openSettings(),
+      onMe: () => _openSettings(me: true),
       installing: _installing,
       onChapterTap: _startChapter,
       onInstallAll: _installAll,
@@ -2483,10 +2489,12 @@ class DesignedCourseMapScreen extends StatelessWidget {
     required this.onChapterTap,
     required this.onInstallAll,
     required this.onSettings,
+    required this.onMe,
     this.diamondCount = 0,
     super.key,
   });
   final VoidCallback onSettings;
+  final VoidCallback onMe;
   final int diamondCount;
   final LearnerProfile profile;
   final Set<String> downloaded;
@@ -2510,7 +2518,7 @@ class DesignedCourseMapScreen extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    _GemCounter(count: diamondCount, onTap: onSettings),
+                    _GemCounter(count: diamondCount, onTap: onMe),
                     const Spacer(),
                     IconButton(
                       tooltip: 'تنظیمات',
@@ -2973,6 +2981,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
   bool _done = false;
   bool _failed = false;
   bool _settings = false;
+  bool _openMeTab = false;
   bool _helperOn = true;
   bool _soundEnabled = true;
   final FeedbackVoice _feedbackVoice = FeedbackVoice();
@@ -3322,7 +3331,10 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            _GemCounter(count: _diamondCount, onTap: _openProfileSettings),
+            _GemCounter(
+              count: _diamondCount,
+              onTap: () => _openProfileSettings(me: true),
+            ),
             Text(
               'سؤال ${_fa(_index + 1)} از ${_fa(total)}',
               style: const TextStyle(
@@ -3336,7 +3348,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
               shape: const CircleBorder(),
               child: IconButton(
                 tooltip: 'تنظیمات',
-                onPressed: _openProfileSettings,
+                onPressed: () => _openProfileSettings(),
                 icon: const Icon(
                   Icons.settings_outlined,
                   color: _ink,
@@ -3783,7 +3795,10 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
     ),
   );
 
-  void _openProfileSettings() => setState(() => _settings = true);
+  void _openProfileSettings({bool me = false}) => setState(() {
+    _openMeTab = me;
+    _settings = true;
+  });
 
   Widget _settingsPage() => ProfileSettingsPage(
     profile: LearnerProfile(
@@ -3793,6 +3808,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
     ),
     prefs: widget.prefs,
     diamondCount: _diamondCount,
+    initialMeTab: _openMeTab,
     onProfileChanged: (profile) {
       widget.onProfileChanged?.call(profile);
       setState(() => _buddy = profile.companion);
@@ -3816,6 +3832,7 @@ class ProfileSettingsPage extends StatefulWidget {
     required this.onBack,
     required this.onProfileChanged,
     this.onPreferencesChanged,
+    this.initialMeTab = true,
     super.key,
   });
   final LearnerProfile profile;
@@ -3824,12 +3841,14 @@ class ProfileSettingsPage extends StatefulWidget {
   final VoidCallback onBack;
   final ValueChanged<LearnerProfile> onProfileChanged;
   final VoidCallback? onPreferencesChanged;
+  final bool initialMeTab;
 
   @override
   State<ProfileSettingsPage> createState() => _ProfileSettingsPageState();
 }
 
 class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
+  late bool onMe = widget.initialMeTab;
   late bool helper = widget.prefs.getBool('feedback_helper_enabled') ?? true;
   late bool sound = widget.prefs.getBool('feedback_sound_enabled') ?? true;
   late String buddy = widget.profile.companion;
@@ -3889,145 +3908,245 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
     ),
   );
 
-  @override
-  Widget build(BuildContext context) => Column(
+  Widget _tab(bool me, String label) => Expanded(
+    child: Semantics(
+      selected: onMe == me,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: () => setState(() => onMe = me),
+        child: Container(
+          height: 44,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: onMe == me ? Colors.white : Colors.transparent,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Text(
+            label,
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+              color: _ink,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  Widget _meContent() => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Expanded(
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Text(
-                'من و تنظیمات',
-                style: TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.w900,
-                  color: _ink,
-                ),
+      const SizedBox(height: 24),
+      Center(
+        child: Column(
+          children: [
+            const SizedBox.square(
+              dimension: 120,
+              child: CustomPaint(painter: _ProfileSilhouettePainter()),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              widget.profile.nickname,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 26,
+                fontWeight: FontWeight.w700,
+                color: _ink,
               ),
-              const SizedBox(height: 16),
-              Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFE8F4FD),
-                  borderRadius: BorderRadius.circular(24),
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 14),
+      Container(
+        padding: const EdgeInsets.all(28),
+        decoration: BoxDecoration(
+          color: const Color(0xFFE8F4FD),
+          borderRadius: BorderRadius.circular(24),
+        ),
+        child: Column(
+          children: [
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const _DiamondIcon(size: 64),
+                const SizedBox(width: 16),
+                Text(
+                  _fa(widget.diamondCount),
+                  style: const TextStyle(
+                    fontSize: 48,
+                    fontWeight: FontWeight.w700,
+                    color: _ink,
+                  ),
                 ),
-                child: Column(
+              ],
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              'الماس‌های من',
+              style: TextStyle(fontWeight: FontWeight.w700, color: _ink),
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              'با امتحان‌کردن جواب‌های دیگرِ یک سؤال، الماس می‌گیری.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 13,
+                height: 1.8,
+                color: Color(0xFF3D566B),
+              ),
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 14),
+      SizedBox(
+        height: 48,
+        child: OutlinedButton(
+          onPressed: () => showDialog<void>(
+            context: context,
+            builder: (context) => AlertDialog(
+              content: const Text('ورود با گوگل هنوز در دسترس نیست.'),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text('باشه'),
+                ),
+              ],
+            ),
+          ),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: _ink,
+            side: const BorderSide(color: Color(0xFFC9DDE8), width: 2),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+          ),
+          child: const Text(
+            'ورود با گوگل',
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+          ),
+        ),
+      ),
+      const SizedBox(height: 6),
+      const Text(
+        'برای نگه‌داشتن پیشرفت در دستگاه‌های دیگر',
+        textAlign: TextAlign.center,
+        style: TextStyle(fontSize: 12, color: Color(0xFF526879)),
+      ),
+    ],
+  );
+
+  Widget _settingsContent() => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      _setting('همراه', helper, false),
+      if (helper) ...[
+        const SizedBox(height: 16),
+        _setting('صدای همراه', sound, true),
+        const SizedBox(height: 16),
+        const Text(
+          'همراه من',
+          style: TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w700,
+            color: _ink,
+          ),
+        ),
+        const SizedBox(height: 12),
+        GridView.count(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          crossAxisCount: 2,
+          mainAxisSpacing: 12,
+          crossAxisSpacing: 12,
+          childAspectRatio: 2.7,
+          children: [
+            for (final name in ['نیکا', 'آوا', 'آرش', 'تندر'])
+              OutlinedButton(
+                onPressed: () {
+                  setState(() => buddy = name);
+                  widget.onProfileChanged(
+                    LearnerProfile(
+                      nickname: widget.profile.nickname,
+                      companion: name,
+                      grade: widget.profile.grade,
+                    ),
+                  );
+                },
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: _ink,
+                  side: BorderSide(
+                    color: buddy == name
+                        ? const Color(0xFFD96F14)
+                        : const Color(0xFFC9DDE8),
+                    width: 2,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const _DiamondIcon(size: 56),
-                    const SizedBox(height: 8),
-                    Text(
-                      _fa(widget.diamondCount),
-                      style: const TextStyle(
-                        fontSize: 40,
-                        height: 1.2,
-                        fontWeight: FontWeight.w800,
-                        color: _ink,
-                      ),
+                    DesignedAvatar(
+                      name: name,
+                      mood: CompanionMood.neutral,
+                      size: 38,
                     ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'الماس‌های من',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: _ink,
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        name,
+                        style: const TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'وقتی برای یک سؤال جواب‌های دیگر را هم امتحان کنی، الماس می‌گیری.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 14, height: 1.8, color: _ink),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
-              _setting('همراه', helper, false),
-              const SizedBox(height: 16),
-              _setting('صدای همراه', sound, true),
-              const SizedBox(height: 16),
-              const Text(
-                'همراه من',
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w700,
-                  color: _ink,
-                ),
-              ),
-              const SizedBox(height: 12),
-              GridView.count(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                crossAxisCount: 2,
-                mainAxisSpacing: 12,
-                crossAxisSpacing: 12,
-                childAspectRatio: 2.7,
-                children: [
-                  for (final name in ['نیکا', 'آوا', 'آرش', 'تندر'])
-                    OutlinedButton(
-                      onPressed: () {
-                        setState(() => buddy = name);
-                        widget.onProfileChanged(
-                          LearnerProfile(
-                            nickname: widget.profile.nickname,
-                            companion: name,
-                            grade: widget.profile.grade,
-                          ),
-                        );
-                      },
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: _ink,
-                        side: BorderSide(
-                          color: buddy == name
-                              ? const Color(0xFFD96F14)
-                              : const Color(0xFFC9DDE8),
-                          width: 2,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(18),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          DesignedAvatar(
-                            name: name,
-                            mood: CompanionMood.neutral,
-                            size: 38,
-                          ),
-                          const SizedBox(width: 8),
-                          Flexible(
-                            child: Text(
-                              name,
-                              style: const TextStyle(
-                                fontSize: 17,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              FutureBuilder<String?>(
-                future: release,
-                builder: (context, snapshot) => Text(
-                  snapshot.data == null
-                      ? 'نسخه در دسترس نیست'
-                      : 'نسخهٔ ${persianDigits(snapshot.data!)}',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    color: Color(0xFF647789),
-                  ),
-                ),
-              ),
-            ],
-          ),
+          ],
+        ),
+      ],
+      const SizedBox(height: 12),
+      FutureBuilder<String?>(
+        future: release,
+        builder: (context, snapshot) => Text(
+          snapshot.data == null
+              ? 'نسخه در دسترس نیست'
+              : 'نسخهٔ ${persianDigits(snapshot.data!)}',
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 14, color: Color(0xFF647789)),
+        ),
+      ),
+    ],
+  );
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Container(
+        padding: const EdgeInsets.all(4),
+        decoration: BoxDecoration(
+          color: const Color(0xFFE3EEF4),
+          borderRadius: BorderRadius.circular(18),
+        ),
+        child: Row(
+          children: [
+            _tab(true, 'من'),
+            const SizedBox(width: 4),
+            _tab(false, 'تنظیمات'),
+          ],
+        ),
+      ),
+      const SizedBox(height: 14),
+      Expanded(
+        child: SingleChildScrollView(
+          child: onMe ? _meContent() : _settingsContent(),
         ),
       ),
       const SizedBox(height: 16),
@@ -4050,6 +4169,32 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
       ),
     ],
   );
+}
+
+class _ProfileSilhouettePainter extends CustomPainter {
+  const _ProfileSilhouettePainter();
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(size.width / 48, size.height / 48);
+    canvas.drawCircle(
+      const Offset(24, 24),
+      24,
+      Paint()..color = const Color(0xFFD5E3EC),
+    );
+    final ink = Paint()..color = const Color(0xFF526879);
+    canvas.drawCircle(const Offset(24, 18), 8, ink);
+    final body = Path()
+      ..moveTo(9, 41)
+      ..cubicTo(11, 23, 39, 23, 39, 41)
+      ..quadraticBezierTo(24, 53, 9, 41)
+      ..close();
+    canvas.drawPath(body, ink);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _ProfileSilhouettePainter oldDelegate) => false;
 }
 
 enum _PracticeSlot { content, help, check, alternate }
