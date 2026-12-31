@@ -1,5 +1,14 @@
 allprojects {
     repositories {
+        maven {
+            url = uri("https://maven.myket.ir/")
+            content {
+                includeGroup("io.flutter")
+                includeGroupByRegex("com\\.android(\\..*)?")
+                includeGroupByRegex("androidx\\..*")
+                includeGroupByRegex("com\\.google\\.testing\\..*")
+            }
+        }
         google()
         mavenCentral()
     }

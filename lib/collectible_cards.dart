@@ -126,6 +126,11 @@ class _CollectibleCollectionState extends State<CollectibleCollection> {
             ),
           ],
         ),
+        const SizedBox(height: 4),
+        const Text(
+          'یادگارهای مسیر یادگیری‌ات',
+          style: TextStyle(fontSize: 13, color: Color(0xFF526879)),
+        ),
         const SizedBox(height: 12),
         LayoutBuilder(
           builder: (context, constraints) => Wrap(

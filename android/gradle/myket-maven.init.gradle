@@ -1,0 +1,24 @@
+// Flutter's included build and Android plugins have independent repositories.
+gradle.settingsEvaluated { settings ->
+    if (settings.settingsDir.path.replace('\\', '/').endsWith('/flutter_tools/gradle')) {
+        settings.dependencyResolutionManagement.repositories {
+            clear()
+            maven { url = uri("https://maven.myket.ir/") }
+            google()
+            mavenCentral()
+        }
+    }
+}
+
+gradle.beforeProject { project ->
+    project.buildscript.repositories {
+        maven {
+            url = uri("https://maven.myket.ir/")
+            content {
+                includeGroupByRegex("com\\.android(\\..*)?")
+                includeGroupByRegex("androidx\\..*")
+                includeGroupByRegex("com\\.google\\.testing\\..*")
+            }
+        }
+    }
+}

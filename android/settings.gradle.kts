@@ -11,6 +11,14 @@ pluginManagement {
     includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
 
     repositories {
+        maven {
+            url = uri("https://maven.myket.ir/")
+            content {
+                includeGroupByRegex("com\\.android(\\..*)?")
+                includeGroupByRegex("androidx\\..*")
+                includeGroupByRegex("com\\.google\\.testing\\..*")
+            }
+        }
         google()
         mavenCentral()
         gradlePluginPortal()

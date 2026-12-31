@@ -4483,46 +4483,47 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
             ),
           ],
         ),
-        Padding(
-          padding: const EdgeInsets.only(top: 24),
-          child: Column(
-            children: [
-              const Text(
-                'پیشرفتت در دستگاه‌های دیگر هم می‌ماند',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 13, color: Color(0xFF3D566B)),
+      ],
+    ),
+  );
+
+  Widget _googleSignInSection() => Padding(
+    padding: const EdgeInsets.only(top: 24),
+    child: Column(
+      children: [
+        const Text(
+          'پیشرفتت در دستگاه‌های دیگر هم می‌ماند',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 13, color: Color(0xFF3D566B)),
+        ),
+        const SizedBox(height: 8),
+        SizedBox(
+          height: 48,
+          width: double.infinity,
+          child: OutlinedButton(
+            onPressed: () => showDialog<void>(
+              context: context,
+              builder: (context) => AlertDialog(
+                content: const Text('ورود با گوگل هنوز در دسترس نیست.'),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    child: const Text('باشه'),
+                  ),
+                ],
               ),
-              const SizedBox(height: 8),
-              SizedBox(
-                height: 48,
-                width: double.infinity,
-                child: OutlinedButton(
-                  onPressed: () => showDialog<void>(
-                    context: context,
-                    builder: (context) => AlertDialog(
-                      content: const Text('ورود با گوگل هنوز در دسترس نیست.'),
-                      actions: [
-                        TextButton(
-                          onPressed: () => Navigator.of(context).pop(),
-                          child: const Text('باشه'),
-                        ),
-                      ],
-                    ),
-                  ),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: _ink,
-                    side: const BorderSide(color: Color(0xFFC9DDE8), width: 2),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                  ),
-                  child: const Text(
-                    'ورود با گوگل',
-                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
-                  ),
-                ),
+            ),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: _ink,
+              side: const BorderSide(color: Color(0xFFC9DDE8), width: 2),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
               ),
-            ],
+            ),
+            child: const Text(
+              'ورود با گوگل',
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+            ),
           ),
         ),
       ],
@@ -4532,19 +4533,25 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
   Widget _settingsContent() => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      _setting('همراه', helper, false),
-      if (helper) ...[
-        const SizedBox(height: 16),
-        _setting('صدای همراه', sound, true),
-        const SizedBox(height: 16),
-        const Text(
-          'همراه من',
-          style: TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.w700,
-            color: _ink,
+      Row(
+        children: [
+          const Expanded(
+            child: Text(
+              'همراه من',
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+                color: _ink,
+              ),
+            ),
           ),
-        ),
+          Semantics(
+            label: 'همراه من',
+            child: Switch(value: helper, onChanged: (_) => _toggle(false)),
+          ),
+        ],
+      ),
+      if (helper) ...[
         const SizedBox(height: 12),
         GridView.count(
           shrinkWrap: true,
@@ -4601,6 +4608,8 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
               ),
           ],
         ),
+        const SizedBox(height: 16),
+        _setting('صدای همراه', sound, true),
       ],
       if (widget.onExitChapter != null) ...[
         const SizedBox(height: 20),
@@ -4618,6 +4627,7 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
           ),
         ),
       ],
+      _googleSignInSection(),
       const SizedBox(height: 12),
       FutureBuilder<String?>(
         future: release,
