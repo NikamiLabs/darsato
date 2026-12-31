@@ -3158,9 +3158,9 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
     }
   }
 
-  void _saveProgress() {
+  Future<void> _saveProgress() async {
     if (widget.preview) return;
-    widget.prefs.setString(
+    await widget.prefs.setString(
       _progressKey,
       jsonEncode({
         'bankVersion': widget.bankVersion,
@@ -3188,7 +3188,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
   @override
   void setState(VoidCallback fn) {
     super.setState(fn);
-    _saveProgress();
+    unawaited(_saveProgress());
   }
 
   @override
@@ -3917,6 +3917,10 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
     diamondCount: _diamondCount,
     coinCount: _coinCount,
     initialMeTab: _openMeTab,
+    onExitChapter: () async {
+      await _saveProgress();
+      if (mounted) widget.onExit();
+    },
     onProfileChanged: (profile) {
       widget.onProfileChanged?.call(profile);
       setState(() => _buddy = profile.companion);
@@ -3941,6 +3945,7 @@ class ProfileSettingsPage extends StatefulWidget {
     required this.onBack,
     required this.onProfileChanged,
     this.onPreferencesChanged,
+    this.onExitChapter,
     this.initialMeTab = true,
     super.key,
   });
@@ -3951,6 +3956,7 @@ class ProfileSettingsPage extends StatefulWidget {
   final VoidCallback onBack;
   final ValueChanged<LearnerProfile> onProfileChanged;
   final VoidCallback? onPreferencesChanged;
+  final VoidCallback? onExitChapter;
   final bool initialMeTab;
 
   @override
@@ -4274,6 +4280,22 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
                 ),
               ),
           ],
+        ),
+      ],
+      if (widget.onExitChapter != null) ...[
+        const SizedBox(height: 20),
+        OutlinedButton.icon(
+          onPressed: widget.onExitChapter,
+          icon: const Icon(Icons.menu_book_rounded, size: 22),
+          label: const Text('بازگشت به فصل‌ها'),
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size.fromHeight(56),
+            foregroundColor: _ink,
+            side: const BorderSide(color: Color(0xFFC9DDE8), width: 2),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+            ),
+          ),
         ),
       ],
       const SizedBox(height: 12),
