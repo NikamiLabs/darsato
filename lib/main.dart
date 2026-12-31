@@ -292,13 +292,10 @@ class _DarsatoRootState extends State<DarsatoRoot> {
   Future<void> _startChapter(ChapterSummary chapter) async {
     if (!_downloaded.contains(chapter.id)) {
       await _installChapter(chapter);
-      return;
+      if (!_downloaded.contains(chapter.id)) return;
     }
     var source = _prefs!.getString('chapter_pack_${chapter.id}');
-    if (source == null) {
-      await _installChapter(chapter);
-      return;
-    }
+    if (source == null) return;
     var pack = jsonDecode(source) as Map<String, dynamic>;
     // Refresh installed packs when the bundled question bank has a newer version.
     try {
@@ -488,6 +485,7 @@ class _DarsatoRootState extends State<DarsatoRoot> {
       );
     }
     return DesignedCourseMapScreen(
+      prefs: _prefs!,
       profile: _profile!,
       downloaded: _downloaded,
       completed: _completed,
@@ -2483,8 +2481,9 @@ class _DesignedAvatarPainter extends CustomPainter {
       oldDelegate.name != name || oldDelegate.mood != mood;
 }
 
-class DesignedCourseMapScreen extends StatelessWidget {
+class DesignedCourseMapScreen extends StatefulWidget {
   const DesignedCourseMapScreen({
+    required this.prefs,
     required this.profile,
     required this.downloaded,
     required this.completed,
@@ -2497,6 +2496,7 @@ class DesignedCourseMapScreen extends StatelessWidget {
     this.coinCount = 0,
     super.key,
   });
+  final SharedPreferences prefs;
   final VoidCallback onSettings;
   final VoidCallback onMe;
   final int diamondCount;
@@ -2509,152 +2509,398 @@ class DesignedCourseMapScreen extends StatelessWidget {
   final VoidCallback onInstallAll;
 
   @override
+  State<DesignedCourseMapScreen> createState() =>
+      _DesignedCourseMapScreenState();
+}
+
+class _DesignedCourseMapScreenState extends State<DesignedCourseMapScreen> {
+  final _scroll = ScrollController();
+  final _currentKey = GlobalKey();
+  final _viewportKey = GlobalKey();
+  bool _showJump = false;
+
+  int get _currentIndex =>
+      _chapters.indexWhere((c) => !widget.completed.contains(c.id));
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_checkCurrent);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _checkCurrent());
+  }
+
+  void _checkCurrent() {
+    if (!mounted) return;
+    final current = _currentKey.currentContext?.findRenderObject();
+    final viewport = _viewportKey.currentContext?.findRenderObject();
+    if (current is! RenderBox ||
+        viewport is! RenderBox ||
+        !current.attached ||
+        !viewport.attached)
+      return;
+    final top = current.localToGlobal(Offset.zero).dy;
+    final viewTop = viewport.localToGlobal(Offset.zero).dy;
+    final offscreen =
+        top < viewTop ||
+        top + current.size.height > viewTop + viewport.size.height;
+    if (offscreen != _showJump) setState(() => _showJump = offscreen);
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  (int, int)? _progress(ChapterSummary chapter) {
+    try {
+      final raw = widget.prefs.getString('practice_${chapter.id}');
+      final packRaw = widget.prefs.getString('chapter_pack_${chapter.id}');
+      if (raw == null || packRaw == null) return null;
+      final progress = jsonDecode(raw) as Map<String, dynamic>;
+      final pack = jsonDecode(packRaw) as Map<String, dynamic>;
+      final total =
+          (pack['questions'] as List).length +
+          (pack['practiceItems'] as List? ?? const []).length;
+      if (total == 0) return null;
+      return ((progress['index'] as int? ?? 0).clamp(0, total), total);
+    } on FormatException {
+      return null;
+    } on TypeError {
+      return null;
+    }
+  }
+
+  Widget _goal() {
+    final next = widget.diamondCount + 1;
+    final allDone = _currentIndex < 0;
+    final nextLocked = next < _chapters.length;
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        children: [
+          DesignedAvatar(
+            name: widget.profile.companion,
+            mood: CompanionMood.neutral,
+            size: 52,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              allDone
+                  ? 'همهٔ فصل‌ها را تمام کردی!'
+                  : nextLocked
+                  ? 'آفرین! فصل ${_fa(next)} رو تموم کن تا فصل ${_fa(next + 1)} رو باز کنی'
+                  : 'فصل آخر را تمام کن و الماسش را بگیر.',
+              style: const TextStyle(
+                fontSize: 15,
+                height: 1.7,
+                fontWeight: FontWeight.w700,
+                color: _ink,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _chapterCard(int index, double width) {
+    final chapter = _chapters[index];
+    final done = widget.completed.contains(chapter.id);
+    final locked = !done && index > widget.diamondCount;
+    final progress = done || locked ? null : _progress(chapter);
+    final current = index == _currentIndex;
+    final saved = widget.downloaded.contains(chapter.id);
+    final busy = widget.installing.contains(chapter.id);
+    final border = locked
+        ? const Color(0xFFC9DDE8)
+        : done
+        ? _teal
+        : const Color(0xFFF28C28);
+    final card = Container(
+      width: width,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: locked ? const Color(0xFFF3F7F9) : Colors.white,
+        borderRadius: BorderRadius.circular(24),
+        border: locked
+            ? null
+            : Border.all(color: border, width: current ? 3 : 2),
+        boxShadow: current
+            ? const [BoxShadow(color: Color(0x33F28C28), offset: Offset(0, 4))]
+            : null,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              SizedBox.square(
+                dimension: 46,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Transform.rotate(
+                      angle: math.pi / 4,
+                      child: Container(
+                        width: 32,
+                        height: 32,
+                        decoration: BoxDecoration(
+                          color: locked
+                              ? const Color(0xFFDDE5EB)
+                              : done
+                              ? const Color(0xFFDAF0ED)
+                              : const Color(0xFFFAEED2),
+                          borderRadius: BorderRadius.circular(7),
+                        ),
+                      ),
+                    ),
+                    Text(
+                      _fa(index + 1),
+                      style: const TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.w800,
+                        color: _ink,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      chapter.title,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800,
+                        color: _ink,
+                      ),
+                    ),
+                    Text(
+                      locked
+                          ? 'با ${_fa(index)} الماس باز می‌شود'
+                          : done
+                          ? 'تمام شد؛ الماس گرفتی'
+                          : progress != null
+                          ? 'در حال پیشرفت'
+                          : 'آمادهٔ شروع',
+                      style: const TextStyle(
+                        fontSize: 13,
+                        height: 1.6,
+                        color: Color(0xFF465F73),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 6),
+              Icon(
+                locked ? Icons.lock_outline_rounded : chapter.icon,
+                color: locked
+                    ? const Color(0xFF647789)
+                    : const Color(0xFF1976C9),
+                size: 28,
+              ),
+            ],
+          ),
+          if (done)
+            const Padding(
+              padding: EdgeInsets.only(top: 8),
+              child: Row(
+                children: [
+                  _DiamondIcon(size: 22),
+                  SizedBox(width: 6),
+                  Text('الماس این فصل'),
+                ],
+              ),
+            ),
+          if (progress != null) ...[
+            const SizedBox(height: 12),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: LinearProgressIndicator(
+                value: progress.$1 / progress.$2,
+                minHeight: 10,
+                color: _teal,
+                backgroundColor: const Color(0xFFEEF3F5),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              '${_fa(progress.$1)} از ${_fa(progress.$2)} سؤال',
+              style: const TextStyle(fontSize: 13, color: Color(0xFF465F73)),
+            ),
+          ],
+          if (!locked) ...[
+            const SizedBox(height: 10),
+            FilledButton(
+              onPressed: busy ? null : () => widget.onChapterTap(chapter),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(48),
+                backgroundColor: done ? const Color(0xFFE8F4FD) : _gold,
+                foregroundColor: _ink,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+              ),
+              child: Text(
+                busy
+                    ? 'در حال ذخیره...'
+                    : done
+                    ? 'مرور فصل'
+                    : progress != null
+                    ? 'ادامه فصل'
+                    : 'شروع فصل',
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            if (saved)
+              const Padding(
+                padding: EdgeInsets.only(top: 4),
+                child: Text(
+                  '✓ آمادهٔ آفلاین',
+                  style: TextStyle(fontSize: 12, color: Color(0xFF2C6B66)),
+                ),
+              ),
+          ],
+        ],
+      ),
+    );
+    final framed = CustomPaint(
+      foregroundPainter: locked ? const _LockedCardBorder() : null,
+      child: card,
+    );
+    return Align(
+      alignment: index.isEven
+          ? AlignmentDirectional.centerStart
+          : AlignmentDirectional.centerEnd,
+      child: current ? KeyedSubtree(key: _currentKey, child: framed) : framed,
+    );
+  }
+
+  @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFFE6F5FB),
+    backgroundColor: const Color(0xFFEAF4FB),
     body: SafeArea(
       child: Center(
-        child: SizedBox(
-          width: 390,
-          height: 844,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 32, 20, 32),
+            padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Row(
                   children: [
-                    _CoinCounter(count: coinCount, onTap: onMe),
+                    _CoinCounter(count: widget.coinCount, onTap: widget.onMe),
                     const SizedBox(width: 8),
-                    _GemCounter(count: diamondCount, onTap: onMe),
+                    _GemCounter(count: widget.diamondCount, onTap: widget.onMe),
                     const Spacer(),
                     IconButton(
                       tooltip: 'تنظیمات',
+                      onPressed: widget.onSettings,
                       style: IconButton.styleFrom(
                         backgroundColor: const Color(0xFFEEF3F5),
                       ),
-                      onPressed: onSettings,
                       icon: const Icon(Icons.settings_outlined, color: _ink),
                     ),
                   ],
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'سلام، ${profile.nickname}!',
+                  'سلام، ${widget.profile.nickname}!',
                   style: const TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w900,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w800,
+                    color: _ink,
                   ),
                 ),
-                const SizedBox(height: 12),
                 const Text(
                   'نقشهٔ گنج ریاضی سوم',
-                  style: TextStyle(fontWeight: FontWeight.w500),
+                  style: TextStyle(fontSize: 16, color: _ink),
                 ),
                 const SizedBox(height: 12),
+                _goal(),
+                const SizedBox(height: 12),
                 Expanded(
-                  child: ListView.builder(
-                    padding: EdgeInsets.zero,
-                    itemCount: _chapters.length,
-                    itemBuilder: (context, index) {
-                      final chapter = _chapters[index];
-                      final done = completed.contains(chapter.id);
-                      final saved = downloaded.contains(chapter.id);
-                      final state = done
-                          ? 'الماس گرفتی'
-                          : saved
-                          ? 'آمادهٔ آفلاین'
-                          : index == 0
-                          ? 'ادامه بده!'
-                          : 'هنوز شروع نشده';
-                      final gemColor = done
-                          ? _teal
-                          : index == 0
-                          ? _gold
-                          : const Color(0xFFCBD5DC);
-                      final line = index == 0
-                          ? const Color(0xFFF28C28)
-                          : const Color(0xFFC5DDE8);
-                      return Align(
-                        alignment: index.isEven
-                            ? AlignmentDirectional.centerStart
-                            : AlignmentDirectional.centerEnd,
-                        child: Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: InkWell(
-                            onTap: installing.contains(chapter.id)
-                                ? null
-                                : () => onChapterTap(chapter),
-                            borderRadius: BorderRadius.circular(22),
-                            child: Container(
-                              width: 270,
-                              height: 70,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 14,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(22),
-                                border: Border.all(color: line, width: 3),
-                              ),
-                              child: Row(
-                                children: [
-                                  Transform.rotate(
-                                    angle: .785,
-                                    child: Container(
-                                      width: 32,
-                                      height: 32,
-                                      decoration: BoxDecoration(
-                                        color: gemColor,
-                                        borderRadius: BorderRadius.circular(7),
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final width = math.min(
+                        302.0,
+                        math.max(180.0, constraints.maxWidth - 24),
+                      );
+                      return Stack(
+                        key: _viewportKey,
+                        children: [
+                          SingleChildScrollView(
+                            controller: _scroll,
+                            padding: const EdgeInsets.only(top: 4, bottom: 64),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                for (int i = 0; i < _chapters.length; i++) ...[
+                                  if (i > 0)
+                                    SizedBox(
+                                      height: 36,
+                                      child: CustomPaint(
+                                        painter: _MapPathPainter(
+                                          reverse: i.isEven,
+                                          cardWidth: width,
+                                          rtl:
+                                              Directionality.of(context) ==
+                                              TextDirection.rtl,
+                                          unlocked: i <= widget.diamondCount,
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          chapter.title,
-                                          style: const TextStyle(
-                                            fontSize: 17,
-                                            fontWeight: FontWeight.w900,
-                                          ),
-                                        ),
-                                        Text(
-                                          installing.contains(chapter.id)
-                                              ? 'در حال ذخیره...'
-                                              : state,
-                                          style: const TextStyle(fontSize: 13),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  if (!saved && !done)
-                                    const Icon(
-                                      Icons.download_rounded,
-                                      size: 19,
-                                      color: Color(0xFF71838E),
-                                    ),
+                                  _chapterCard(i, width),
                                 ],
-                              ),
+                              ],
                             ),
                           ),
-                        ),
+                          if (_showJump)
+                            PositionedDirectional(
+                              bottom: 8,
+                              end: 0,
+                              child: FilledButton.icon(
+                                onPressed: () {
+                                  final target = _currentKey.currentContext;
+                                  if (target != null)
+                                    Scrollable.ensureVisible(
+                                      target,
+                                      duration: const Duration(
+                                        milliseconds: 300,
+                                      ),
+                                      alignment: .1,
+                                    );
+                                },
+                                icon: const Icon(
+                                  Icons.my_location_rounded,
+                                  size: 18,
+                                ),
+                                label: const Text('برو به فصل من'),
+                              ),
+                            ),
+                        ],
                       );
                     },
                   ),
                 ),
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: TextButton.icon(
-                    onPressed: onInstallAll,
-                    icon: const Icon(Icons.download_for_offline_rounded),
-                    label: const Text('ذخیرهٔ همه برای آفلاین'),
-                  ),
+                TextButton.icon(
+                  onPressed: widget.onInstallAll,
+                  icon: const Icon(Icons.download_for_offline_rounded),
+                  label: const Text('ذخیرهٔ همه برای آفلاین'),
                 ),
               ],
             ),
@@ -2663,6 +2909,73 @@ class DesignedCourseMapScreen extends StatelessWidget {
       ),
     ),
   );
+}
+
+class _LockedCardBorder extends CustomPainter {
+  const _LockedCardBorder();
+  @override
+  void paint(Canvas canvas, Size size) {
+    final outline = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          (Offset.zero & size).deflate(1),
+          const Radius.circular(24),
+        ),
+      );
+    final paint = Paint()
+      ..color = const Color(0xFFC9DDE8)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+    for (final metric in outline.computeMetrics()) {
+      for (double offset = 0; offset < metric.length; offset += 10) {
+        canvas.drawPath(
+          metric.extractPath(offset, math.min(offset + 6, metric.length)),
+          paint,
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _LockedCardBorder oldDelegate) => false;
+}
+
+class _MapPathPainter extends CustomPainter {
+  const _MapPathPainter({
+    required this.reverse,
+    required this.cardWidth,
+    required this.rtl,
+    required this.unlocked,
+  });
+  final bool reverse;
+  final double cardWidth;
+  final bool rtl;
+  final bool unlocked;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final right = size.width - cardWidth / 2;
+    final left = cardWidth / 2;
+    final fromRight = reverse != rtl;
+    final x1 = fromRight ? right : left;
+    final x2 = fromRight ? left : right;
+    final path = Path()
+      ..moveTo(x1, 0)
+      ..cubicTo(x1, size.height, x2, 0, x2, size.height);
+    final paint = Paint()..color = unlocked ? _teal : const Color(0xFFA9BFD0);
+    for (final metric in path.computeMetrics()) {
+      for (double d = 3; d < metric.length; d += 10) {
+        final tangent = metric.getTangentForOffset(d);
+        if (tangent != null) canvas.drawCircle(tangent.position, 2.5, paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _MapPathPainter oldDelegate) =>
+      reverse != oldDelegate.reverse ||
+      cardWidth != oldDelegate.cardWidth ||
+      rtl != oldDelegate.rtl ||
+      unlocked != oldDelegate.unlocked;
 }
 
 class _DiamondIcon extends StatelessWidget {
