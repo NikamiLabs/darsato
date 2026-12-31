@@ -3828,14 +3828,6 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
                 ),
               ),
             ),
-            const SizedBox(width: 6),
-            IconButton(
-              tooltip: 'گزارش مشکل سؤال',
-              onPressed: _reportQuestion,
-              constraints: const BoxConstraints.tightFor(width: 36, height: 40),
-              padding: EdgeInsets.zero,
-              icon: const Icon(Icons.flag_outlined, size: 20, color: _ink),
-            ),
             Material(
               color: const Color(0xFFEEF3F5),
               shape: const CircleBorder(),
@@ -3907,19 +3899,40 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
               if (_helperOn && !_done && !end)
                 LayoutId(
                   id: _PracticeSlot.help,
-                  child: TextButton(
-                    onPressed: () => setState(() {
-                      _usedHelp = true;
-                      _message = _hint;
-                    }),
-                    style: TextButton.styleFrom(
-                      backgroundColor: const Color(0xFFFFF4D9),
-                      foregroundColor: _ink,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: TextButton(
+                          onPressed: () => setState(() {
+                            _usedHelp = true;
+                            _message = _hint;
+                          }),
+                          style: TextButton.styleFrom(
+                            backgroundColor: const Color(0xFFFFF4D9),
+                            foregroundColor: _ink,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                          ),
+                          child: const Text('همراه، کمکم کن'),
+                        ),
                       ),
-                    ),
-                    child: const Text('همراه، کمکم کن'),
+                      const SizedBox(width: 4),
+                      IconButton(
+                        tooltip: 'گزارش مشکل سؤال',
+                        onPressed: _reportQuestion,
+                        constraints: const BoxConstraints.tightFor(
+                          width: 36,
+                          height: 40,
+                        ),
+                        padding: EdgeInsets.zero,
+                        icon: const Icon(
+                          Icons.flag_outlined,
+                          size: 20,
+                          color: _ink,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               LayoutId(
