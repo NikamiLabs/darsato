@@ -4,6 +4,7 @@
   "private": true,
   "description": "Release tooling for Darsato",
   "scripts": {
+    "dev": "flutter run -d chrome --web-hostname localhost --web-port 8770",
     "release": "semantic-release"
   },
   "devDependencies": {
