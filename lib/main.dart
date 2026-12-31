@@ -4376,39 +4376,35 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
     required Color color,
   }) => Expanded(
     child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 18),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(18),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          icon,
-          const SizedBox(height: 10),
-          Text(
-            _fa(count),
-            style: const TextStyle(
-              fontSize: 40,
-              height: 1.2,
-              fontWeight: FontWeight.w800,
-              color: _ink,
-            ),
+          Row(
+            children: [
+              SizedBox.square(dimension: 28, child: FittedBox(child: icon)),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  '${_fa(count)} $title',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: _ink,
+                  ),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 6),
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w700,
-              color: _ink,
-            ),
-          ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 4),
           Text(
             description,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 13, height: 1.8, color: _ink),
+            style: const TextStyle(fontSize: 12, height: 1.5, color: _ink),
           ),
         ],
       ),
@@ -4465,7 +4461,7 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
                     icon: const _DiamondIcon(size: 44),
                     count: widget.diamondCount,
                     title: 'الماس',
-                    description: 'هر فصل تمام‌شده، یک الماس',
+                    description: 'با پایان هر فصل',
                     color: const Color(0xFFE0EDF7),
                   ),
                   const SizedBox(width: 12),
@@ -4473,7 +4469,7 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
                     icon: const _CoinIcon(size: 44),
                     count: balance,
                     title: 'سکه',
-                    description: 'پاسخ درست بار اول و بدون کمک',
+                    description: 'پاسخ درست بار اول، بدون کمک',
                     color: const Color(0xFFF5E8CD),
                   ),
                 ],

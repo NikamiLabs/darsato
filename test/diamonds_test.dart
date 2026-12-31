@@ -120,8 +120,8 @@ void main() {
     expect(find.text('۱۰۰+'), findsNWidgets(2));
     await tester.tap(find.text('۱۰۰+').first);
     await tester.pump();
-    expect(find.text('۱۲۳'), findsOneWidget);
-    expect(find.text('۱۰۱'), findsOneWidget);
+    expect(find.text('۱۲۳ سکه'), findsOneWidget);
+    expect(find.text('۱۰۱ الماس'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 }
