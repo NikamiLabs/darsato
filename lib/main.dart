@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'question_diagram.dart';
 import 'persian_digits.dart';
 import 'feedback_voice.dart';
+import 'github_release.dart';
 
 const _ink = Color(0xFF17324D);
 const _blue = Color(0xFF5FD4F4);
@@ -2875,6 +2876,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
   bool _done = false;
   bool _failed = false;
   bool _settings = false;
+  Future<String?>? _latestRelease;
   bool _helperOn = true;
   bool _soundEnabled = true;
   final FeedbackVoice _feedbackVoice = FeedbackVoice();
@@ -3238,7 +3240,10 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
             SizedBox(
               height: 44,
               child: TextButton(
-                onPressed: () => setState(() => _settings = true),
+                onPressed: () => setState(() {
+                  _settings = true;
+                  _latestRelease = _refreshReleaseVersion();
+                }),
                 style: TextButton.styleFrom(
                   backgroundColor: const Color(0xFFEEF3F6),
                   foregroundColor: _ink,
@@ -3676,6 +3681,17 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
     ),
   );
 
+  Future<String?> _refreshReleaseVersion() async {
+    const key = 'github_release_version';
+    final prefs = widget.prefs;
+    final latest = await latestDarsatoRelease();
+    if (latest != null) {
+      await prefs.setString(key, latest);
+      return latest;
+    }
+    return prefs.getString(key);
+  }
+
   Widget _settingsPage() => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
@@ -3808,6 +3824,23 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
             .toList(),
       ),
       const Spacer(),
+      FutureBuilder<String?>(
+        future: _latestRelease,
+        initialData: widget.prefs.getString('github_release_version'),
+        builder: (context, snapshot) {
+          final release = snapshot.data;
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Text(
+              release == null
+                  ? 'نسخه در دسترس نیست'
+                  : 'نسخهٔ ${persianDigits(release)}',
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Color(0xFF647789), fontSize: 14),
+            ),
+          );
+        },
+      ),
       SizedBox(
         height: 56,
         child: FilledButton(

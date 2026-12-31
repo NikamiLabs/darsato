@@ -11,7 +11,8 @@ repository="${GITHUB_REPOSITORY:?GITHUB_REPOSITORY is required}"
 flutter pub get
 flutter build web --release --no-web-resources-cdn --base-href /app/ \
   --build-name "$version" --build-number "$build_number"
-flutter build apk --release --build-name "$version" --build-number "$build_number"
+flutter build apk --release \
+  --build-name "$version" --build-number "$build_number"
 
 rm -rf dist
 mkdir -p dist/site/app
