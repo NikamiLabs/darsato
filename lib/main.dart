@@ -684,7 +684,7 @@ class SplashScreen extends StatelessWidget {
             SizedBox(
               width: 180,
               height: 165,
-              child: CustomPaint(painter: GemPainter()),
+              child: CustomPaint(painter: BookGemPainter()),
             ),
             SizedBox(height: 22),
             Text(
@@ -782,6 +782,81 @@ class OnboardingProgress extends StatelessWidget {
       ),
     ],
   );
+}
+
+class BookGemPainter extends CustomPainter {
+  const BookGemPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(size.width / 260, size.height / 220);
+    final paint = Paint();
+    void shape(Path path, Color color) {
+      canvas.drawPath(path, paint..color = color);
+    }
+
+    shape(
+      Path()
+        ..moveTo(90, 20)
+        ..lineTo(170, 20)
+        ..lineTo(205, 62)
+        ..lineTo(130, 139)
+        ..lineTo(55, 62)
+        ..close(),
+      const Color(0xFF5FD4F4),
+    );
+    shape(
+      Path()
+        ..moveTo(90, 20)
+        ..lineTo(170, 20)
+        ..lineTo(130, 62)
+        ..close(),
+      const Color(0xFFE3FAFF),
+    );
+    shape(
+      Path()
+        ..moveTo(55, 62)
+        ..lineTo(130, 62)
+        ..lineTo(130, 139)
+        ..close(),
+      const Color(0xFF3BB8E0),
+    );
+    shape(
+      Path()
+        ..moveTo(20, 129)
+        ..quadraticBezierTo(68, 112, 120, 153)
+        ..lineTo(120, 202)
+        ..quadraticBezierTo(70, 166, 20, 177)
+        ..close(),
+      Colors.white,
+    );
+    shape(
+      Path()
+        ..moveTo(240, 129)
+        ..quadraticBezierTo(192, 112, 140, 153)
+        ..lineTo(140, 202)
+        ..quadraticBezierTo(190, 166, 240, 177)
+        ..close(),
+      Colors.white,
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(25, 184)
+        ..quadraticBezierTo(69, 175, 120, 211)
+        ..moveTo(235, 184)
+        ..quadraticBezierTo(191, 175, 140, 211),
+      Paint()
+        ..color = Colors.white
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 5
+        ..strokeCap = StrokeCap.round,
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class GemPainter extends CustomPainter {
@@ -1754,10 +1829,13 @@ class BrandMark extends StatelessWidget {
         width: 38,
         height: 38,
         decoration: BoxDecoration(
-          color: _blue,
+          color: const Color(0xFF1E3A5F),
           borderRadius: BorderRadius.circular(13),
         ),
-        child: const Icon(Icons.auto_awesome_rounded, color: _ink),
+        child: const Padding(
+          padding: EdgeInsets.all(5),
+          child: CustomPaint(painter: BookGemPainter()),
+        ),
       ),
       const SizedBox(width: 9),
       const Text(
