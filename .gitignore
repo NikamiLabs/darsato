@@ -43,3 +43,9 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Release tooling and generated deployments
+/node_modules/
+/dist/
+/.vercel/
+**/.vercel/

@@ -1,0 +1,24 @@
+{
+  "branches": ["main"],
+  "tagFormat": "v${version}",
+  "plugins": [
+    "@semantic-release/commit-analyzer",
+    "@semantic-release/release-notes-generator",
+    [
+      "@semantic-release/exec",
+      {
+        "prepareCmd": "bash scripts/build-release.sh ${nextRelease.version}",
+        "successCmd": "echo released=true >> \"$GITHUB_OUTPUT\""
+      }
+    ],
+    [
+      "@semantic-release/github",
+      {
+        "assets": [
+          { "path": "dist/darsato.apk", "label": "Darsato Android APK" },
+          { "path": "dist/darsato-web.zip", "label": "Flutter web build" }
+        ]
+      }
+    ]
+  ]
+}
