@@ -3696,6 +3696,8 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
         ),
         child: Row(
           children: [
+            const Icon(Icons.face_rounded, color: _ink),
+            const SizedBox(width: 10),
             const Expanded(
               child: Text(
                 'همراه',
@@ -3737,6 +3739,13 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
           ),
           child: Row(
             children: [
+              Icon(
+                _soundEnabled
+                    ? Icons.volume_up_rounded
+                    : Icons.volume_off_rounded,
+                color: _ink,
+              ),
+              const SizedBox(width: 10),
               const Expanded(
                 child: Text(
                   'صدای همراه',
@@ -3755,8 +3764,9 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
           ),
         ),
       ),
+      const SizedBox(height: 20),
       const Text('همراه من', style: TextStyle(fontWeight: FontWeight.w900)),
-      const SizedBox(height: 10),
+      const SizedBox(height: 12),
       GridView.count(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
@@ -3779,7 +3789,20 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
                     borderRadius: BorderRadius.circular(18),
                   ),
                 ),
-                child: Text(name, style: const TextStyle(fontSize: 18)),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    DesignedAvatar(
+                      name: name,
+                      mood: CompanionMood.neutral,
+                      size: 38,
+                    ),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(name, style: const TextStyle(fontSize: 18)),
+                    ),
+                  ],
+                ),
               ),
             )
             .toList(),
