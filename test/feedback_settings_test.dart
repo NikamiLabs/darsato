@@ -38,7 +38,7 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('تنظیمات'));
+    await tester.tap(find.byTooltip('تنظیمات'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('صدای همراه'));
     await tester.pumpAndSettle();
