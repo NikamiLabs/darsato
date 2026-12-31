@@ -3653,7 +3653,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
                 width: 390,
                 height: 844,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
+                  padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
                   child: _settings ? _settingsPage() : _questionPage(end),
                 ),
               ),
