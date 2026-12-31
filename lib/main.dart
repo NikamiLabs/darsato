@@ -190,8 +190,8 @@ class DarsatoRoot extends StatefulWidget {
 
 class _DarsatoRootState extends State<DarsatoRoot> {
   SharedPreferences? _prefs;
-  int get _diamondCount =>
-      _prefs?.getStringList('earned_diamonds')?.length ?? 0;
+  int get _diamondCount => _completed.length;
+  int get _coinCount => _prefs?.getStringList('earned_coins')?.length ?? 0;
   LearnerProfile? _profile;
   final Set<String> _downloaded = {};
   final Set<String> _completed = {};
@@ -453,6 +453,7 @@ class _DarsatoRootState extends State<DarsatoRoot> {
                   profile: _profile!,
                   prefs: _prefs!,
                   diamondCount: _diamondCount,
+                  coinCount: _coinCount,
                   initialMeTab: _openMeTab,
                   onProfileChanged: _updateProfile,
                   onBack: () => setState(() => _showSettings = false),
@@ -479,6 +480,7 @@ class _DarsatoRootState extends State<DarsatoRoot> {
         items: _practiceItems,
         bankVersion: _practiceVersion,
         diamondCount: _diamondCount,
+        coinCount: _coinCount,
         onProfileChanged: _updateProfile,
         chapter: _chapters.firstWhere((item) => item.id == _activeChapter),
         onExit: _returnToMap,
@@ -490,6 +492,7 @@ class _DarsatoRootState extends State<DarsatoRoot> {
       downloaded: _downloaded,
       completed: _completed,
       diamondCount: _diamondCount,
+      coinCount: _coinCount,
       onSettings: () => _openSettings(),
       onMe: () => _openSettings(me: true),
       installing: _installing,
@@ -2491,11 +2494,13 @@ class DesignedCourseMapScreen extends StatelessWidget {
     required this.onSettings,
     required this.onMe,
     this.diamondCount = 0,
+    this.coinCount = 0,
     super.key,
   });
   final VoidCallback onSettings;
   final VoidCallback onMe;
   final int diamondCount;
+  final int coinCount;
   final LearnerProfile profile;
   final Set<String> downloaded;
   final Set<String> completed;
@@ -2518,6 +2523,8 @@ class DesignedCourseMapScreen extends StatelessWidget {
               children: [
                 Row(
                   children: [
+                    _CoinCounter(count: coinCount, onTap: onMe),
+                    const SizedBox(width: 8),
                     _GemCounter(count: diamondCount, onTap: onMe),
                     const Spacer(),
                     IconButton(
@@ -2703,35 +2710,112 @@ class _DiamondPainter extends CustomPainter {
   bool shouldRepaint(covariant _DiamondPainter oldDelegate) => false;
 }
 
+String _compactCount(int count) => count > 100 ? '۱۰۰+' : _fa(count);
+
+class _CoinIcon extends StatelessWidget {
+  const _CoinIcon({required this.size});
+  final double size;
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: CustomPaint(painter: _CoinPainter()),
+  );
+}
+
+class _CoinPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final radius = size.shortestSide / 2;
+    canvas.drawCircle(center, radius, Paint()..color = const Color(0xFFB77812));
+    canvas.drawCircle(
+      center,
+      radius * .86,
+      Paint()..color = const Color(0xFFF4B536),
+    );
+    canvas.drawCircle(
+      center,
+      radius * .55,
+      Paint()
+        ..color = const Color(0xFFFFF1CB)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = radius * .16,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _CoinPainter oldDelegate) => false;
+}
+
+class _CoinCounter extends StatelessWidget {
+  const _CoinCounter({required this.count, required this.onTap});
+  final int count;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => _RewardCounter(
+    count: count,
+    label: 'سکه‌های من',
+    color: const Color(0xFFFAEED2),
+    icon: const _CoinIcon(size: 24),
+    onTap: onTap,
+  );
+}
+
 class _GemCounter extends StatelessWidget {
   const _GemCounter({required this.count, required this.onTap});
   final int count;
   final VoidCallback onTap;
   @override
+  Widget build(BuildContext context) => _RewardCounter(
+    count: count,
+    label: 'الماس‌های من',
+    color: const Color(0xFFE8F4FD),
+    icon: const _DiamondIcon(size: 24),
+    onTap: onTap,
+  );
+}
+
+class _RewardCounter extends StatelessWidget {
+  const _RewardCounter({
+    required this.count,
+    required this.label,
+    required this.color,
+    required this.icon,
+    required this.onTap,
+  });
+  final int count;
+  final String label;
+  final Color color;
+  final Widget icon;
+  final VoidCallback onTap;
+  @override
   Widget build(BuildContext context) => Semantics(
-    label: 'الماس‌های من: ${_fa(count)}',
+    label: '$label: ${_fa(count)}',
     button: true,
     child: Material(
-      color: const Color(0xFFE8F4FD),
+      color: color,
       borderRadius: BorderRadius.circular(22),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(22),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 10),
           child: SizedBox(
             height: 44,
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const _DiamondIcon(size: 24),
+                icon,
                 const SizedBox(width: 8),
-                Text(
-                  _fa(count),
-                  style: const TextStyle(
-                    color: _ink,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Text(
+                    _compactCount(count),
+                    style: const TextStyle(
+                      color: _ink,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ],
@@ -2949,10 +3033,12 @@ class DesignedPracticeScreen extends StatefulWidget {
     required this.onFinish,
     this.preview = false,
     this.diamondCount = 0,
+    this.coinCount = 0,
     this.onProfileChanged,
     super.key,
   });
   final int diamondCount;
+  final int coinCount;
   final ValueChanged<LearnerProfile>? onProfileChanged;
   final LearnerProfile profile;
   final SharedPreferences prefs;
@@ -2972,6 +3058,8 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
   int _variant = 0;
   int _stars = 0;
   late int _diamondCount;
+  late int _coinCount;
+  bool _usedHelp = false;
   int _tries = 0;
   int _score = 0;
   bool _earnedCurrent = false;
@@ -3015,6 +3103,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
     super.initState();
     _buddy = widget.profile.companion;
     _diamondCount = widget.diamondCount;
+    _coinCount = widget.coinCount;
     _helperOn = widget.prefs.getBool('feedback_helper_enabled') ?? true;
     _soundEnabled = widget.prefs.getBool('feedback_sound_enabled') ?? true;
     _order = List.generate(4, (i) => i);
@@ -3040,6 +3129,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
       );
       _stars = data['stars'] as int? ?? 0;
       _tries = data['tries'] as int? ?? 0;
+      _usedHelp = data['usedHelp'] as bool? ?? false;
       _score = data['score'] as int? ?? 0;
       _earnedCurrent = data['earnedCurrent'] as bool? ?? false;
       _pickedWord = data['pickedWord'] as int?;
@@ -3078,6 +3168,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
         'variant': _variant,
         'stars': _stars,
         'tries': _tries,
+        'usedHelp': _usedHelp,
         'score': _score,
         'earnedCurrent': _earnedCurrent,
         'pickedWord': _pickedWord,
@@ -3159,12 +3250,12 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
     }
     if (_isCorrect) {
       _showFace(true);
-      if (_variant > 0 && !widget.preview) {
-        final earned = (widget.prefs.getStringList('earned_diamonds') ?? [])
+      if (_tries == 0 && !_usedHelp && !widget.preview) {
+        final earned = (widget.prefs.getStringList('earned_coins') ?? [])
             .toSet();
         if (earned.add('${widget.chapter.id}:$_index:$_variant')) {
-          widget.prefs.setStringList('earned_diamonds', earned.toList());
-          _diamondCount = earned.length;
+          widget.prefs.setStringList('earned_coins', earned.toList());
+          _coinCount = earned.length;
         }
       }
       setState(() {
@@ -3206,6 +3297,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
       _earnedCurrent = false;
       _variant = 0;
       _tries = 0;
+      _usedHelp = false;
       _message = '';
       _done = false;
       _failed = false;
@@ -3222,6 +3314,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
     setState(() {
       _variant++;
       _tries = 0;
+      _usedHelp = false;
       _message = '';
       _done = false;
       _failed = false;
@@ -3329,20 +3422,31 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
+            _CoinCounter(
+              count: _coinCount,
+              onTap: () => _openProfileSettings(me: true),
+            ),
+            const SizedBox(width: 6),
             _GemCounter(
               count: _diamondCount,
               onTap: () => _openProfileSettings(me: true),
             ),
-            Text(
-              'سؤال ${_fa(_index + 1)} از ${_fa(total)}',
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-                color: _ink,
+            const SizedBox(width: 6),
+            Expanded(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  'سؤال ${_fa(_index + 1)} از ${_fa(total)}',
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: _ink,
+                  ),
+                ),
               ),
             ),
+            const SizedBox(width: 6),
             Material(
               color: const Color(0xFFEEF3F5),
               shape: const CircleBorder(),
@@ -3415,7 +3519,10 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
                 LayoutId(
                   id: _PracticeSlot.help,
                   child: TextButton(
-                    onPressed: () => setState(() => _message = _hint),
+                    onPressed: () => setState(() {
+                      _usedHelp = true;
+                      _message = _hint;
+                    }),
                     style: TextButton.styleFrom(
                       backgroundColor: const Color(0xFFFFF4D9),
                       foregroundColor: _ink,
@@ -3808,6 +3915,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
     ),
     prefs: widget.prefs,
     diamondCount: _diamondCount,
+    coinCount: _coinCount,
     initialMeTab: _openMeTab,
     onProfileChanged: (profile) {
       widget.onProfileChanged?.call(profile);
@@ -3829,6 +3937,7 @@ class ProfileSettingsPage extends StatefulWidget {
     required this.profile,
     required this.prefs,
     required this.diamondCount,
+    this.coinCount = 0,
     required this.onBack,
     required this.onProfileChanged,
     this.onPreferencesChanged,
@@ -3838,6 +3947,7 @@ class ProfileSettingsPage extends StatefulWidget {
   final LearnerProfile profile;
   final SharedPreferences prefs;
   final int diamondCount;
+  final int coinCount;
   final VoidCallback onBack;
   final ValueChanged<LearnerProfile> onProfileChanged;
   final VoidCallback? onPreferencesChanged;
@@ -3934,108 +4044,163 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
     ),
   );
 
-  Widget _meContent() => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      const SizedBox(height: 24),
-      Center(
-        child: Column(
-          children: [
-            const SizedBox.square(
-              dimension: 120,
-              child: CustomPaint(painter: _ProfileSilhouettePainter()),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              widget.profile.nickname,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 26,
-                fontWeight: FontWeight.w700,
-                color: _ink,
-              ),
-            ),
-          ],
-        ),
+  Widget _rewardCard({
+    required Widget icon,
+    required int count,
+    required String title,
+    required String description,
+    required Color color,
+  }) => Expanded(
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 18),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(24),
       ),
-      const SizedBox(height: 14),
-      Container(
-        padding: const EdgeInsets.all(28),
-        decoration: BoxDecoration(
-          color: const Color(0xFFE8F4FD),
-          borderRadius: BorderRadius.circular(24),
-        ),
-        child: Column(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          icon,
+          const SizedBox(height: 10),
+          Text(
+            _fa(count),
+            style: const TextStyle(
+              fontSize: 40,
+              height: 1.2,
+              fontWeight: FontWeight.w800,
+              color: _ink,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+              color: _ink,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            description,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 13, height: 1.8, color: _ink),
+          ),
+        ],
+      ),
+    ),
+  );
+
+  Widget _meContent(double minHeight) => ConstrainedBox(
+    constraints: BoxConstraints(minHeight: minHeight),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
-              mainAxisSize: MainAxisSize.min,
               children: [
-                const _DiamondIcon(size: 64),
-                const SizedBox(width: 16),
-                Text(
-                  _fa(widget.diamondCount),
-                  style: const TextStyle(
-                    fontSize: 48,
-                    fontWeight: FontWeight.w700,
-                    color: _ink,
+                const SizedBox.square(
+                  dimension: 64,
+                  child: CustomPaint(painter: _ProfileSilhouettePainter()),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        widget.profile.nickname,
+                        style: const TextStyle(
+                          fontSize: 26,
+                          fontWeight: FontWeight.w800,
+                          color: _ink,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      const Text(
+                        'سلام! خوش برگشتی',
+                        style: TextStyle(
+                          fontSize: 15,
+                          color: Color(0xFF3D566B),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 12),
-            const Text(
-              'الماس‌های من',
-              style: TextStyle(fontWeight: FontWeight.w700, color: _ink),
-            ),
-            const SizedBox(height: 12),
-            const Text(
-              'با امتحان‌کردن جواب‌های دیگرِ یک سؤال، الماس می‌گیری.',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 13,
-                height: 1.8,
-                color: Color(0xFF3D566B),
+            const SizedBox(height: 18),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _rewardCard(
+                    icon: const _DiamondIcon(size: 44),
+                    count: widget.diamondCount,
+                    title: 'الماس',
+                    description: 'هر فصل تمام‌شده، یک الماس',
+                    color: const Color(0xFFE0EDF7),
+                  ),
+                  const SizedBox(width: 12),
+                  _rewardCard(
+                    icon: const _CoinIcon(size: 44),
+                    count: widget.coinCount,
+                    title: 'سکه',
+                    description: 'پاسخ درست بار اول و بدون کمک',
+                    color: const Color(0xFFF5E8CD),
+                  ),
+                ],
               ),
             ),
           ],
         ),
-      ),
-      const SizedBox(height: 14),
-      SizedBox(
-        height: 48,
-        child: OutlinedButton(
-          onPressed: () => showDialog<void>(
-            context: context,
-            builder: (context) => AlertDialog(
-              content: const Text('ورود با گوگل هنوز در دسترس نیست.'),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('باشه'),
+        Padding(
+          padding: const EdgeInsets.only(top: 24),
+          child: Column(
+            children: [
+              const Text(
+                'پیشرفتت در دستگاه‌های دیگر هم می‌ماند',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 13, color: Color(0xFF3D566B)),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                height: 48,
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () => showDialog<void>(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      content: const Text('ورود با گوگل هنوز در دسترس نیست.'),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          child: const Text('باشه'),
+                        ),
+                      ],
+                    ),
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: _ink,
+                    side: const BorderSide(color: Color(0xFFC9DDE8), width: 2),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                  ),
+                  child: const Text(
+                    'ورود با گوگل',
+                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                  ),
                 ),
-              ],
-            ),
-          ),
-          style: OutlinedButton.styleFrom(
-            foregroundColor: _ink,
-            side: const BorderSide(color: Color(0xFFC9DDE8), width: 2),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-            ),
-          ),
-          child: const Text(
-            'ورود با گوگل',
-            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+              ),
+            ],
           ),
         ),
-      ),
-      const SizedBox(height: 6),
-      const Text(
-        'برای نگه‌داشتن پیشرفت در دستگاه‌های دیگر',
-        textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 12, color: Color(0xFF526879)),
-      ),
-    ],
+      ],
+    ),
   );
 
   Widget _settingsContent() => Column(
@@ -4145,8 +4310,12 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
       ),
       const SizedBox(height: 14),
       Expanded(
-        child: SingleChildScrollView(
-          child: onMe ? _meContent() : _settingsContent(),
+        child: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            child: onMe
+                ? _meContent(constraints.maxHeight)
+                : _settingsContent(),
+          ),
         ),
       ),
       const SizedBox(height: 16),
