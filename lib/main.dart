@@ -642,7 +642,6 @@ class _DarsatoRootState extends State<DarsatoRoot> {
       chapters: _chapters,
       completed: _completed,
       diamondCount: _diamondCount,
-      coinCount: _coinCount,
       onSettings: () => _openSettings(),
       onMe: () => _openSettings(me: true),
       onCourseChanged: _changeCourse,
@@ -2656,14 +2655,12 @@ class DesignedCourseMapScreen extends StatefulWidget {
     required this.onSettings,
     required this.onMe,
     this.diamondCount = 0,
-    this.coinCount = 0,
     super.key,
   });
   final SharedPreferences prefs;
   final VoidCallback onSettings;
   final VoidCallback onMe;
   final int diamondCount;
-  final int coinCount;
   final LearnerProfile profile;
   final List<ChapterSummary> chapters;
   final Set<String> completed;
@@ -3115,6 +3112,106 @@ class _DesignedCourseMapScreenState extends State<DesignedCourseMapScreen> {
     );
   }
 
+  Widget _courseHeader() {
+    final course = widget.profile.course;
+    final cover = course == 'فارسی' ? 'farsi.jpg' : 'math.jpg';
+    return Semantics(
+      button: true,
+      label: 'تغییر درس، $course سوم',
+      child: InkWell(
+        onTap: _openCoursePicker,
+        borderRadius: BorderRadius.circular(14),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: 42,
+                height: 56,
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(5),
+                      child: Image.asset(
+                        'assets/course_covers/grade3/$cover',
+                        width: 42,
+                        height: 56,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    Positioned(
+                      left: -5,
+                      bottom: -3,
+                      child: Container(
+                        width: 23,
+                        height: 23,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF28C28),
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: const Color(0xFFEAF4FB),
+                            width: 2,
+                          ),
+                        ),
+                        child: const Center(
+                          child: CustomPaint(
+                            size: Size(14, 14),
+                            painter: _CourseSwitchArrowsPainter(),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '$course سوم',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.w700,
+                        color: _ink,
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (var i = 0; i < widget.chapters.length; i++) ...[
+                          if (i > 0) const SizedBox(width: 6),
+                          Transform.rotate(
+                            angle: math.pi / 4,
+                            child: Container(
+                              width: 8,
+                              height: 8,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFC3D6E4),
+                                borderRadius: BorderRadius.circular(2),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: const Color(0xFFEAF4FB),
@@ -3129,57 +3226,71 @@ class _DesignedCourseMapScreenState extends State<DesignedCourseMapScreen> {
               children: [
                 Row(
                   children: [
-                    _CoinCounter(count: widget.coinCount, onTap: widget.onMe),
-                    const SizedBox(width: 8),
-                    _GemCounter(count: widget.diamondCount, onTap: widget.onMe),
-                    const Spacer(),
-                    IconButton(
-                      tooltip: 'تنظیمات',
-                      onPressed: widget.onSettings,
-                      style: IconButton.styleFrom(
-                        backgroundColor: const Color(0xFFEEF3F5),
+                    Expanded(child: _courseHeader()),
+                    Container(
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                        4,
+                        4,
+                        12,
+                        4,
                       ),
-                      icon: const Icon(Icons.settings_outlined, color: _ink),
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.all(Radius.circular(24)),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Semantics(
+                            button: true,
+                            label:
+                                'الماس‌های من: ${_fa(widget.diamondCount)}',
+                            child: InkWell(
+                              onTap: widget.onMe,
+                              borderRadius: BorderRadius.circular(20),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 5,
+                                  vertical: 6,
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      _compactCount(widget.diamondCount),
+                                      style: const TextStyle(
+                                        color: _ink,
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 5),
+                                    const _DiamondIcon(size: 26),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          IconButton(
+                            tooltip: 'تنظیمات',
+                            onPressed: widget.onSettings,
+                            style: IconButton.styleFrom(
+                              minimumSize: const Size(40, 40),
+                              padding: EdgeInsets.zero,
+                              backgroundColor: const Color(0xFFEEF4F8),
+                            ),
+                            icon: const Icon(
+                              Icons.settings_rounded,
+                              color: _ink,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
-                Text(
-                  'سلام، ${widget.profile.nickname}!',
-                  style: const TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w800,
-                    color: _ink,
-                  ),
-                ),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: OutlinedButton(
-                    onPressed: _openCoursePicker,
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: _ink,
-                      backgroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
-                      side: const BorderSide(
-                        color: Color(0xFFC9DAE4),
-                        width: 2,
-                      ),
-                      shape: const StadiumBorder(),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          'نقشهٔ گنج ${widget.profile.course} سوم',
-                          style: const TextStyle(fontSize: 16),
-                        ),
-                        const SizedBox(width: 4),
-                        const Icon(Icons.expand_more_rounded, size: 22),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 8),
                 Expanded(
                   child: LayoutBuilder(
                     builder: (context, constraints) {
@@ -3329,6 +3440,37 @@ class _MapPathPainter extends CustomPainter {
       unlocked != oldDelegate.unlocked;
 }
 
+class _CourseSwitchArrowsPainter extends CustomPainter {
+  const _CourseSwitchArrowsPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(size.width / 24, size.height / 24);
+    final path = Path()
+      ..moveTo(4, 8)
+      ..lineTo(19, 8)
+      ..lineTo(15, 4)
+      ..moveTo(20, 16)
+      ..lineTo(5, 16)
+      ..lineTo(9, 20);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = Colors.white
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.8
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _CourseSwitchArrowsPainter oldDelegate) =>
+      false;
+}
+
 class _DiamondIcon extends StatelessWidget {
   const _DiamondIcon({required this.size});
   final double size;
@@ -3433,7 +3575,7 @@ class _GemCounter extends StatelessWidget {
   Widget build(BuildContext context) => _RewardCounter(
     count: count,
     label: 'الماس‌های من',
-    color: const Color(0xFFE8F4FD),
+    color: Colors.white,
     icon: const _DiamondIcon(size: 24),
     onTap: onTap,
   );
