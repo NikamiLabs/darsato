@@ -640,7 +640,6 @@ class _DarsatoRootState extends State<DarsatoRoot> {
       prefs: _prefs!,
       profile: _profile!,
       chapters: _chapters,
-      downloaded: _downloaded,
       completed: _completed,
       diamondCount: _diamondCount,
       coinCount: _coinCount,
@@ -2649,7 +2648,6 @@ class DesignedCourseMapScreen extends StatefulWidget {
     required this.prefs,
     required this.profile,
     required this.chapters,
-    required this.downloaded,
     required this.completed,
     required this.installing,
     required this.onChapterTap,
@@ -2668,7 +2666,6 @@ class DesignedCourseMapScreen extends StatefulWidget {
   final int coinCount;
   final LearnerProfile profile;
   final List<ChapterSummary> chapters;
-  final Set<String> downloaded;
   final Set<String> completed;
   final Set<String> installing;
   final ValueChanged<ChapterSummary> onChapterTap;
@@ -2938,7 +2935,6 @@ class _DesignedCourseMapScreenState extends State<DesignedCourseMapScreen> {
     final locked = !done && index > widget.diamondCount;
     final progress = done || locked ? null : _progress(chapter);
     final current = index == _currentIndex;
-    final saved = widget.downloaded.contains(chapter.id);
     final busy = widget.installing.contains(chapter.id);
     final border = locked
         ? const Color(0xFFC9DDE8)
@@ -3007,20 +3003,39 @@ class _DesignedCourseMapScreenState extends State<DesignedCourseMapScreen> {
                         color: _ink,
                       ),
                     ),
-                    Text(
-                      locked
-                          ? 'با ${_fa(index)} الماس باز می‌شود'
-                          : done
-                          ? 'تمام شد؛ الماس گرفتی'
-                          : progress != null
-                          ? 'در حال پیشرفت'
-                          : 'آمادهٔ شروع',
-                      style: const TextStyle(
-                        fontSize: 13,
-                        height: 1.6,
-                        color: Color(0xFF465F73),
+                    if (locked)
+                      Text(
+                        'با ${_fa(index)} الماس باز می‌شود',
+                        style: const TextStyle(
+                          fontSize: 13,
+                          height: 1.6,
+                          color: Color(0xFF465F73),
+                        ),
+                      )
+                    else if (done)
+                      const Row(
+                        children: [
+                          Text(
+                            'تمام شد؛ الماس گرفتی',
+                            style: TextStyle(
+                              fontSize: 13,
+                              height: 1.6,
+                              color: Color(0xFF465F73),
+                            ),
+                          ),
+                          SizedBox(width: 4),
+                          _DiamondIcon(size: 16),
+                        ],
+                      )
+                    else
+                      Text(
+                        progress != null ? 'در حال پیشرفت' : 'آمادهٔ شروع',
+                        style: const TextStyle(
+                          fontSize: 13,
+                          height: 1.6,
+                          color: Color(0xFF465F73),
+                        ),
                       ),
-                    ),
                   ],
                 ),
               ),
@@ -3034,17 +3049,6 @@ class _DesignedCourseMapScreenState extends State<DesignedCourseMapScreen> {
               ),
             ],
           ),
-          if (done)
-            const Padding(
-              padding: EdgeInsets.only(top: 8),
-              child: Row(
-                children: [
-                  _DiamondIcon(size: 22),
-                  SizedBox(width: 6),
-                  Text('الماس این فصل'),
-                ],
-              ),
-            ),
           if (progress != null) ...[
             const SizedBox(height: 12),
             ClipRRect(
@@ -3088,14 +3092,6 @@ class _DesignedCourseMapScreenState extends State<DesignedCourseMapScreen> {
                 ),
               ),
             ),
-            if (saved)
-              const Padding(
-                padding: EdgeInsets.only(top: 4),
-                child: Text(
-                  '✓ آمادهٔ آفلاین',
-                  style: TextStyle(fontSize: 12, color: Color(0xFF2C6B66)),
-                ),
-              ),
           ],
         ],
       ),
