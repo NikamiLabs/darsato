@@ -4886,36 +4886,6 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
     widget.onPreferencesChanged?.call();
   }
 
-  Widget _setting(String label, bool value, bool isSound) => OutlinedButton(
-    onPressed: () => _toggle(isSound),
-    style: OutlinedButton.styleFrom(
-      minimumSize: const Size.fromHeight(56),
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      foregroundColor: _ink,
-      side: const BorderSide(color: Color(0xFFC9DDE8), width: 2),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-    ),
-    child: Row(
-      children: [
-        Icon(
-          isSound
-              ? (value ? Icons.volume_up_rounded : Icons.volume_off_rounded)
-              : Icons.face_rounded,
-          size: 22,
-          color: _ink,
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Text(
-            label,
-            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
-          ),
-        ),
-        Text(value ? 'روشن' : 'خاموش'),
-      ],
-    ),
-  );
-
   Widget _tab(bool me, String label) => Expanded(
     child: Semantics(
       selected: onMe == me,
@@ -5109,16 +5079,30 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
     children: [
       Row(
         children: [
-          const Expanded(
-            child: Text(
-              'همراه من',
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
+          const Text(
+            'همراه من',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+              color: _ink,
+            ),
+          ),
+          Semantics(
+            button: true,
+            toggled: sound,
+            label: 'صدای همراه',
+            child: IconButton(
+              tooltip: sound
+                  ? 'خاموش‌کردن صدای همراه'
+                  : 'روشن‌کردن صدای همراه',
+              onPressed: () => _toggle(true),
+              icon: Icon(
+                sound ? Icons.volume_up_rounded : Icons.volume_off_rounded,
                 color: _ink,
               ),
             ),
           ),
+          const Spacer(),
           Semantics(
             label: 'همراه من',
             child: Switch(value: helper, onChanged: (_) => _toggle(false)),
@@ -5183,8 +5167,6 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
               ),
           ],
         ),
-        const SizedBox(height: 16),
-        _setting('صدای همراه', sound, true),
       ],
       const SizedBox(height: 22),
       const Text(
