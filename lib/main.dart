@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/foundation.dart' show kDebugMode, kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -22,7 +22,13 @@ const _teal = Color(0xFF1FA6A0);
 const _gold = Color(0xFFF6B73C);
 const _paper = Color(0xFFFAF9F5);
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  if (!kIsWeb) {
+    await SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+    ]);
+  }
   usePathUrlStrategy();
   runApp(const DarsatoApp());
 }
@@ -34,6 +40,16 @@ class DarsatoApp extends StatelessWidget {
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
     title: 'درساتو',
+    builder: (context, child) {
+      final size = MediaQuery.sizeOf(context);
+      if (kIsWeb &&
+          size.width > size.height &&
+          size.width < 1100 &&
+          size.shortestSide < 700) {
+        return const _PortraitOrientationPrompt();
+      }
+      return child ?? const SizedBox.shrink();
+    },
     routes: {'/admin/reports': (_) => const AdminReportsRoute()},
     theme: ThemeData(
       useMaterial3: true,
@@ -51,6 +67,47 @@ class DarsatoApp extends StatelessWidget {
       child: kDebugMode && Uri.base.queryParameters['preview'] == 'clock'
           ? const ClockQuestionPreview()
           : const DarsatoRoot(),
+    ),
+  );
+}
+
+class _PortraitOrientationPrompt extends StatelessWidget {
+  const _PortraitOrientationPrompt();
+
+  @override
+  Widget build(BuildContext context) => Directionality(
+    textDirection: TextDirection.rtl,
+    child: Scaffold(
+      backgroundColor: _paper,
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(28),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.screen_rotation_rounded,
+                  size: 64,
+                  color: _teal,
+                ),
+                const SizedBox(height: 18),
+                const Text(
+                  'لطفاً صفحه را عمودی کن',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900),
+                ),
+                const SizedBox(height: 10),
+                const Text(
+                  'برای دیدن درست تمرین‌ها، گوشی را به حالت عمودی برگردان.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 16, height: 1.7, color: _ink),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     ),
   );
 }
