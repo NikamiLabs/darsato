@@ -74,6 +74,7 @@ flutter:
   assets:
     - assets/grade3_math/
     - assets/grade3_farsi/
+    - assets/course_covers/grade3/
     - assets/feedback/
     - assets/collectibles/
 

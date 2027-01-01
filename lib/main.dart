@@ -25,9 +25,7 @@ const _paper = Color(0xFFFAF9F5);
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   if (!kIsWeb) {
-    await SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitUp,
-    ]);
+    await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   }
   usePathUrlStrategy();
   runApp(const DarsatoApp());
@@ -564,6 +562,19 @@ class _DarsatoRootState extends State<DarsatoRoot> {
     if (mounted) setState(() => _profile = profile);
   }
 
+  void _changeCourse(String course) {
+    final profile = _profile;
+    if (profile == null || profile.course == course) return;
+    _updateProfile(
+      LearnerProfile(
+        nickname: profile.nickname,
+        companion: profile.companion,
+        grade: profile.grade,
+        course: course,
+      ),
+    );
+  }
+
   void _openSettings({bool me = false}) {
     setState(() {
       _openMeTab = me;
@@ -635,6 +646,7 @@ class _DarsatoRootState extends State<DarsatoRoot> {
       coinCount: _coinCount,
       onSettings: () => _openSettings(),
       onMe: () => _openSettings(me: true),
+      onCourseChanged: _changeCourse,
       installing: _installing,
       onChapterTap: _startChapter,
       onInstallAll: _installAll,
@@ -2642,6 +2654,7 @@ class DesignedCourseMapScreen extends StatefulWidget {
     required this.installing,
     required this.onChapterTap,
     required this.onInstallAll,
+    required this.onCourseChanged,
     required this.onSettings,
     required this.onMe,
     this.diamondCount = 0,
@@ -2660,6 +2673,7 @@ class DesignedCourseMapScreen extends StatefulWidget {
   final Set<String> installing;
   final ValueChanged<ChapterSummary> onChapterTap;
   final VoidCallback onInstallAll;
+  final ValueChanged<String> onCourseChanged;
 
   @override
   State<DesignedCourseMapScreen> createState() =>
@@ -2674,6 +2688,200 @@ class _DesignedCourseMapScreenState extends State<DesignedCourseMapScreen> {
 
   int get _currentIndex =>
       widget.chapters.indexWhere((c) => !widget.completed.contains(c.id));
+
+  Future<void> _openCoursePicker() async {
+    final selected = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: _coursePickerSheet,
+    );
+    if (selected != null && selected != widget.profile.course) {
+      widget.onCourseChanged(selected);
+    }
+  }
+
+  Widget _coursePickerSheet(BuildContext context) => Directionality(
+    textDirection: TextDirection.rtl,
+    child: SafeArea(
+      top: false,
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 430),
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  'کدام درس؟',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+                ),
+                const SizedBox(height: 14),
+                SizedBox(
+                  height: math.min(
+                    545.0,
+                    MediaQuery.sizeOf(context).height - 180,
+                  ),
+                  child: GridView.builder(
+                    padding: const EdgeInsets.only(bottom: 2),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 3,
+                          mainAxisSpacing: 10,
+                          crossAxisSpacing: 8,
+                          mainAxisExtent: 172,
+                        ),
+                    itemCount: _courseChoices.length,
+                    itemBuilder: (context, index) {
+                      final choice = _courseChoices[index];
+                      return _courseChoice(
+                        context,
+                        choice.$1,
+                        choice.$2,
+                        enabled: choice.$3,
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(height: 6),
+                TextButton(
+                  onPressed: null,
+                  style: TextButton.styleFrom(
+                    minimumSize: const Size.fromHeight(48),
+                    foregroundColor: _ink.withValues(alpha: .45),
+                    disabledForegroundColor: _ink.withValues(alpha: .45),
+                    textStyle: const TextStyle(
+                      fontSize: 15,
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
+                  child: const Text('تغییر پایه'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  static const _courseChoices = <(String, String, bool)>[
+    ('ریاضی', 'math.jpg', true),
+    ('فارسی', 'farsi.jpg', true),
+    ('علوم', 'science.jpg', false),
+    ('مطالعات اجتماعی', 'social.jpg', false),
+    ('قرآن', 'quran.jpg', false),
+    ('هدیه‌ها', 'gifts.jpg', false),
+    ('نگارش', 'writing.jpg', false),
+  ];
+
+  Widget _courseChoice(
+    BuildContext context,
+    String course,
+    String cover, {
+    required bool enabled,
+  }) {
+    final selected = course == widget.profile.course;
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      label: enabled ? course : '$course، به‌زودی',
+      child: InkWell(
+        onTap: enabled ? () => Navigator.of(context).pop(course) : null,
+        borderRadius: BorderRadius.circular(16),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          padding: const EdgeInsets.all(5),
+          decoration: BoxDecoration(
+            color: selected ? const Color(0xFFFFF4D9) : Colors.white,
+            border: Border.all(
+              color: selected
+                  ? const Color(0xFFF28C28)
+                  : const Color(0xFFC9DDE8),
+              width: selected ? 2.5 : 1.5,
+            ),
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            children: [
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      ColorFiltered(
+                        colorFilter: enabled
+                            ? const ColorFilter.mode(
+                                Colors.transparent,
+                                BlendMode.srcATop,
+                              )
+                            : const ColorFilter.matrix(<double>[
+                                .4, .4, .4, 0, 0,
+                                .4, .4, .4, 0, 0,
+                                .4, .4, .4, 0, 0,
+                                0, 0, 0, 1, 0,
+                              ]),
+                        child: Image.asset(
+                          'assets/course_covers/grade3/$cover',
+                          width: double.infinity,
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+                      if (!enabled)
+                        ColoredBox(color: Colors.white.withValues(alpha: .42)),
+                      if (!enabled)
+                        Align(
+                          alignment: AlignmentDirectional.topStart,
+                          child: Container(
+                            margin: const EdgeInsets.all(4),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 5,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: .95),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: const Text(
+                              'به‌زودی',
+                              style: TextStyle(
+                                fontSize: 9,
+                                fontWeight: FontWeight.w800,
+                                color: _ink,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                course,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                  color: enabled ? _ink : _ink.withValues(alpha: .55),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   void initState() {
@@ -2722,44 +2930,6 @@ class _DesignedCourseMapScreenState extends State<DesignedCourseMapScreen> {
     } on TypeError {
       return null;
     }
-  }
-
-  Widget _goal() {
-    final next = widget.diamondCount + 1;
-    final allDone = _currentIndex < 0;
-    final nextLocked = next < widget.chapters.length;
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        children: [
-          DesignedAvatar(
-            name: widget.profile.companion,
-            mood: CompanionMood.neutral,
-            size: 52,
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              allDone
-                  ? 'همهٔ فصل‌ها را تمام کردی!'
-                  : nextLocked
-                  ? 'آفرین! فصل ${_fa(next)} رو تموم کن تا فصل ${_fa(next + 1)} رو باز کنی'
-                  : 'فصل آخر را تمام کن و الماسش را بگیر.',
-              style: const TextStyle(
-                fontSize: 15,
-                height: 1.7,
-                fontWeight: FontWeight.w700,
-                color: _ink,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
   }
 
   Widget _chapterCard(int index, double width) {
@@ -2979,12 +3149,33 @@ class _DesignedCourseMapScreenState extends State<DesignedCourseMapScreen> {
                     color: _ink,
                   ),
                 ),
-                Text(
-                  'نقشهٔ گنج ${widget.profile.course} سوم',
-                  style: const TextStyle(fontSize: 16, color: _ink),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: OutlinedButton(
+                    onPressed: _openCoursePicker,
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: _ink,
+                      backgroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      side: const BorderSide(
+                        color: Color(0xFFC9DAE4),
+                        width: 2,
+                      ),
+                      shape: const StadiumBorder(),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'نقشهٔ گنج ${widget.profile.course} سوم',
+                          style: const TextStyle(fontSize: 16),
+                        ),
+                        const SizedBox(width: 4),
+                        const Icon(Icons.expand_more_rounded, size: 22),
+                      ],
+                    ),
+                  ),
                 ),
-                const SizedBox(height: 12),
-                _goal(),
                 const SizedBox(height: 12),
                 Expanded(
                   child: LayoutBuilder(
@@ -5089,7 +5280,7 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
   );
 
   Widget _googleSignInSection() => Padding(
-    padding: const EdgeInsets.only(top: 24),
+    padding: const EdgeInsets.only(top: 40),
     child: Column(
       children: [
         const Text(
@@ -5149,9 +5340,7 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
             toggled: sound,
             label: 'صدای همراه',
             child: IconButton(
-              tooltip: sound
-                  ? 'خاموش‌کردن صدای همراه'
-                  : 'روشن‌کردن صدای همراه',
+              tooltip: sound ? 'خاموش‌کردن صدای همراه' : 'روشن‌کردن صدای همراه',
               onPressed: () => _toggle(true),
               icon: Icon(
                 sound ? Icons.volume_up_rounded : Icons.volume_off_rounded,
@@ -5225,61 +5414,6 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
           ],
         ),
       ],
-      const SizedBox(height: 22),
-      const Text(
-        'درس',
-        style: TextStyle(
-          fontSize: 17,
-          fontWeight: FontWeight.w700,
-          color: _ink,
-        ),
-      ),
-      const SizedBox(height: 10),
-      Row(
-        children: [
-          for (final course in ['ریاضی', 'فارسی']) ...[
-            if (course != 'ریاضی') const SizedBox(width: 10),
-            Expanded(
-              child: OutlinedButton(
-                onPressed: () {
-                  if (course == widget.profile.course) return;
-                  widget.onProfileChanged(
-                    LearnerProfile(
-                      nickname: widget.profile.nickname,
-                      companion: buddy,
-                      grade: widget.profile.grade,
-                      course: course,
-                    ),
-                  );
-                },
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(54),
-                  foregroundColor: _ink,
-                  backgroundColor: course == widget.profile.course
-                      ? const Color(0xFFFFF4D9)
-                      : Colors.white,
-                  side: BorderSide(
-                    color: course == widget.profile.course
-                        ? const Color(0xFFF28C28)
-                        : const Color(0xFFC9DDE8),
-                    width: course == widget.profile.course ? 3 : 2,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                ),
-                child: Text(
-                  course,
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ],
-      ),
       if (widget.onExitChapter != null) ...[
         const SizedBox(height: 20),
         OutlinedButton.icon(
