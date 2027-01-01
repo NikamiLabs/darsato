@@ -61,16 +61,18 @@ class ChapterSummary {
     this.title,
     this.subtitle,
     this.icon,
-    this.size,
-  );
+    this.size, {
+    this.course = 'ریاضی',
+  });
   final String id;
   final String title;
   final String subtitle;
   final IconData icon;
   final int size;
+  final String course;
 }
 
-const _chapters = <ChapterSummary>[
+const _mathChapters = <ChapterSummary>[
   ChapterSummary(
     'chapter_01',
     'الگوها',
@@ -129,25 +131,90 @@ const _chapters = <ChapterSummary>[
   ),
 ];
 
+const _farsiChapters = <ChapterSummary>[
+  ChapterSummary(
+    'farsi_chapter_01',
+    'نهادها',
+    'محله‌ی ما و زنگ ورزش',
+    Icons.holiday_village_rounded,
+    69,
+    course: 'فارسی',
+  ),
+  ChapterSummary(
+    'farsi_chapter_02',
+    'بهداشت',
+    'آسمان آبی و آواز گنجشک',
+    Icons.health_and_safety_rounded,
+    88,
+    course: 'فارسی',
+  ),
+  ChapterSummary(
+    'farsi_chapter_03',
+    'اخلاق فردی و اجتماعی',
+    'بلدرچین، فداکاران و کار نیک',
+    Icons.volunteer_activism_rounded,
+    100,
+    course: 'فارسی',
+  ),
+  ChapterSummary(
+    'farsi_chapter_04',
+    'راه زندگی',
+    'از همه مهربان‌تر و بوی نرگس',
+    Icons.route_rounded,
+    66,
+    course: 'فارسی',
+  ),
+  ChapterSummary(
+    'farsi_chapter_05',
+    'هنر و ادب',
+    'یار مهربان، نویسنده و شاعر',
+    Icons.auto_stories_rounded,
+    112,
+    course: 'فارسی',
+  ),
+  ChapterSummary(
+    'farsi_chapter_06',
+    'ایران من',
+    'ایران عزیز و ایران آباد',
+    Icons.flag_rounded,
+    74,
+    course: 'فارسی',
+  ),
+  ChapterSummary(
+    'farsi_chapter_07',
+    'طبیعت',
+    'دریا، جنگل و چشم‌های آسمان',
+    Icons.forest_rounded,
+    93,
+    course: 'فارسی',
+  ),
+];
+
+const _chapters = _mathChapters;
+
 class LearnerProfile {
   const LearnerProfile({
     required this.nickname,
     required this.companion,
     this.grade = 'سوم',
+    this.course = 'ریاضی',
   });
   final String nickname;
   final String companion;
   final String grade;
+  final String course;
 
   Map<String, String> toJson() => {
     'nickname': nickname,
     'companion': companion,
     'grade': grade,
+    'course': course,
   };
   factory LearnerProfile.fromJson(Map<String, dynamic> json) => LearnerProfile(
     nickname: json['nickname'] as String? ?? 'دوست من',
     companion: json['companion'] as String? ?? 'نیکا',
     grade: json['grade'] as String? ?? 'سوم',
+    course: json['course'] as String? ?? 'ریاضی',
   );
 }
 
@@ -197,8 +264,15 @@ class DarsatoRoot extends StatefulWidget {
 }
 
 class _DarsatoRootState extends State<DarsatoRoot> {
+  List<ChapterSummary> get _chapters =>
+      _profile?.course == 'فارسی' ? _farsiChapters : _mathChapters;
+
+  String _assetPath(ChapterSummary chapter) =>
+      'assets/${chapter.course == 'فارسی' ? 'grade3_farsi' : 'grade3_math'}/${chapter.id}.json';
+
   SharedPreferences? _prefs;
-  int get _diamondCount => _completed.length;
+  int get _diamondCount =>
+      _chapters.where((chapter) => _completed.contains(chapter.id)).length;
   int get _coinCount => _prefs == null ? 0 : coinBalance(_prefs!);
   LearnerProfile? _profile;
   final Set<String> _downloaded = {};
@@ -274,9 +348,7 @@ class _DarsatoRootState extends State<DarsatoRoot> {
     }
     setState(() => _installing.add(chapter.id));
     try {
-      final source = await rootBundle.loadString(
-        'assets/grade3_math/${chapter.id}.json',
-      );
+      final source = await rootBundle.loadString(_assetPath(chapter));
       final parsed = jsonDecode(source) as Map<String, dynamic>;
       final questions = parsed['questions'] as List<dynamic>;
       if (questions.isEmpty) {
@@ -308,9 +380,7 @@ class _DarsatoRootState extends State<DarsatoRoot> {
     var pack = jsonDecode(source) as Map<String, dynamic>;
     // Refresh installed packs when the bundled question bank has a newer version.
     try {
-      final bundled = await rootBundle.loadString(
-        'assets/grade3_math/${chapter.id}.json',
-      );
+      final bundled = await rootBundle.loadString(_assetPath(chapter));
       final bundledPack = jsonDecode(bundled) as Map<String, dynamic>;
       if ((bundledPack['version'] as int? ?? 0) >
           (pack['version'] as int? ?? 0)) {
@@ -345,7 +415,9 @@ class _DarsatoRootState extends State<DarsatoRoot> {
           pack['progressVersion'] as int? ?? pack['version'] as int? ?? 0;
       _contentVersion = pack['version'] as int? ?? 0;
       _questions = questionData
-          .map((item) => Question.fromJson(item as Map<String, dynamic>))
+          .cast<Map<String, dynamic>>()
+          .where((item) => item['choices'] is List && item['answer'] is int)
+          .map(Question.fromJson)
           .toList();
       _questionIndex = 0;
       _selection = null;
@@ -499,6 +571,7 @@ class _DarsatoRootState extends State<DarsatoRoot> {
     return DesignedCourseMapScreen(
       prefs: _prefs!,
       profile: _profile!,
+      chapters: _chapters,
       downloaded: _downloaded,
       completed: _completed,
       diamondCount: _diamondCount,
@@ -672,7 +745,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
       const SizedBox(height: 10),
       const Text(
-        'پایه و درس رو انتخاب کن. فعلاً ریاضی سوم آماده است.',
+        'پایه و درس رو انتخاب کن. ریاضی و فارسیِ سوم آماده‌اند.',
         style: TextStyle(fontSize: 16, height: 1.6, color: Color(0xFF627486)),
       ),
       const SizedBox(height: 26),
@@ -2081,6 +2154,7 @@ class _DesignedOnboardingScreenState extends State<DesignedOnboardingScreen> {
   final _grades = const ['اول', 'دوم', 'سوم', 'چهارم', 'پنجم', 'ششم'];
   String _avatar = 'نیکا';
   String _grade = 'سوم';
+  String _course = 'ریاضی';
   bool _showCourse = false;
 
   @override
@@ -2259,31 +2333,38 @@ class _DesignedOnboardingScreenState extends State<DesignedOnboardingScreen> {
       style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
     ),
     const SizedBox(height: 14),
-    SizedBox(
-      height: 96,
-      child: OutlinedButton(
-        onPressed: () {},
-        style: OutlinedButton.styleFrom(
-          backgroundColor: const Color(0xFFFFF4D9),
-          side: const BorderSide(color: Color(0xFFF28C28), width: 4),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
+    for (final course in ['ریاضی', 'فارسی']) ...[
+      SizedBox(
+        height: 72,
+        child: OutlinedButton(
+          onPressed: () => setState(() => _course = course),
+          style: OutlinedButton.styleFrom(
+            backgroundColor: _course == course
+                ? const Color(0xFFFFF4D9)
+                : Colors.white,
+            side: BorderSide(
+              color: _course == course
+                  ? const Color(0xFFF28C28)
+                  : const Color(0xFFC5DDE8),
+              width: _course == course ? 4 : 3,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(24),
+            ),
           ),
-        ),
-        child: const Text(
-          'ریاضی',
-          style: TextStyle(
-            color: _ink,
-            fontSize: 24,
-            fontWeight: FontWeight.w800,
+          child: Text(
+            course,
+            style: const TextStyle(
+              color: _ink,
+              fontSize: 22,
+              fontWeight: FontWeight.w800,
+            ),
           ),
         ),
       ),
-    ),
-    const SizedBox(height: 10),
+      const SizedBox(height: 10),
+    ],
     _comingSoon('علوم (به‌زودی)'),
-    const SizedBox(height: 10),
-    _comingSoon('فارسی (به‌زودی)'),
     const Spacer(),
     SizedBox(
       height: 60,
@@ -2293,6 +2374,7 @@ class _DesignedOnboardingScreenState extends State<DesignedOnboardingScreen> {
             nickname: _name.text.trim().isEmpty ? 'سارا' : _name.text.trim(),
             companion: _avatar,
             grade: _grade,
+            course: _course,
           ),
         ),
         style: FilledButton.styleFrom(
@@ -2497,6 +2579,7 @@ class DesignedCourseMapScreen extends StatefulWidget {
   const DesignedCourseMapScreen({
     required this.prefs,
     required this.profile,
+    required this.chapters,
     required this.downloaded,
     required this.completed,
     required this.installing,
@@ -2514,6 +2597,7 @@ class DesignedCourseMapScreen extends StatefulWidget {
   final int diamondCount;
   final int coinCount;
   final LearnerProfile profile;
+  final List<ChapterSummary> chapters;
   final Set<String> downloaded;
   final Set<String> completed;
   final Set<String> installing;
@@ -2532,7 +2616,7 @@ class _DesignedCourseMapScreenState extends State<DesignedCourseMapScreen> {
   bool _showJump = false;
 
   int get _currentIndex =>
-      _chapters.indexWhere((c) => !widget.completed.contains(c.id));
+      widget.chapters.indexWhere((c) => !widget.completed.contains(c.id));
 
   @override
   void initState() {
@@ -2586,7 +2670,7 @@ class _DesignedCourseMapScreenState extends State<DesignedCourseMapScreen> {
   Widget _goal() {
     final next = widget.diamondCount + 1;
     final allDone = _currentIndex < 0;
-    final nextLocked = next < _chapters.length;
+    final nextLocked = next < widget.chapters.length;
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -2622,7 +2706,7 @@ class _DesignedCourseMapScreenState extends State<DesignedCourseMapScreen> {
   }
 
   Widget _chapterCard(int index, double width) {
-    final chapter = _chapters[index];
+    final chapter = widget.chapters[index];
     final done = widget.completed.contains(chapter.id);
     final locked = !done && index > widget.diamondCount;
     final progress = done || locked ? null : _progress(chapter);
@@ -2838,9 +2922,9 @@ class _DesignedCourseMapScreenState extends State<DesignedCourseMapScreen> {
                     color: _ink,
                   ),
                 ),
-                const Text(
-                  'نقشهٔ گنج ریاضی سوم',
-                  style: TextStyle(fontSize: 16, color: _ink),
+                Text(
+                  'نقشهٔ گنج ${widget.profile.course} سوم',
+                  style: const TextStyle(fontSize: 16, color: _ink),
                 ),
                 const SizedBox(height: 12),
                 _goal(),
@@ -2861,7 +2945,11 @@ class _DesignedCourseMapScreenState extends State<DesignedCourseMapScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                for (int i = 0; i < _chapters.length; i++) ...[
+                                for (
+                                  int i = 0;
+                                  i < widget.chapters.length;
+                                  i++
+                                ) ...[
                                   if (i > 0)
                                     SizedBox(
                                       height: 36,
@@ -3408,24 +3496,73 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
   final Map<int, int> _pairs = {};
   final Set<int> _selected = {};
   late List<int> _order;
+  final List<int> _wordOrder = [];
+  bool _orderTouched = false;
 
   Map<String, dynamic> get _item => widget.items[_index];
   String get _type => _item['type'] as String;
   bool get _isDiagramChoice =>
       const {'choice', 'clock', 'pie', 'array', 'assortment'}.contains(_type);
+  double get _choiceTileHeight {
+    if (widget.chapter.course != 'فارسی') return 64;
+    final longest = _choices.fold<int>(
+      0,
+      (size, text) => math.max(size, text.length),
+    );
+    final estimatedLines = (longest / 13).ceil();
+    return math.max(64, 24 + estimatedLines * 24).toDouble();
+  }
+
   List<dynamic> get _variants => _item['variants'] as List<dynamic>;
   Map<String, dynamic> get _data => _variants[_variant] as Map<String, dynamic>;
   bool get _canAnother => _variant < 5 && _variant + 1 < _variants.length;
+  bool get _isWordOrder =>
+      (_type == 'order' || _type == 'letters') && _data['words'] is List;
   List<int> get _numbers => (_data['numbers'] as List).cast<int>();
+  List<String> get _sentenceWords =>
+      (_data['words'] as List).cast<String>().map(persianDigits).toList();
+  List<int> get _sentenceAnswer => (_data['answer'] as List).cast<int>();
   List<String> get _wordChoices =>
       (_data['words'] as List).cast<String>().map(persianDigits).toList();
   List<int> get _targetDegrees => (_data['degrees'] as List).cast<int>();
+  List<String> get _matchLeftWords =>
+      (_data['leftWords'] as List).cast<String>().map(persianDigits).toList();
+  List<String> get _matchRightWords =>
+      (_data['rightWords'] as List).cast<String>().map(persianDigits).toList();
+  List<int> get _matchAnswer => (_data['answer'] as List).cast<int>();
   List<int> get _shapeOrder => (_data['shapeOrder'] as List).cast<int>();
   List<String> get _choices =>
       (_data['choices'] as List).cast<String>().map(persianDigits).toList();
   (int, int) get _appleRows => (_data['rows'] as int, _data['per'] as int);
   (int, int, int) get _colorTask =>
       (_data['cells'] as int, _data['groups'] as int, _data['need'] as int);
+
+  bool get _hasResponse {
+    if (_done) return true;
+    switch (_type) {
+      case 'choice':
+      case 'clock':
+      case 'pie':
+      case 'array':
+      case 'assortment':
+      case 'pizza':
+        return _pairs.containsKey(-1);
+      case 'apples':
+        return _typed.isNotEmpty;
+      case 'match':
+      case 'connectors':
+        return _pairs.length == _targetDegrees.length;
+      case 'wordMatch':
+        return _pairs.length == _matchLeftWords.length;
+      case 'order':
+        return _isWordOrder ? _wordOrder.isNotEmpty : _orderTouched;
+      case 'letters':
+        return _wordOrder.isNotEmpty;
+      case 'color':
+        return _selected.isNotEmpty;
+    }
+    return false;
+  }
 
   @override
   void initState() {
@@ -3477,12 +3614,16 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
         ),
       );
       _selected.addAll((data['selected'] as List<dynamic>? ?? []).cast<int>());
+      _wordOrder.addAll(
+        (data['wordOrder'] as List<dynamic>? ?? []).cast<int>(),
+      );
       final order = (data['order'] as List<dynamic>?)?.cast<int>();
       if (order != null &&
           order.length == 4 &&
           order.toSet().containsAll([0, 1, 2, 3])) {
         _order = order;
       }
+      _orderTouched = data['orderTouched'] as bool? ?? false;
     } on FormatException {
       widget.prefs.remove(_progressKey);
     } on TypeError {
@@ -3513,6 +3654,8 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
         'pairs': _pairs.map((key, value) => MapEntry(key.toString(), value)),
         'selected': _selected.toList(),
         'order': _order,
+        'wordOrder': _wordOrder,
+        'orderTouched': _orderTouched,
       }),
     );
   }
@@ -3532,6 +3675,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
   }
 
   String get _title => persianDigits(_data['prompt'] as String);
+  String get _passageText => persianDigits(_data['passage'] as String? ?? '');
   String get _hint => persianDigits(_data['hint'] as String);
   String get _explanation => persianDigits(_data['explanation'] as String);
 
@@ -3568,7 +3712,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
           issueType: draft.issueType,
           message: draft.message,
           schoolLevel: 'سوم',
-          course: 'ریاضی',
+          course: widget.chapter.course,
         );
         await _reports.markQuestionReported(chapterId, questionId);
         if (mounted) setState(() {});
@@ -3615,7 +3759,22 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
           _targetDegrees.length,
           (i) => _pairs[i] == _targetDegrees[i],
         ).every((value) => value);
+      case 'wordMatch':
+        final answer = _matchAnswer;
+        return List.generate(
+          answer.length,
+          (i) => _pairs[i] == answer[i],
+        ).every((value) => value);
       case 'order':
+      case 'letters':
+        if (_isWordOrder) {
+          final answer = _sentenceAnswer;
+          return _wordOrder.length == answer.length &&
+              List.generate(
+                answer.length,
+                (i) => _wordOrder[i] == answer[i],
+              ).every((correct) => correct);
+        }
         final numbers = _numbers;
         return _order.asMap().entries.every(
           (item) =>
@@ -3691,6 +3850,8 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
       _pairs.clear();
       _selected.clear();
       _order = List.generate(4, (i) => i);
+      _wordOrder.clear();
+      _orderTouched = false;
     });
   }
 
@@ -3708,6 +3869,8 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
       _pairs.clear();
       _selected.clear();
       _order = List.generate(4, (i) => i);
+      _wordOrder.clear();
+      _orderTouched = false;
     });
   }
 
@@ -3877,6 +4040,24 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      if (_passageText.isNotEmpty) ...[
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 14,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFEEF3F5),
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                          child: Text(
+                            _passageText,
+                            textAlign: TextAlign.right,
+                            style: const TextStyle(fontSize: 17, height: 1.8),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                      ],
                       Text(
                         _title,
                         textAlign: TextAlign.center,
@@ -3949,7 +4130,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
               LayoutId(
                 id: _PracticeSlot.check,
                 child: FilledButton(
-                  onPressed: end ? null : _check,
+                  onPressed: end || !_hasResponse ? null : _check,
                   style: FilledButton.styleFrom(
                     backgroundColor: _gold,
                     foregroundColor: _ink,
@@ -4180,11 +4361,11 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
       return GridView(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
           mainAxisSpacing: 10,
           crossAxisSpacing: 10,
-          mainAxisExtent: 64,
+          mainAxisExtent: _choiceTileHeight,
         ),
         children: List.generate(
           _choices.length,
@@ -4192,7 +4373,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
             _choices[i],
             _pairs[-1] == i,
             () => setState(() => _pairs[-1] = i),
-            height: 64,
+            height: _choiceTileHeight,
           ),
         ),
       );
@@ -4223,6 +4404,90 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
               ),
             )
             .toList(),
+      );
+    }
+    if (_type == 'wordMatch') {
+      final leftWords = _matchLeftWords;
+      final rightWords = _matchRightWords;
+      const colors = [Color(0xFF1FA6A0), Color(0xFF8A6FD1), Color(0xFFE4578A)];
+      const order = [0, 1, 2];
+      return SizedBox(
+        height: 284,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final gap = (constraints.maxWidth * .18).clamp(36.0, 60.0);
+            return Stack(
+              children: [
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: _MatchLinesPainter(
+                      pairs: Map.of(_pairs),
+                      order: order,
+                      gap: gap,
+                      colors: colors,
+                      direction: Directionality.of(context),
+                      reverseRows: true,
+                    ),
+                  ),
+                ),
+                for (var i = 0; i < 3; i++) ...[
+                  PositionedDirectional(
+                    top: i * 98,
+                    end: 0,
+                    start: (constraints.maxWidth + gap) / 2,
+                    child: _answerTile(
+                      leftWords[i],
+                      _pickedWord == i,
+                      () => setState(() {
+                        _pickedWord = _pickedWord == i ? null : i;
+                      }),
+                      height: 88,
+                      borderColor: _pickedWord == i || _pairs.containsKey(i)
+                          ? colors[i]
+                          : null,
+                    ),
+                  ),
+                  PositionedDirectional(
+                    top: i * 98,
+                    start: 0,
+                    end: (constraints.maxWidth + gap) / 2,
+                    child: _answerTile(
+                      rightWords[i],
+                      _pairs.containsValue(i),
+                      () => setState(() {
+                        if (_pickedWord == null) {
+                          final existing = _pairs.entries.where(
+                            (entry) => entry.value == i,
+                          );
+                          if (existing.isNotEmpty) {
+                            _pickedWord = existing.first.key;
+                          }
+                          return;
+                        }
+                        if (_pairs[_pickedWord!] == i) {
+                          _pairs.remove(_pickedWord);
+                          _pickedWord = null;
+                          return;
+                        }
+                        _pairs.removeWhere(
+                          (key, value) => key == _pickedWord || value == i,
+                        );
+                        _pairs[_pickedWord!] = i;
+                        _pickedWord = null;
+                      }),
+                      height: 88,
+                      borderColor: _pairs.containsValue(i)
+                          ? colors[_pairs.entries
+                                .firstWhere((entry) => entry.value == i)
+                                .key]
+                          : null,
+                    ),
+                  ),
+                ],
+              ],
+            );
+          },
+        ),
       );
     }
     if (_type == 'match' || _type == 'connectors') {
@@ -4309,6 +4574,75 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
         ),
       );
     }
+    if (_type == 'letters') {
+      final letters = _sentenceWords;
+      final available = List.generate(
+        letters.length,
+        (i) => i,
+      ).where((i) => !_wordOrder.contains(i)).toList();
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            height: 92,
+            child: Center(
+              child: _wordWrap(
+                _wordOrder,
+                letters,
+                onTap: (index) => setState(() => _wordOrder.remove(index)),
+                placed: true,
+                letterTiles: true,
+              ),
+            ),
+          ),
+          const _DashedDivider(),
+          const SizedBox(height: 12),
+          _wordWrap(
+            available,
+            letters,
+            onTap: (index) => setState(() => _wordOrder.add(index)),
+            letterTiles: true,
+          ),
+        ],
+      );
+    }
+    if (_isWordOrder) {
+      final words = _sentenceWords;
+      final available = List.generate(
+        words.length,
+        (i) => i,
+      ).where((i) => !_wordOrder.contains(i)).toList();
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            constraints: const BoxConstraints(minHeight: 86),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF9FCFC),
+              border: Border.all(color: const Color(0xFFE2ECEE)),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: _wordWrap(
+              _wordOrder,
+              words,
+              onTap: (index) => setState(() => _wordOrder.remove(index)),
+              placed: true,
+              letterTiles: _type == 'letters',
+            ),
+          ),
+          const SizedBox(height: 12),
+          const _DashedDivider(),
+          const SizedBox(height: 12),
+          _wordWrap(
+            available,
+            words,
+            onTap: (index) => setState(() => _wordOrder.add(index)),
+            letterTiles: _type == 'letters',
+          ),
+        ],
+      );
+    }
     if (_type == 'order') {
       final nums = _numbers;
       return ReorderableListView.builder(
@@ -4320,6 +4654,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
           if (to > from) to--;
           final item = _order.removeAt(from);
           _order.insert(to, item);
+          _orderTouched = true;
         }),
         itemBuilder: (context, i) => ReorderableDragStartListener(
           key: ValueKey('num-${_order[i]}'),
@@ -4349,6 +4684,48 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
     return const SizedBox.shrink();
   }
 
+  Widget _wordWrap(
+    List<int> indices,
+    List<String> words, {
+    required ValueChanged<int> onTap,
+    bool placed = false,
+    bool letterTiles = false,
+  }) => Wrap(
+    alignment: WrapAlignment.center,
+    spacing: 8,
+    runSpacing: 8,
+    children: [
+      for (final index in indices)
+        InkWell(
+          onTap: _done ? null : () => onTap(index),
+          borderRadius: BorderRadius.circular(16),
+          child: Container(
+            padding: EdgeInsets.symmetric(
+              horizontal: 13,
+              vertical: letterTiles ? 16 : 10,
+            ),
+            decoration: BoxDecoration(
+              color: placed ? const Color(0xFFE8F7F5) : Colors.white,
+              border: Border.all(
+                color: placed ? _teal : const Color(0xFF51AAA6),
+                width: 2.5,
+              ),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Text(
+              words[index],
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: letterTiles ? 23 : 20,
+                fontWeight: FontWeight.w700,
+                color: _ink,
+              ),
+            ),
+          ),
+        ),
+    ],
+  );
+
   Widget _answerTile(
     String label,
     bool active,
@@ -4377,7 +4754,12 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
           child ??
           Text(
             label,
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: widget.chapter.course == 'فارسی' ? 17 : 18,
+              height: 1.25,
+              fontWeight: FontWeight.w800,
+            ),
           ),
     ),
   );
@@ -4392,6 +4774,7 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
       nickname: widget.profile.nickname,
       companion: _buddy,
       grade: widget.profile.grade,
+      course: widget.profile.course,
     ),
     prefs: widget.prefs,
     diamondCount: _diamondCount,
@@ -4404,6 +4787,13 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
     onProfileChanged: (profile) {
       widget.onProfileChanged?.call(profile);
       setState(() => _buddy = profile.companion);
+      if (profile.course != widget.profile.course) {
+        unawaited(
+          _saveProgress().whenComplete(() {
+            if (mounted) widget.onExit();
+          }),
+        );
+      }
     },
     onPreferencesChanged: () {
       setState(() {
@@ -4416,6 +4806,24 @@ class _DesignedPracticeScreenState extends State<DesignedPracticeScreen> {
       _coinCount = coinBalance(widget.prefs);
       _settings = false;
     }),
+  );
+}
+
+class _DashedDivider extends StatelessWidget {
+  const _DashedDivider();
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: List.generate(
+      28,
+      (index) => Expanded(
+        child: Container(
+          height: 2.5,
+          margin: const EdgeInsets.symmetric(horizontal: 2),
+          color: const Color(0xFFC5DDE8),
+        ),
+      ),
+    ),
   );
 }
 
@@ -4736,6 +5144,7 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
                       nickname: widget.profile.nickname,
                       companion: name,
                       grade: widget.profile.grade,
+                      course: widget.profile.course,
                     ),
                   );
                 },
@@ -4777,6 +5186,61 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
         const SizedBox(height: 16),
         _setting('صدای همراه', sound, true),
       ],
+      const SizedBox(height: 22),
+      const Text(
+        'درس',
+        style: TextStyle(
+          fontSize: 17,
+          fontWeight: FontWeight.w700,
+          color: _ink,
+        ),
+      ),
+      const SizedBox(height: 10),
+      Row(
+        children: [
+          for (final course in ['ریاضی', 'فارسی']) ...[
+            if (course != 'ریاضی') const SizedBox(width: 10),
+            Expanded(
+              child: OutlinedButton(
+                onPressed: () {
+                  if (course == widget.profile.course) return;
+                  widget.onProfileChanged(
+                    LearnerProfile(
+                      nickname: widget.profile.nickname,
+                      companion: buddy,
+                      grade: widget.profile.grade,
+                      course: course,
+                    ),
+                  );
+                },
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(54),
+                  foregroundColor: _ink,
+                  backgroundColor: course == widget.profile.course
+                      ? const Color(0xFFFFF4D9)
+                      : Colors.white,
+                  side: BorderSide(
+                    color: course == widget.profile.course
+                        ? const Color(0xFFF28C28)
+                        : const Color(0xFFC9DDE8),
+                    width: course == widget.profile.course ? 3 : 2,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                ),
+                child: Text(
+                  course,
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
       if (widget.onExitChapter != null) ...[
         const SizedBox(height: 20),
         OutlinedButton.icon(
@@ -4886,8 +5350,7 @@ class _ProfileSilhouettePainter extends CustomPainter {
 
 enum _PracticeSlot { content, help, check, alternate }
 
-// The design uses auto top margins on the help and check buttons.
-// Divide the remaining vertical space between those margins.
+// Keep the help control anchored in the practice area while content changes.
 class _PracticeLayoutDelegate extends MultiChildLayoutDelegate {
   _PracticeLayoutDelegate({required this.hasHelp, required this.hasAlternate});
   final bool hasHelp;
@@ -4920,7 +5383,15 @@ class _PracticeLayoutDelegate extends MultiChildLayoutDelegate {
         _PracticeSlot.help,
         BoxConstraints.tight(Size(size.width, helpHeight)),
       );
-      positionChild(_PracticeSlot.help, Offset(0, y));
+      final minHelpTop = content.height + gap;
+      final maxHelpTop = math.max(
+        minHelpTop,
+        size.height - helpHeight - checkHeight - gap,
+      );
+      final helpTop = (size.height * 0.53)
+          .clamp(minHelpTop, maxHelpTop)
+          .toDouble();
+      positionChild(_PracticeSlot.help, Offset(0, helpTop));
       y += helpHeight + gap + spare / 2;
     } else {
       y += gap + spare;
@@ -4997,30 +5468,34 @@ class _MatchLinesPainter extends CustomPainter {
     required this.gap,
     required this.colors,
     required this.direction,
+    this.reverseRows = false,
   });
   final Map<int, int> pairs;
   final List<int> order;
   final double gap;
   final List<Color> colors;
   final TextDirection direction;
+  final bool reverseRows;
 
   @override
   void paint(Canvas canvas, Size size) {
     for (final entry in pairs.entries) {
       final row = order.indexOf(entry.value);
       if (row < 0 || entry.key < 0 || entry.key >= colors.length) continue;
+      final fromRow = reverseRows ? row : entry.key;
+      final toRow = reverseRows ? entry.key : row;
       canvas.drawLine(
         Offset(
           direction == TextDirection.rtl
               ? (size.width + gap) / 2
               : (size.width - gap) / 2,
-          entry.key * 98 + 44,
+          fromRow * 98 + 44,
         ),
         Offset(
           direction == TextDirection.rtl
               ? (size.width - gap) / 2
               : (size.width + gap) / 2,
-          row * 98 + 44,
+          toRow * 98 + 44,
         ),
         Paint()
           ..color = colors[entry.key]

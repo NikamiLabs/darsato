@@ -470,11 +470,10 @@ class _AdminLoginPageState extends State<_AdminLoginPage> {
 }
 
 Future<Map<String, dynamic>?> loadReportPreview(AdminReport report) async {
-  if (!RegExp(r'^chapter_\d{2}$').hasMatch(report.chapterId)) return null;
+  final assetPath = _reportChapterAsset(report.chapterId);
+  if (assetPath == null) return null;
   try {
-    final source = await rootBundle.loadString(
-      'assets/grade3_math/${report.chapterId}.json',
-    );
+    final source = await rootBundle.loadString(assetPath);
     return reportQuestionPreview(
       chapter: jsonDecode(source) as Map<String, dynamic>,
       questionId: report.questionId,
@@ -484,6 +483,16 @@ Future<Map<String, dynamic>?> loadReportPreview(AdminReport report) async {
   } on FlutterError {
     return null;
   }
+}
+
+String? _reportChapterAsset(String id) {
+  if (RegExp(r'^chapter_\d{2}$').hasMatch(id)) {
+    return 'assets/grade3_math/$id.json';
+  }
+  if (RegExp(r'^farsi_chapter_\d{2}$').hasMatch(id)) {
+    return 'assets/grade3_farsi/$id.json';
+  }
+  return null;
 }
 
 /// Report management view. The host supplies the repository and navigation.
@@ -521,11 +530,10 @@ class _AdminReportsPageState extends State<AdminReportsPage> {
       final result = await widget.repository.load();
       final chapters = <String, Map<String, dynamic>>{};
       for (final id in result.map((r) => r.chapterId).toSet()) {
-        if (!RegExp(r'^chapter_\d{2}$').hasMatch(id)) continue;
+        final assetPath = _reportChapterAsset(id);
+        if (assetPath == null) continue;
         try {
-          final source = await rootBundle.loadString(
-            'assets/grade3_math/$id.json',
-          );
+          final source = await rootBundle.loadString(assetPath);
           chapters[id] = jsonDecode(source) as Map<String, dynamic>;
         } on FlutterError {
           // Keep the report visible when its chapter is unavailable.
@@ -910,7 +918,7 @@ class _AdminReportsPageState extends State<AdminReportsPage> {
 }
 
 String _chapterLabel(String id) {
-  final match = RegExp(r'^chapter_(\d+)$').firstMatch(id);
+  final match = RegExp(r'^(?:farsi_)?chapter_(\d+)$').firstMatch(id);
   return match == null
       ? id
       : 'فصل ${persianDigits(int.parse(match.group(1)!))}';

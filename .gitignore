@@ -49,3 +49,7 @@ app.*.map.json
 /dist/
 /.vercel/
 **/.vercel/
+
+#dev temp materials
+/draftMaterials/
+/design/
