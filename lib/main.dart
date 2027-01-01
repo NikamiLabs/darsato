@@ -2945,11 +2945,18 @@ class _DesignedCourseMapScreenState extends State<DesignedCourseMapScreen> {
       width: width,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: locked ? const Color(0xFFF3F7F9) : Colors.white,
+        color: locked
+            ? const Color(0xFFF3F7F9)
+            : done
+            ? const Color(0xFFF1FAF8)
+            : Colors.white,
         borderRadius: BorderRadius.circular(24),
         border: locked
             ? null
-            : Border.all(color: border, width: current ? 3 : 2),
+            : Border.all(
+                color: border,
+                width: done ? 1.5 : current ? 3 : 2,
+              ),
         boxShadow: current
             ? const [BoxShadow(color: Color(0x33F28C28), offset: Offset(0, 4))]
             : null,
@@ -5199,6 +5206,53 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
     ),
   );
 
+  Future<void> _editName() async {
+    final controller = TextEditingController(text: widget.profile.nickname);
+    final name = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => Directionality(
+        textDirection: TextDirection.rtl,
+        child: AlertDialog(
+          title: const Text('تغییر نام', textAlign: TextAlign.start),
+          content: TextField(
+            controller: controller,
+            autofocus: true,
+            maxLength: 20,
+            textDirection: TextDirection.rtl,
+            textAlign: TextAlign.start,
+            decoration: const InputDecoration(
+              labelText: 'اسم یا لقب تو',
+              counterText: '',
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: const Text('لغو'),
+            ),
+            FilledButton(
+              onPressed: () {
+                final value = controller.text.trim();
+                if (value.isNotEmpty) Navigator.of(dialogContext).pop(value);
+              },
+              child: const Text('ذخیره'),
+            ),
+          ],
+        ),
+      ),
+    );
+    controller.dispose();
+    if (name == null || name.isEmpty || !mounted) return;
+    widget.onProfileChanged(
+      LearnerProfile(
+        nickname: name,
+        companion: buddy,
+        grade: widget.profile.grade,
+        course: widget.profile.course,
+      ),
+    );
+  }
+
   Widget _meContent(double minHeight) => ConstrainedBox(
     constraints: BoxConstraints(minHeight: minHeight),
     child: Column(
@@ -5219,13 +5273,30 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        widget.profile.nickname,
-                        style: const TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.w800,
-                          color: _ink,
-                        ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              widget.profile.nickname,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 26,
+                                fontWeight: FontWeight.w800,
+                                color: _ink,
+                              ),
+                            ),
+                          ),
+                          IconButton(
+                            tooltip: 'ویرایش نام',
+                            onPressed: _editName,
+                            icon: const Icon(
+                              Icons.edit_outlined,
+                              color: _ink,
+                              size: 20,
+                            ),
+                          ),
+                        ],
                       ),
                       const SizedBox(height: 2),
                       const Text(
@@ -5257,7 +5328,7 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
                     icon: const _CoinIcon(size: 44),
                     count: balance,
                     title: 'سکه',
-                    description: 'پاسخ درست بار اول، بدون کمک',
+                    description: 'هر پاسخ درست در بار اول، بدون کمک',
                     color: const Color(0xFFF5E8CD),
                   ),
                 ],
