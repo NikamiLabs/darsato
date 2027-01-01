@@ -22,6 +22,34 @@
 
 ۵. تغییرات را با پیام Conventional Commits روی `main` ارسال کنید. برای راه‌اندازی نخستین انتشار، یک commit مانند `feat: add release pipeline` لازم است. نخستین انتشار در نبود تگ نسخه از `1.0.0` شروع می‌شود.
 
+## امضای نسخهٔ اندروید
+
+برای اولین انتشار، یک کلید امضای پایدار بسازید و نسخهٔ پشتیبان آن را در محل امن نگه دارید. از دست‌دادن کلید می‌تواند انتشار به‌روزرسانی با همان شناسهٔ برنامه را ناممکن کند.
+
+```sh
+keytool -genkeypair -v -keystore android/upload-keystore.jks -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias darsato-upload
+```
+
+`keytool` گذرواژه‌ها را تعاملی می‌پرسد. سپس فایل محلی `android/key.properties` را با این مقادیر بسازید:
+
+```properties
+storeFile=upload-keystore.jks
+storePassword=YOUR_STORE_PASSWORD
+keyAlias=darsato-upload
+keyPassword=YOUR_KEY_PASSWORD
+```
+
+هر دو فایل `android/upload-keystore.jks` و `android/key.properties` در `.gitignore` هستند؛ آن‌ها را در مخزن ثبت نکنید. برای ساخت محلی، `flutter build apk --release` از این تنظیمات استفاده می‌کند.
+
+برای انتشار GitHub Actions، این چهار مقدار را در **Settings → Secrets and variables → Actions → Repository secrets** اضافه کنید:
+
+- `ANDROID_KEYSTORE_BASE64`: خروجی `base64 < android/upload-keystore.jks | tr -d '\n'`
+- `ANDROID_KEYSTORE_PASSWORD`: گذرواژهٔ keystore
+- `ANDROID_KEY_ALIAS`: `darsato-upload`
+- `ANDROID_KEY_PASSWORD`: گذرواژهٔ کلید
+
+گردش‌کار انتشار فایل keystore را موقتاً در runner می‌سازد و APK را با همان کلید امضا می‌کند.
+
 ## انتشار خودکار
 
 - `feat:` نسخهٔ minor را افزایش می‌دهد.
@@ -34,7 +62,7 @@
 
 ## نکات انتشار
 
-- APK فعلی با تنظیمات debug signing پروژه ساخته می‌شود. پیش از توزیع عمومی، امضای پایدار نسخهٔ production را برای Android تنظیم و فرایند به‌روزرسانی را آزمایش کنید. کلید debug در محیط‌های تازهٔ CI ممکن است تغییر کند.
+- ساخت release اندروید بدون کلید امضای production متوقف می‌شود؛ قبل از انتشار، `key.properties` محلی یا چهار secret مربوط به keystore را در GitHub Actions تنظیم کنید.
 - لینک دانلود APK به GitHub Release همان نسخه اشاره می‌کند. برای دانلود بدون ورود، مخزن و Release باید برای بازدیدکننده قابل دسترسی باشند.
 - اندازهٔ APK در زمان ساخت محاسبه و در صفحه نمایش داده می‌شود. حداقل نسخهٔ فعلی اندروید ۷ است.
 - تنظیم نسخهٔ خروجی از شمارهٔ semantic-release و شمارهٔ اجرای GitHub Actions انجام می‌شود.
